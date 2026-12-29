@@ -1,11 +1,1002 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import '../styles/home.css';
+import catalog from '../data/catalog.json';
+import { APP_THEMES, LABELS, SITE, muscleImageUrl } from '../data/site';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const heroExercises = ['ab-wheel-rollout', 'bench-press', 'lat-pulldown', 'romanian-deadlift']
+  .map((id) => catalog.exercises.find((e) => e.id === id))
+  .filter((e): e is NonNullable<typeof e> => Boolean(e));
+
+const showcaseExercises = [
+  'arnold-press',
+  'bulgarian-split-squat',
+  'hip-thrust',
+  'bicep-curl',
+  'hanging-leg-raise',
+  'tricep-pushdown',
+  'kettlebell-swing',
+  'standing-calf-raise',
+]
+  .map((id) => catalog.exercises.find((e) => e.id === id))
+  .filter((e): e is NonNullable<typeof e> => Boolean(e));
+
+const initialTheme = APP_THEMES[0];
+
+// Datos de ejemplo (claramente etiquetados en la página)
+const sampleHeatmap = [
+  1, 0, 2, 0, 1, 0, 0, 2, 0, 2, 1, 0,
+  2, 0, 3, 2, 0, 2, 1, 0, 2, 2, 0, 3,
+  1, 0, 2, 2, 3, 0, 2, 0, 3, 2, 1, 2,
+  0, 2, 3, 0, 2, 2, 0, 2, 3, 2, 3, 0,
+  2, 3, 0, 2, 3, 3, 2, 1, 0, 3, 4, 2,
+  2, 0, 3, 3, 2, 0, 3, 3, 2, 0, 3, 3,
+  0, 0, 1, 0, 0, 1, 0, 0, 2, 0, 0, 1,
+];
+
+const sampleWeekdays = [
+  { label: 'Lun', pct: '88%', count: 14 },
+  { label: 'Mar', pct: '75%', count: 12 },
+  { label: 'Mié', pct: '56%', count: 9 },
+  { label: 'Jue', pct: '81%', count: 13 },
+  { label: 'Vie', pct: '69%', count: 11 },
+  { label: 'Sáb', pct: '38%', count: 6 },
+  { label: 'Dom', pct: '19%', count: 3 },
+];
+
+const sampleMuscles = [
+  { id: 'pectoralis_major', name: 'Pectoral mayor', score: '14.5', note: 'Primario en 12 sesiones' },
+  { id: 'quadriceps', name: 'Cuádriceps', score: '12.0', note: 'Primario en 11 sesiones' },
+  { id: 'latissimus_dorsi', name: 'Dorsal ancho', score: '10.5', note: 'Primario en 9 sesiones' },
+  { id: 'anterior_deltoid', name: 'Deltoides anterior', score: '8.0', note: 'Combinado primario y secundario' },
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title={SITE.name} description={SITE.tagline}>
+  <!-- 1. Opening (Steps layout) -->
+  <section class="hero-steps">
+    <div class="container">
+      <div class="hero-grid">
+        <h1 class="hero-title" data-hero>
+          Tus rutinas
+          <span class="indent">guardadas local.</span>
+        </h1>
+
+        <div class="hero-meta" data-hero>
+          <p class="hero-copy">
+            Gym Hub organiza tus entrenamientos por día de la semana, guarda el progreso en SQLite
+            aunque no tengas señal y sincroniza con Firestore cuando vuelves a conectarte.
+          </p>
+
+          <div class="hero-actions">
+            <a href={SITE.apkDownloadUrl} class="btn btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              Descargar APK {SITE.version}
+            </a>
+            <a href="/funciones" class="btn btn-secondary btn-lg">
+              Explorar funciones
+            </a>
+          </div>
+
+          <div class="hero-facts">
+            <span>Android · {SITE.apkSizeMB}</span>
+            <span>601 ejercicios en español</span>
+            <span>10 paletas Material 3</span>
+            <a href={SITE.githubRepo} target="_blank" rel="noopener noreferrer" style="text-underline-offset:3px;">
+              Código en GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-work" data-hero>
+          <div class="hero-sample-card">
+            <div class="hero-stage" id="hero-stage">
+              <img
+                id="hero-img-start"
+                src={heroExercises[0].images.start}
+                alt={`${heroExercises[0].nameEs} — posición inicial`}
+                width="512"
+                height="512"
+              />
+              <img
+                id="hero-img-peak"
+                src={heroExercises[0].images.peak}
+                alt={`${heroExercises[0].nameEs} — punto máximo`}
+                width="512"
+                height="512"
+                class="is-hidden"
+              />
+            </div>
+
+            <div class="hero-stage-bar">
+              <div class="hero-stage-name">
+                <strong id="hero-ex-name">{heroExercises[0].nameEs}</strong>
+                <span id="hero-ex-meta">
+                  {LABELS.bodyPart[heroExercises[0].bodyPart]} · {LABELS.difficulty[heroExercises[0].difficulty]}
+                </span>
+              </div>
+
+              <div class="phase-switch" role="group" aria-label="Fase del ejercicio">
+                <button type="button" class="phase-btn" data-phase="start" aria-pressed="true">Inicio</button>
+                <button type="button" class="phase-btn" data-phase="peak" aria-pressed="false">Tope</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-ex-strip" role="group" aria-label="Elegir ejercicio de muestra">
+            {heroExercises.map((ex, i) => (
+              <button
+                type="button"
+                class="ex-chip"
+                aria-pressed={i === 0 ? 'true' : 'false'}
+                data-hero-ex={JSON.stringify({
+                  name: ex.nameEs,
+                  meta: `${LABELS.bodyPart[ex.bodyPart]} · ${LABELS.difficulty[ex.difficulty]}`,
+                  start: ex.images.start,
+                  peak: ex.images.peak,
+                })}
+              >
+                {ex.nameEs}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Vista interactiva de la app -->
+  <section class="section section-surface">
+    <div class="container app-split">
+      <div class="app-copy" data-reveal>
+        <h2>Cuatro pestañas en un dock flotante.</h2>
+        <p>
+          La pantalla de inicio muestra el día actual en el banner superior y la semana completa
+          debajo. Cambia de pestaña en la vista previa para recorrer cómo se divide la app.
+        </p>
+
+        <ul class="feature-points">
+          <li>
+            <span class="fp-dot" aria-hidden="true"></span>
+            <div>
+              <strong>Inicio semanal</strong>
+              <span>Siete tarjetas de lunes a domingo con progreso en tiempo real y marca de día actual.</span>
+            </div>
+          </li>
+          <li>
+            <span class="fp-dot" aria-hidden="true"></span>
+            <div>
+              <strong>Calendario mensual</strong>
+              <span>Resumen diario sobre el navbar y color propio para los días configurados como descanso.</span>
+            </div>
+          </li>
+          <li>
+            <span class="fp-dot" aria-hidden="true"></span>
+            <div>
+              <strong>Estadísticas calculadas en el dispositivo</strong>
+              <span>Racha, constancia de 28 días, mapa de calor de 12 semanas y puntaje muscular.</span>
+            </div>
+          </li>
+          <li>
+            <span class="fp-dot" aria-hidden="true"></span>
+            <div>
+              <strong>Configuración y actualizaciones</strong>
+              <span>Selector de diez paletas y búsqueda manual de nuevas versiones en GitHub Releases.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div data-reveal data-reveal-delay="0.08">
+        <div class="phone-frame" aria-label="Vista previa interactiva de Gym Hub">
+          <div class="phone-screen">
+            <div class="mock-banner">
+              <div class="mock-banner-top">
+                <span id="mock-clock">09:42</span>
+                <span class="mock-streak-pill">Racha: 9 días</span>
+              </div>
+              <div class="mock-banner-title" id="mock-banner-title">Lunes</div>
+            </div>
+
+            <!-- Tab: Inicio -->
+            <div class="mock-body" data-tab-panel="inicio">
+              <div class="mock-day-card is-today">
+                <div class="mock-day-row"><strong>Lunes · Empuje</strong><span>4 / 5</span></div>
+                <div class="mock-progress"><i style="width:80%"></i></div>
+              </div>
+              <div class="mock-day-card">
+                <div class="mock-day-row"><strong>Martes · Tracción</strong><span>5 / 5</span></div>
+                <div class="mock-progress"><i style="width:100%"></i></div>
+              </div>
+              <div class="mock-day-card is-rest">
+                <div class="mock-day-row"><strong>Miércoles</strong><span>Descanso</span></div>
+              </div>
+              <div class="mock-day-card">
+                <div class="mock-day-row"><strong>Jueves · Pierna</strong><span>3 / 6</span></div>
+                <div class="mock-progress"><i style="width:50%"></i></div>
+              </div>
+              <div class="mock-day-card">
+                <div class="mock-day-row"><strong>Viernes · Torso</strong><span>0 / 5</span></div>
+                <div class="mock-progress"><i style="width:0%"></i></div>
+              </div>
+              <div class="mock-day-card is-rest">
+                <div class="mock-day-row"><strong>Sábado</strong><span>Descanso</span></div>
+              </div>
+            </div>
+
+            <!-- Tab: Calendario -->
+            <div class="mock-body" data-tab-panel="calendario" hidden>
+              <div class="mock-cal-grid" aria-hidden="true">
+                {['L','M','X','J','V','S','D'].map((d) => <div class="mock-cal-head">{d}</div>)}
+                {[
+                  {n:1,c:'done'},{n:2,c:'done'},{n:3,c:'rest'},{n:4,c:'done'},{n:5,c:'partial'},{n:6,c:'rest'},{n:7,c:''},
+                  {n:8,c:'done'},{n:9,c:'done'},{n:10,c:'rest'},{n:11,c:'done'},{n:12,c:'done'},{n:13,c:'rest'},{n:14,c:''},
+                  {n:15,c:'done'},{n:16,c:'partial'},{n:17,c:'rest'},{n:18,c:'done'},{n:19,c:'done'},{n:20,c:'rest'},{n:21,c:''},
+                  {n:22,c:'done'},{n:23,c:'done'},{n:24,c:'rest'},{n:25,c:'done'},{n:26,c:''},{n:27,c:'rest'},{n:28,c:''},
+                ].map((d) => (
+                  <div class={`mock-cal-day ${d.c ? 'is-' + d.c : ''}`}>{d.n}</div>
+                ))}
+              </div>
+              <div class="mock-day-card is-rest" style="margin-top:0.5rem;">
+                <div class="mock-day-row"><strong>Días de descanso</strong><span>Color distinto</span></div>
+                <span style="font-size:0.78rem;color:var(--ink-muted);">No suman ejercicios ni rompen tu racha.</span>
+              </div>
+            </div>
+
+            <!-- Tab: Estadísticas -->
+            <div class="mock-body" data-tab-panel="estadisticas" hidden>
+              <div class="mock-stat-grid">
+                <div class="mock-stat-box"><strong>9</strong><span>Racha actual</span></div>
+                <div class="mock-stat-box"><strong>21</strong><span>Mejor racha</span></div>
+                <div class="mock-stat-box"><strong>79%</strong><span>Constancia 28 días</span></div>
+                <div class="mock-stat-box"><strong>184</strong><span>Ejercicios hechos</span></div>
+              </div>
+              <div class="mock-day-card">
+                <div class="mock-day-row"><strong>Parte más trabajada</strong><span>Muslos</span></div>
+                <div class="mock-progress"><i style="width:74%"></i></div>
+              </div>
+              <div class="mock-day-card">
+                <div class="mock-day-row"><strong>Músculo principal</strong><span>Cuádriceps</span></div>
+                <div class="mock-progress"><i style="width:82%"></i></div>
+              </div>
+            </div>
+
+            <!-- Tab: Configuración -->
+            <div class="mock-body" data-tab-panel="configuracion" hidden>
+              <div class="mock-setting-item">
+                <div><strong>Aspecto</strong><small>Menta (10 paletas disponibles)</small></div>
+                <span>›</span>
+              </div>
+              <div class="mock-setting-item">
+                <div><strong>Buscar actualización</strong><small>Instalada: {SITE.version}</small></div>
+                <span>›</span>
+              </div>
+              <div class="mock-setting-item">
+                <div><strong>Sincronización</strong><small>SQLite v2 + Cloud Firestore</small></div>
+                <span>Activa</span>
+              </div>
+              <div class="mock-setting-item">
+                <div><strong>Cerrar sesión</strong><small>Los datos locales se conservan</small></div>
+                <span>›</span>
+              </div>
+            </div>
+
+            <div class="mock-dock" role="tablist" aria-label="Pestañas de Gym Hub">
+              <button type="button" role="tab" class="dock-btn" data-dock-tab="inicio" aria-selected="true" aria-label="Inicio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+                <span>Inicio</span>
+              </button>
+              <button type="button" role="tab" class="dock-btn" data-dock-tab="calendario" aria-selected="false" aria-label="Calendario">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span>Calendario</span>
+              </button>
+              <button type="button" role="tab" class="dock-btn" data-dock-tab="estadisticas" aria-selected="false" aria-label="Estadísticas">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                <span>Estadísticas</span>
+              </button>
+              <button type="button" role="tab" class="dock-btn" data-dock-tab="configuracion" aria-selected="false" aria-label="Configuración">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
+                <span>Ajustes</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="mock-caption">Vista interactiva de ejemplo basada en la estructura de Gym Hub.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Local-first SQLite <-> Firestore simulator -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>Primero guarda en el teléfono. Después sincroniza.</h2>
+        <p>
+          En el gimnasio suele haber mala señal. Cada cambio se escribe en SQLite
+          (<code>gym_hub.db</code>) con una marca de pendiente y <code>SyncService</code> lo sube a
+          Cloud Firestore sin sobrescribir tus ediciones locales.
+        </p>
+      </div>
+
+      <div class="sync-panel" data-reveal>
+        <div class="sync-toolbar">
+          <div class="sync-status">
+            <span class="status-dot" id="sync-dot" aria-hidden="true"></span>
+            <span id="sync-status-text">Con conexión</span>
+          </div>
+          <div class="sync-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="sync-toggle-net">
+              Simular sin conexión
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="sync-add-btn">
+              Completar ejercicio
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="sync-reset-btn">
+              Reiniciar
+            </button>
+          </div>
+        </div>
+
+        <div class="sync-lanes">
+          <div class="sync-lane">
+            <div class="sync-lane-head">
+              <h3>Base local SQLite</h3>
+              <code>gym_hub.db · v2</code>
+            </div>
+            <ul class="sync-rows" id="sync-local-list"></ul>
+          </div>
+
+          <div class="sync-lane">
+            <div class="sync-lane-head">
+              <h3>Nube Cloud Firestore</h3>
+              <code>pullAll() / pushPending()</code>
+            </div>
+            <ul class="sync-rows" id="sync-cloud-list"></ul>
+          </div>
+        </div>
+
+        <div class="sync-footnote">
+          <span id="sync-summary">Todo sincronizado entre SQLite y Firestore.</span>
+          <a href="/arquitectura" style="font-weight:600;color:var(--accent);text-underline-offset:3px;">
+            Ver arquitectura completa
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Catálogo de 601 ejercicios -->
+  <section class="section section-mint">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>601 ejercicios documentados en español.</h2>
+        <p>
+          El catálogo viene incluido dentro de la app junto a ilustraciones de posición inicial y
+          punto máximo, músculos primarios y secundarios, equipamiento y consejos de ejecución.
+        </p>
+      </div>
+
+      <div class="metrics-row" data-reveal>
+        <div class="metric-cell">
+          <strong data-count={catalog.stats.total}>{catalog.stats.total}</strong>
+          <span>Ejercicios en el catálogo</span>
+        </div>
+        <div class="metric-cell">
+          <strong data-count={catalog.stats.distinctEquipment}>{catalog.stats.distinctEquipment}</strong>
+          <span>Tipos de equipamiento</span>
+        </div>
+        <div class="metric-cell">
+          <strong data-count={catalog.stats.distinctMuscles}>{catalog.stats.distinctMuscles}</strong>
+          <span>Grupos musculares</span>
+        </div>
+        <div class="metric-cell">
+          <strong data-count={catalog.stats.bodyweight}>{catalog.stats.bodyweight}</strong>
+          <span>Con peso corporal</span>
+        </div>
+      </div>
+
+      <div class="catalog-preview-grid" data-reveal>
+        {showcaseExercises.map((ex) => (
+          <article class="ex-tile">
+            <div class="ex-tile-img">
+              <img
+                src={ex.images.peak || ex.images.main || ex.images.start}
+                alt={ex.nameEs}
+                loading="lazy"
+                width="400"
+                height="400"
+              />
+            </div>
+            <div class="ex-tile-body">
+              <h3>{ex.nameEs}</h3>
+              <p>
+                {LABELS.bodyPart[ex.bodyPart]} · {LABELS.mechanic[ex.mechanic]}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="catalog-bar" data-reveal>
+        <p style="color:var(--ink-soft);font-size:0.95rem;">
+          Puedes agregar ejercicios por repeticiones o por tiempo en segundos para planchas y cardio.
+        </p>
+        <a href="/ejercicios" class="btn btn-primary">
+          Explorar catálogo interactivo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Simulador de racha y descanso -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>Descansar no rompe tu racha.</h2>
+        <p>
+          Desde la versión <code>v1.1.1+4</code>, <code>StreakService</code> salta los días
+          marcados como descanso sin sumar ni cortar la cuenta. Pulsa cualquier día para probar la
+          regla.
+        </p>
+      </div>
+
+      <div class="streak-box" data-reveal>
+        <div class="streak-head">
+          <div class="streak-readout">
+            <strong id="streak-count">6</strong>
+            <span id="streak-label">días de entrenamiento seguidos</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="streak-reset">
+            Restaurar ejemplo
+          </button>
+        </div>
+
+        <div class="streak-days" id="streak-days" role="group" aria-label="Últimos 14 días"></div>
+
+        <div class="streak-legend">
+          <div class="legend-items">
+            <span class="legend-item"><i class="legend-swatch is-trained"></i>Entrenado (+1)</span>
+            <span class="legend-item"><i class="legend-swatch is-rest"></i>Descanso (se salta)</span>
+            <span class="legend-item"><i class="legend-swatch"></i>Sin actividad (corta)</span>
+          </div>
+          <span>Pulsa un día para cambiar su estado.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Estadísticas (Labeled sample) -->
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>Estadísticas armadas desde tu historial.</h2>
+        <p>
+          No hace falta cargar hojas de cálculo. Cada ejercicio marcado alimenta un mapa de calor
+          de doce semanas, tu constancia en veintiocho días y el reparto por músculo.
+        </p>
+      </div>
+
+      <div class="stats-layout" data-reveal>
+        <div class="stats-card">
+          <div class="stats-card-head">
+            <h3>Mapa de calor de 12 semanas</h3>
+            <span>84 días · datos de ejemplo</span>
+          </div>
+
+          <div class="heatmap-wrap">
+            <div class="heatmap-grid" aria-label="Mapa de calor de ejemplo de 12 semanas">
+              {sampleHeatmap.map((lvl) => (
+                <div class="hm-cell" data-level={lvl}></div>
+              ))}
+            </div>
+          </div>
+
+          <div class="stats-card-head" style="margin-top:0.5rem;">
+            <h3>Actividad por día de la semana</h3>
+            <span>Días activos</span>
+          </div>
+
+          <div class="weekday-bars">
+            {sampleWeekdays.map((wd) => (
+              <div class="bar-row">
+                <span>{wd.label}</span>
+                <div class="bar-track">
+                  <div class="bar-fill" data-bar={wd.pct}></div>
+                </div>
+                <span class="bar-val">{wd.count}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="stats-card">
+          <div class="stats-card-head">
+            <h3>Puntaje por músculo</h3>
+            <span>1.0 primario · 0.5 secundario</span>
+          </div>
+
+          <div class="muscle-mini-list">
+            {sampleMuscles.map((m) => (
+              <div class="muscle-mini-item">
+                <img
+                  src={muscleImageUrl(m.id)!}
+                  alt={m.name}
+                  loading="lazy"
+                  width="52"
+                  height="52"
+                />
+                <div>
+                  <strong>{m.name}</strong>
+                  <span>{m.note}</span>
+                </div>
+                <span class="muscle-score">{m.score}</span>
+              </div>
+            ))}
+          </div>
+
+          <p class="sample-disclosure">
+            Muestra ilustrativa calculada con la fórmula real de <code>StatisticsService</code>.
+            Dentro de la app los valores salen de tu tabla local <code>history</code>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Control multimedia Android -->
+  <section class="section">
+    <div class="container media-split">
+      <div class="app-copy" data-reveal>
+        <h2>Controla tu música sin cambiar de app.</h2>
+        <p>
+          En Android, deslizar el banner superior abre el panel multimedia. Conecta con la sesión
+          activa de otras apps mediante el permiso de acceso a notificaciones, sin abrir ajustes
+          por su cuenta hasta que pulses activar.
+        </p>
+
+        <div class="tab-group" role="group" aria-label="Estado del panel multimedia">
+          <button type="button" class="tab-btn is-active" data-media-step="permission" aria-pressed="true">
+            Antes del permiso
+          </button>
+          <button type="button" class="tab-btn" data-media-step="active" aria-pressed="false">
+            Sesión conectada
+          </button>
+        </div>
+      </div>
+
+      <div class="media-player-mock" data-reveal data-reveal-delay="0.08">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.86rem;opacity:0.9;">
+          <span>Panel multimedia · Banner superior</span>
+          <span>Solo Android</span>
+        </div>
+
+        <div class="media-step-card" data-media-panel="permission">
+          <strong style="font-size:1.15rem;">Acceso a notificaciones necesario</strong>
+          <p style="font-size:0.92rem;opacity:0.9;">
+            Android solo deja leer y controlar sesiones de otras apps cuando el usuario concede este
+            permiso. Pulsa el botón cuando quieras habilitarlo.
+          </p>
+          <button type="button" class="btn btn-sm" style="background:#fff;color:#111917;justify-self:start;" id="media-grant-demo">
+            Simular permiso concedido
+          </button>
+        </div>
+
+        <div class="media-step-card" data-media-panel="active" hidden>
+          <div class="media-track">
+            <div>
+              <strong>Pista de ejemplo</strong>
+              <span id="media-state-label">En pausa · Vista demostrativa</span>
+            </div>
+            <div class="media-controls">
+              <button type="button" class="media-icon-btn" aria-label="Anterior (demostración)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+              </button>
+              <button type="button" class="media-icon-btn is-primary" id="media-play-btn" aria-label="Reproducir o pausar pista de ejemplo" aria-pressed="false">
+                <svg id="media-play-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="media-pause-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              </button>
+              <button type="button" class="media-icon-btn" aria-label="Siguiente (demostración)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="media-bar"><i id="media-progress-fill"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Spectrum — 10 paletas Material 3 -->
+  <section class="section section-mint">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>Diez paletas Material 3 listas para cambiar.</h2>
+        <p>
+          Cada tema combina tres colores semilla en <code>lib/themes.dart</code>. El cambio se
+          aplica al instante y se guarda en el dispositivo. La última en llegar es <strong>Menta</strong>{' '}
+          en <code>{SITE.version}</code>.
+        </p>
+      </div>
+
+      <div class="theme-studio" data-reveal>
+        <div class="theme-swatches" role="group" aria-label="Elegir paleta de Gym Hub">
+          {APP_THEMES.map((t, i) => (
+            <button
+              type="button"
+              class="swatch-btn"
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              data-theme-pick={JSON.stringify(t)}
+            >
+              <div>
+                <strong>{t.label}{t.isNew ? ' · Nueva' : ''}</strong>
+                <small>{t.brightness === 'dark' ? 'Oscuro' : 'Claro'}</small>
+              </div>
+              <div class="swatch-dots" aria-hidden="true">
+                <i style={`background:${t.seeds.primary}`}></i>
+                <i style={`background:${t.seeds.secondary}`}></i>
+                <i style={`background:${t.seeds.tertiary}`}></i>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <div
+          class="theme-preview-card"
+          id="home-theme-preview"
+          style={`--tp-bg:${initialTheme.preview.bg};--tp-surface:${initialTheme.preview.surface};--tp-ink:${initialTheme.preview.ink};--tp-muted:${initialTheme.preview.muted};--tp-border:${initialTheme.preview.border};--tp-primary:${initialTheme.preview.primary};--tp-on-primary:${initialTheme.preview.onPrimary};--tp-secondary:${initialTheme.preview.secondary};--tp-tertiary:${initialTheme.preview.tertiary};--tp-primary-soft:${initialTheme.preview.primarySoft};--tp-secondary-soft:${initialTheme.preview.secondarySoft};`}
+        >
+          <div class="tp-appbar">
+            <strong id="tp-name">{initialTheme.label}</strong>
+            <span id="tp-mode">{initialTheme.brightness === 'dark' ? 'Brillo oscuro' : 'Brillo claro'}</span>
+          </div>
+
+          <div class="tp-card">
+            <strong>Lunes · Empuje</strong>
+            <p id="tp-desc">{initialTheme.description}</p>
+            <div class="tp-pills">
+              <span class="tp-pill" id="tp-pill-1" style={`background:${initialTheme.preview.primarySoft};color:${initialTheme.preview.ink};`}>
+                Primario {initialTheme.seeds.primary}
+              </span>
+              <span class="tp-pill" id="tp-pill-2" style={`background:${initialTheme.preview.secondarySoft};color:${initialTheme.preview.ink};`}>
+                Secundario {initialTheme.seeds.secondary}
+              </span>
+            </div>
+          </div>
+
+          <div class="tp-cta">Guardar rutina</div>
+
+          <a href="/temas" style="font-size:0.9rem;font-weight:600;color:var(--tp-primary);text-align:center;text-underline-offset:3px;">
+            Abrir estudio de temas completo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Closing download CTA -->
+  <section class="section cta-band">
+    <div class="container cta-grid" data-reveal>
+      <div>
+        <h2>Lleva Gym Hub en tu Android hoy mismo.</h2>
+        <p>
+          Descarga el APK publicado en GitHub Releases o revisa el código fuente del proyecto en
+          Flutter. Desde Ajustes puedes comprobar si hay versiones nuevas cuando quieras.
+        </p>
+      </div>
+
+      <div class="cta-box">
+        <a href={SITE.apkDownloadUrl} class="btn btn-primary btn-lg btn-block">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 21h14" />
+          </svg>
+          Descargar APK {SITE.version}
+        </a>
+        <a href="/descargas" class="btn btn-secondary btn-block">
+          Guía de instalación y versiones
+        </a>
+        <div class="cta-meta">
+          <span>{SITE.apkName}</span>
+          <span>{SITE.apkSizeMB}</span>
+        </div>
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<script>
+  // 1. Hero exercise & start/peak switch
+  const heroStart = document.getElementById('hero-img-start') as HTMLImageElement | null;
+  const heroPeak = document.getElementById('hero-img-peak') as HTMLImageElement | null;
+  const heroName = document.getElementById('hero-ex-name');
+  const heroMeta = document.getElementById('hero-ex-meta');
+  let heroPhase: 'start' | 'peak' = 'start';
+
+  const applyPhase = () => {
+    if (!heroStart || !heroPeak) return;
+    heroStart.classList.toggle('is-hidden', heroPhase === 'peak');
+    heroPeak.classList.toggle('is-hidden', heroPhase === 'start');
+    document.querySelectorAll<HTMLButtonElement>('[data-phase]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.phase === heroPhase));
+    });
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-phase]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      heroPhase = btn.dataset.phase === 'peak' ? 'peak' : 'start';
+      applyPhase();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-hero-ex]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const data = JSON.parse(chip.dataset.heroEx || '{}');
+      document.querySelectorAll<HTMLButtonElement>('[data-hero-ex]').forEach((c) => {
+        c.setAttribute('aria-pressed', String(c === chip));
+      });
+      if (heroStart) {
+        heroStart.src = data.start;
+        heroStart.alt = `${data.name} — posición inicial`;
+      }
+      if (heroPeak) {
+        heroPeak.src = data.peak;
+        heroPeak.alt = `${data.name} — punto máximo`;
+      }
+      if (heroName) heroName.textContent = data.name;
+      if (heroMeta) heroMeta.textContent = data.meta;
+    });
+  });
+
+  // 2. Interactive Phone Dock tabs
+  const tabTitles: Record<string, string> = {
+    inicio: 'Lunes',
+    calendario: 'Calendario',
+    estadisticas: 'Estadísticas',
+    configuracion: 'Ajustes',
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-dock-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.dockTab || 'inicio';
+      document.querySelectorAll<HTMLButtonElement>('[data-dock-tab]').forEach((t) => {
+        t.setAttribute('aria-selected', String(t === tab));
+      });
+      document.querySelectorAll<HTMLElement>('[data-tab-panel]').forEach((p) => {
+        p.hidden = p.dataset.tabPanel !== target;
+      });
+      const titleEl = document.getElementById('mock-banner-title');
+      if (titleEl) titleEl.textContent = tabTitles[target] || 'Gym Hub';
+    });
+  });
+
+  // 3. Offline-first SQLite <-> Firestore simulator
+  type SyncItem = { name: string; pending: boolean };
+  const initialItems: SyncItem[] = [
+    { name: 'Press de Banca · 4×8', pending: false },
+    { name: 'Jalón al Pecho · 3×12', pending: false },
+  ];
+  const extraExercises = [
+    'Sentadilla Búlgara · 3×10',
+    'Rueda Abdominal · 3×12',
+    'Plancha · 3×45s',
+    'Peso Muerto Rumano · 4×8',
+  ];
+  let online = true;
+  let extraIdx = 0;
+  let localItems: SyncItem[] = initialItems.map((i) => ({ ...i }));
+
+  const dotEl = document.getElementById('sync-dot');
+  const statusText = document.getElementById('sync-status-text');
+  const netBtn = document.getElementById('sync-toggle-net');
+  const addBtn = document.getElementById('sync-add-btn');
+  const resetBtn = document.getElementById('sync-reset-btn');
+  const localList = document.getElementById('sync-local-list');
+  const cloudList = document.getElementById('sync-cloud-list');
+  const summaryEl = document.getElementById('sync-summary');
+
+  const renderSync = () => {
+    if (!localList || !cloudList) return;
+    localList.innerHTML = localItems
+      .map(
+        (item) => `<li class="sync-row ${item.pending ? 'is-pending' : ''}">
+          <span>${item.name}</span>
+          <span class="state-text">${item.pending ? 'pending = 1' : 'sincronizado'}</span>
+        </li>`
+      )
+      .join('');
+
+    cloudList.innerHTML = localItems
+      .map(
+        (item) => `<li class="sync-row ${item.pending ? 'is-waiting' : ''}">
+          <span>${item.name}</span>
+          <span class="state-text">${item.pending ? 'esperando señal' : 'en Firestore'}</span>
+        </li>`
+      )
+      .join('');
+
+    const pendingCount = localItems.filter((i) => i.pending).length;
+    if (dotEl) dotEl.classList.toggle('is-offline', !online);
+    if (statusText) statusText.textContent = online ? 'Con conexión' : 'Sin conexión';
+    if (netBtn) netBtn.textContent = online ? 'Simular sin conexión' : 'Volver a conectarse';
+    if (summaryEl) {
+      summaryEl.textContent =
+        pendingCount > 0
+          ? `${pendingCount} ${pendingCount === 1 ? 'cambio pendiente' : 'cambios pendientes'} en SQLite. Se enviarán automáticamente al volver la red.`
+          : 'Todo sincronizado entre SQLite y Firestore.';
+    }
+  };
+
+  netBtn?.addEventListener('click', () => {
+    online = !online;
+    if (online) {
+      localItems = localItems.map((i) => ({ ...i, pending: false }));
+    }
+    renderSync();
+  });
+
+  addBtn?.addEventListener('click', () => {
+    const name = extraExercises[extraIdx % extraExercises.length];
+    extraIdx++;
+    localItems.push({ name, pending: !online });
+    renderSync();
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    online = true;
+    extraIdx = 0;
+    localItems = initialItems.map((i) => ({ ...i }));
+    renderSync();
+  });
+  renderSync();
+
+  // 4. Interactive StreakService.calcular() simulator
+  type DayState = 'trained' | 'rest' | 'empty';
+  const defaultStates: DayState[] = [
+    'empty', 'trained', 'rest', 'trained', 'empty',
+    'trained', 'trained', 'rest', 'trained', 'trained', 'rest', 'trained', 'trained', 'rest',
+  ];
+  const weekdayLabels = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Hoy'];
+  let states: DayState[] = [...defaultStates];
+  const streakWrap = document.getElementById('streak-days');
+  const streakCountEl = document.getElementById('streak-count');
+  const streakLabelEl = document.getElementById('streak-label');
+
+  const computeStreak = (arr: DayState[]) => {
+    let cursor = arr.length - 1;
+    if (arr[cursor] === 'empty') cursor--;
+    let count = 0;
+    while (cursor >= 0 && arr[cursor] !== 'empty') {
+      if (arr[cursor] === 'trained') count++;
+      cursor--;
+    }
+    return count;
+  };
+
+  const stateTextMap: Record<DayState, string> = {
+    trained: 'Entrené',
+    rest: 'Descanso',
+    empty: 'Libre',
+  };
+
+  const renderStreak = () => {
+    if (!streakWrap) return;
+    streakWrap.innerHTML = states
+      .map(
+        (st, idx) => `<button type="button" class="streak-day-btn" data-day-idx="${idx}" data-state="${st}" aria-label="${weekdayLabels[idx]}: ${stateTextMap[st]}. Pulsa para cambiar.">
+          <span class="d-wd">${weekdayLabels[idx]}</span>
+          <span class="d-state">${stateTextMap[st]}</span>
+        </button>`
+      )
+      .join('');
+
+    streakWrap.querySelectorAll<HTMLButtonElement>('[data-day-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.dayIdx);
+        const order: DayState[] = ['trained', 'rest', 'empty'];
+        states[i] = order[(order.indexOf(states[i]) + 1) % order.length];
+        renderStreak();
+      });
+    });
+
+    const n = computeStreak(states);
+    if (streakCountEl) streakCountEl.textContent = String(n);
+    if (streakLabelEl) {
+      streakLabelEl.textContent =
+        n === 1 ? 'día de entrenamiento seguido' : 'días de entrenamiento seguidos';
+    }
+  };
+
+  document.getElementById('streak-reset')?.addEventListener('click', () => {
+    states = [...defaultStates];
+    renderStreak();
+  });
+  renderStreak();
+
+  // 5. Media panel Android demo
+  let isPlaying = false;
+  let progressTimer: number | undefined;
+  let pct = 42;
+  const setMediaStep = (step: 'permission' | 'active') => {
+    document.querySelectorAll<HTMLButtonElement>('[data-media-step]').forEach((b) => {
+      const on = b.dataset.mediaStep === step;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    document.querySelectorAll<HTMLElement>('[data-media-panel]').forEach((p) => {
+      p.hidden = p.dataset.mediaPanel !== step;
+    });
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-media-step]').forEach((b) => {
+    b.addEventListener('click', () => setMediaStep(b.dataset.mediaStep === 'active' ? 'active' : 'permission'));
+  });
+  document.getElementById('media-grant-demo')?.addEventListener('click', () => setMediaStep('active'));
+
+  const playBtn = document.getElementById('media-play-btn');
+  const playIcon = document.getElementById('media-play-icon');
+  const pauseIcon = document.getElementById('media-pause-icon');
+  const stateLabel = document.getElementById('media-state-label');
+  const progFill = document.getElementById('media-progress-fill');
+
+  playBtn?.addEventListener('click', () => {
+    isPlaying = !isPlaying;
+    playBtn.setAttribute('aria-pressed', String(isPlaying));
+    if (playIcon) playIcon.toggleAttribute('hidden', isPlaying);
+    if (pauseIcon) pauseIcon.toggleAttribute('hidden', !isPlaying);
+    if (stateLabel) {
+      stateLabel.textContent = isPlaying
+        ? 'Reproduciendo · Vista demostrativa'
+        : 'En pausa · Vista demostrativa';
+    }
+    if (isPlaying) {
+      progressTimer = window.setInterval(() => {
+        pct = (pct + 2) % 100;
+        if (progFill) progFill.style.width = `${pct}%`;
+      }, 450);
+    } else if (progressTimer) {
+      clearInterval(progressTimer);
+    }
+  });
+
+  // 6. Theme spectrum switcher
+  const tpCard = document.getElementById('home-theme-preview');
+  const tpName = document.getElementById('tp-name');
+  const tpMode = document.getElementById('tp-mode');
+  const tpDesc = document.getElementById('tp-desc');
+  const tpPill1 = document.getElementById('tp-pill-1');
+  const tpPill2 = document.getElementById('tp-pill-2');
+
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-pick]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const t = JSON.parse(btn.dataset.themePick || '{}');
+      document.querySelectorAll<HTMLButtonElement>('[data-theme-pick]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      if (tpCard && t.preview) {
+        tpCard.style.setProperty('--tp-bg', t.preview.bg);
+        tpCard.style.setProperty('--tp-surface', t.preview.surface);
+        tpCard.style.setProperty('--tp-ink', t.preview.ink);
+        tpCard.style.setProperty('--tp-muted', t.preview.muted);
+        tpCard.style.setProperty('--tp-border', t.preview.border);
+        tpCard.style.setProperty('--tp-primary', t.preview.primary);
+        tpCard.style.setProperty('--tp-on-primary', t.preview.onPrimary);
+      }
+      if (tpName) tpName.textContent = t.label;
+      if (tpMode) tpMode.textContent = t.brightness === 'dark' ? 'Brillo oscuro' : 'Brillo claro';
+      if (tpDesc) tpDesc.textContent = t.description;
+      if (tpPill1) {
+        tpPill1.textContent = `Primario ${t.seeds.primary}`;
+        tpPill1.style.background = t.preview.primarySoft;
+        tpPill1.style.color = t.preview.ink;
+      }
+      if (tpPill2) {
+        tpPill2.textContent = `Secundario ${t.seeds.secondary}`;
+        tpPill2.style.background = t.preview.secondarySoft;
+        tpPill2.style.color = t.preview.ink;
+      }
+    });
+  });
+</script>
