@@ -35,14 +35,14 @@ const releases = RELEASES.map((release) => localizedRelease(release, locale));
 
   <section class="section">
     <div class="container">
-      <div class="release-list" data-version-history>
+      <div class="release-list" data-version-history data-github-releases data-latest-label={c.latest} data-view-github-label={copy.site.viewGithub} data-download-template={c.download}>
         {releases.map((rel, idx) => (
-          <article class={`release-card ${idx === 0 ? 'is-latest' : ''}`} data-reveal>
+          <article class={`release-card ${idx === 0 ? 'is-latest' : ''}`} data-reveal data-release-version={rel.version}>
             <div class="release-ver">
               <strong>{rel.version}</strong>
               <time datetime={rel.date}>{rel.date}</time>
               {idx === 0 && (
-                <span style="display:inline-block;margin-top:0.55rem;padding:0.2rem 0.6rem;border-radius:999px;background:var(--accent-soft);color:#005a4f;font-size:0.78rem;font-weight:650;">
+                <span data-release-latest-badge style="display:inline-block;margin-top:0.55rem;padding:0.2rem 0.6rem;border-radius:999px;background:var(--accent-soft);color:#005a4f;font-size:0.78rem;font-weight:650;">
                   {c.latest}
                 </span>
               )}
