@@ -1,0 +1,1942 @@
+{
+  "stats": {
+    "total": 601,
+    "categories": {
+      "strength": 491,
+      "cardio": 16,
+      "stretching": 76,
+      "plyometrics": 4,
+      "olympic": 14
+    },
+    "difficulties": {
+      "intermediate": 297,
+      "advanced": 44,
+      "beginner": 260
+    },
+    "bodyParts": {
+      "core": 70,
+      "full_body": 43,
+      "back": 104,
+      "chest": 61,
+      "shoulders": 73,
+      "upper_arms": 65,
+      "upper_legs": 156,
+      "lower_legs": 18,
+      "lower_arms": 11
+    },
+    "mechanics": {
+      "compound": 416,
+      "isolation": 185
+    },
+    "forceTypes": {
+      "pull": 184,
+      "push": 230,
+      "static": 119,
+      "dynamic": 68
+    },
+    "bodyweight": 179,
+    "unilateral": 145,
+    "distinctEquipment": 55,
+    "distinctMuscles": 30,
+    "sourceName": "RepDB Exercise Dataset (free tier)",
+    "sourceUrl": "https://repdb.co"
+  },
+  "exercises": [
+    {
+      "id": "ab-wheel-rollout",
+      "nameEs": "Rueda Abdominal",
+      "nameEn": "Ab Wheel Rollout",
+      "descriptionEs": "Un ejercicio de core haciendo rodar una rueda adelante y atrás, que entrena la antiextensión de la columna.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "ab_wheel",
+      "equipmentImage": "/images/equipment/ab-wheel.webp",
+      "bodyPart": "core",
+      "primaryMuscles": [
+        "rectus_abdominis",
+        "transverse_abdominis"
+      ],
+      "secondaryMuscles": [
+        "anterior_deltoid",
+        "latissimus_dorsi",
+        "obliques",
+        "serratus_anterior"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Arrodíllate en el suelo y agarra las asas de la rueda a la anchura de los hombros.",
+        "Activa fuertemente el core para que la zona lumbar quede neutra.",
+        "Rueda la rueda lentamente hacia adelante, extendiendo el cuerpo lo más lejos que puedas controlar.",
+        "Detente antes de que las caderas se hundan o la espalda se arquee.",
+        "Tira de la rueda de regreso hacia las rodillas contrayendo los abdominales."
+      ],
+      "tipsEs": [
+        "Activa el core antes de cada repetición — no dejes que la lumbar se arquee.",
+        "Aumenta el rango progresivamente, parando antes de que las caderas se hundan.",
+        "Usa un tope contra la pared si no puedes controlar la posición baja."
+      ],
+      "met": 6,
+      "images": {
+        "start": "/images/exercises/ab-wheel-rollout-start.webp",
+        "peak": "/images/exercises/ab-wheel-rollout-peak.webp"
+      }
+    },
+    {
+      "id": "arnold-press",
+      "nameEs": "Press Arnold",
+      "nameEn": "Arnold Press",
+      "descriptionEs": "Un press de hombros con mancuernas que rota las palmas durante el ascenso, dirigido al deltoides anterior y lateral.",
+      "category": "strength",
+      "forceType": "push",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "dumbbell",
+      "equipmentImage": "/images/equipment/dumbbell.webp",
+      "bodyPart": "shoulders",
+      "primaryMuscles": [
+        "anterior_deltoid",
+        "lateral_deltoid"
+      ],
+      "secondaryMuscles": [
+        "serratus_anterior",
+        "trapezius",
+        "triceps_brachii"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Sostén un par de mancuernas a la altura de los hombros con las palmas mirando hacia ti.",
+        "Empuja las mancuernas sobre la cabeza mientras rotas las palmas hacia adelante.",
+        "Extiende los brazos por completo en la parte superior sin bloquear los codos.",
+        "Invierte el movimiento y rota de vuelta a la posición inicial.",
+        "Repite el número de repeticiones deseado."
+      ],
+      "tipsEs": [
+        "Evita arquear la zona lumbar al empujar hacia arriba.",
+        "Mantén las muñecas firmes y alineadas con los antebrazos.",
+        "Controla la bajada en lugar de dejar caer el peso."
+      ],
+      "met": 6,
+      "images": {
+        "start": "/images/exercises/arnold-press-start.webp",
+        "peak": "/images/exercises/arnold-press-peak.webp"
+      }
+    },
+    {
+      "id": "bench-press",
+      "nameEs": "Press de Banca con Barra",
+      "nameEn": "Barbell Bench Press",
+      "descriptionEs": "Un movimiento compuesto de empuje que trabaja el pecho, los hombros y los tríceps.",
+      "category": "strength",
+      "forceType": "push",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "barbell",
+      "equipmentImage": "/images/equipment/barbell.webp",
+      "bodyPart": "chest",
+      "primaryMuscles": [
+        "pectoralis_major"
+      ],
+      "secondaryMuscles": [
+        "anterior_deltoid",
+        "triceps_brachii"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength",
+        "power"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Acuéstate en el banco con los ojos bajo la barra.",
+        "Agarra la barra ligeramente más ancho que la anchura de los hombros.",
+        "Saca la barra del rack y bájala hasta el centro del pecho.",
+        "Empuja la barra de vuelta hasta la extensión completa de los brazos.",
+        "Repite el número de repeticiones deseado."
+      ],
+      "tipsEs": [
+        "Mantén los pies planos en el suelo.",
+        "Conserva una ligera curvatura en la zona lumbar.",
+        "Impulsa con las piernas para dar estabilidad."
+      ],
+      "met": 6,
+      "images": {
+        "start": "/images/exercises/bench-press-start.webp",
+        "peak": "/images/exercises/bench-press-peak.webp"
+      }
+    },
+    {
+      "id": "lat-pulldown",
+      "nameEs": "Jalón al Pecho",
+      "nameEn": "Lat Pulldown",
+      "descriptionEs": "Un ejercicio en máquina de polea que trabaja el dorsal ancho.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "compound",
+      "difficulty": "beginner",
+      "equipment": "cable",
+      "equipmentImage": "/images/equipment/cable.webp",
+      "bodyPart": "back",
+      "primaryMuscles": [
+        "latissimus_dorsi"
+      ],
+      "secondaryMuscles": [
+        "biceps_brachii",
+        "posterior_deltoid",
+        "rhomboids"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Siéntate en la máquina de jalón con los muslos sujetos bajo los rodillos.",
+        "Agarra la barra ancha con un agarre en pronación.",
+        "Jala la barra hasta la parte superior del pecho apretando los dorsales.",
+        "Regresa la barra lentamente a la posición inicial.",
+        "Repite."
+      ],
+      "tipsEs": [
+        "Inicia el tirón bajando los omóplatos, no doblando los codos.",
+        "Evita balancear el torso para mover el peso.",
+        "Dirige los codos hacia abajo y atrás, no hacia fuera."
+      ],
+      "met": 6,
+      "images": {
+        "start": "/images/exercises/lat-pulldown-start.webp",
+        "peak": "/images/exercises/lat-pulldown-peak.webp"
+      }
+    },
+    {
+      "id": "bicep-curl",
+      "nameEs": "Curl de Bíceps con Mancuernas",
+      "nameEn": "Dumbbell Bicep Curl",
+      "descriptionEs": "Un ejercicio de aislamiento que trabaja los bíceps.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "isolation",
+      "difficulty": "beginner",
+      "equipment": "dumbbell",
+      "equipmentImage": "/images/equipment/dumbbell.webp",
+      "bodyPart": "upper_arms",
+      "primaryMuscles": [
+        "biceps_brachii"
+      ],
+      "secondaryMuscles": [
+        "brachialis",
+        "forearm_flexors"
+      ],
+      "goals": [
+        "hypertrophy"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Párate sosteniendo mancuernas a los lados, palmas hacia adelante.",
+        "Sube las mancuernas hacia los hombros.",
+        "Aprieta en la parte superior, luego baja de forma controlada.",
+        "Repite."
+      ],
+      "tipsEs": [
+        "Mantén los codos pegados a los costados.",
+        "Evita balancear las mancuernas."
+      ],
+      "met": 5,
+      "images": {
+        "start": "/images/exercises/bicep-curl-start.webp",
+        "peak": "/images/exercises/bicep-curl-peak.webp"
+      }
+    },
+    {
+      "id": "tricep-pushdown",
+      "nameEs": "Jalón de Tríceps en Cable",
+      "nameEn": "Cable Tricep Pushdown",
+      "descriptionEs": "Un ejercicio de aislamiento para los tríceps usando una máquina de cable.",
+      "category": "strength",
+      "forceType": "push",
+      "mechanic": "isolation",
+      "difficulty": "beginner",
+      "equipment": "cable",
+      "equipmentImage": "/images/equipment/cable.webp",
+      "bodyPart": "upper_arms",
+      "primaryMuscles": [
+        "triceps_brachii"
+      ],
+      "secondaryMuscles": [],
+      "goals": [
+        "hypertrophy"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Párate frente a una máquina de cable con un accesorio de barra recta.",
+        "Agarra la barra y pega los codos a los costados.",
+        "Empuja la barra hacia abajo hasta que los brazos estén completamente extendidos.",
+        "Regresa lentamente a la posición inicial.",
+        "Repite."
+      ],
+      "tipsEs": [
+        "Mantén el torso erguido.",
+        "Solo deben moverse los antebrazos."
+      ],
+      "met": 5,
+      "images": {
+        "start": "/images/exercises/tricep-pushdown-start.webp",
+        "peak": "/images/exercises/tricep-pushdown-peak.webp"
+      }
+    },
+    {
+      "id": "plank",
+      "nameEs": "Plancha",
+      "nameEn": "Plank",
+      "descriptionEs": "Un ejercicio isométrico de core que fortalece toda la zona media.",
+      "category": "strength",
+      "forceType": "static",
+      "mechanic": "compound",
+      "difficulty": "beginner",
+      "equipment": null,
+      "equipmentImage": null,
+      "bodyPart": "core",
+      "primaryMuscles": [
+        "rectus_abdominis",
+        "transverse_abdominis"
+      ],
+      "secondaryMuscles": [
+        "erector_spinae"
+      ],
+      "goals": [
+        "endurance",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": true,
+      "instructionsEs": [
+        "Apoya los antebrazos en el suelo con los codos bajo los hombros.",
+        "Extiende las piernas hacia atrás y apóyate sobre los dedos de los pies.",
+        "Mantén el cuerpo en línea recta de la cabeza a los talones.",
+        "Contrae el core y aprieta los glúteos.",
+        "Mantén la posición durante el tiempo deseado.",
+        "Baja las rodillas para salir de la posición."
+      ],
+      "tipsEs": [
+        "No dejes que las caderas caigan ni se eleven.",
+        "Aprieta los glúteos y los cuádriceps."
+      ],
+      "met": 3.5,
+      "images": {
+        "main": "/images/exercises/plank-main.webp"
+      }
+    },
+    {
+      "id": "romanian-deadlift",
+      "nameEs": "Peso Muerto Rumano",
+      "nameEn": "Romanian Deadlift",
+      "descriptionEs": "Un movimiento de bisagra de cadera que enfatiza los isquiotibiales y los glúteos.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "barbell",
+      "equipmentImage": "/images/equipment/barbell.webp",
+      "bodyPart": "upper_legs",
+      "primaryMuscles": [
+        "gluteus_maximus",
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "erector_spinae"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Párate sosteniendo la barra a la altura de las caderas con agarre prono.",
+        "Bisagra en las caderas empujándolas hacia atrás mientras mantienes las piernas casi rectas.",
+        "Baja la barra a lo largo de las piernas hasta sentir el estiramiento de los isquiotibiales.",
+        "Empuja las caderas hacia adelante para volver a la posición de pie.",
+        "Repite."
+      ],
+      "tipsEs": [
+        "No redondees la espalda baja; mantén la columna neutra.",
+        "Baja solo hasta donde llegues sin perder la postura.",
+        "Aprieta los dorsales para mantener la barra cerca del cuerpo."
+      ],
+      "met": 6,
+      "images": {
+        "start": "/images/exercises/romanian-deadlift-start.webp",
+        "peak": "/images/exercises/romanian-deadlift-peak.webp"
+      }
+    },
+    {
+      "id": "leg-press",
+      "nameEs": "Prensa de Piernas",
+      "nameEn": "Leg Press",
+      "descriptionEs": "Un movimiento compuesto en máquina para cuádriceps y glúteos.",
+      "category": "strength",
+      "forceType": "push",
+      "mechanic": "compound",
+      "difficulty": "beginner",
+      "equipment": "leg_press",
+      "equipmentImage": "/images/equipment/leg-press.webp",
+      "bodyPart": "upper_legs",
+      "primaryMuscles": [
+        "gluteus_maximus",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Siéntate en la prensa de piernas con los pies a la anchura de los hombros sobre la plataforma.",
+        "Suelta los seguros y baja la plataforma doblando las rodillas.",
+        "Empuja la plataforma hacia arriba hasta que las piernas queden casi rectas.",
+        "No bloquees las rodillas en la parte superior.",
+        "Repite."
+      ],
+      "tipsEs": [
+        "Mantén la zona lumbar pegada al respaldo en todo momento.",
+        "Baja solo hasta donde la cadera no se despegue.",
+        "Alinea las rodillas con las puntas de los pies."
+      ],
+      "met": 6,
+      "images": {
+        "start": "/images/exercises/leg-press-start.webp",
+        "peak": "/images/exercises/leg-press-peak.webp"
+      }
+    },
+    {
+      "id": "bulgarian-split-squat",
+      "nameEs": "Sentadilla Búlgara",
+      "nameEn": "Bulgarian Split Squat",
+      "descriptionEs": "Una variante de sentadilla unilateral con el pie trasero elevado.",
+      "category": "strength",
+      "forceType": "push",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "dumbbell",
+      "equipmentImage": "/images/equipment/dumbbell.webp",
+      "bodyPart": "upper_legs",
+      "primaryMuscles": [
+        "gluteus_maximus",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": true,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Colócate de pie frente a un banco y apoya un pie detrás sobre el banco.",
+        "Sujeta mancuernas a los lados.",
+        "Baja el cuerpo hasta que el muslo delantero quede paralelo al suelo.",
+        "Empuja con el talón delantero para volver a la posición de pie.",
+        "Repite en ambos lados."
+      ],
+      "tipsEs": [
+        "Mantén casi todo el peso sobre la pierna adelantada.",
+        "Ajusta la distancia al banco hasta que la zancada sea estable.",
+        "Completa todas las repeticiones con una pierna antes de cambiar."
+      ],
+      "met": 6,
+      "images": {
+        "start": "/images/exercises/bulgarian-split-squat-start.webp",
+        "peak": "/images/exercises/bulgarian-split-squat-peak.webp"
+      }
+    },
+    {
+      "id": "hip-thrust",
+      "nameEs": "Hip thrust con barra",
+      "nameEn": "Barbell Hip Thrust",
+      "descriptionEs": "Un ejercicio compuesto para glúteos que utiliza una barra apoyada sobre las caderas.",
+      "category": "strength",
+      "forceType": "push",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "barbell",
+      "equipmentImage": "/images/equipment/barbell.webp",
+      "bodyPart": "upper_legs",
+      "primaryMuscles": [
+        "gluteus_maximus",
+        "gluteus_medius"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Siéntate en el suelo con la parte superior de la espalda contra un banco y la barra sobre las caderas.",
+        "Empuja las caderas hacia arriba hasta que los muslos queden paralelos al suelo.",
+        "Aprieta los glúteos en la parte superior.",
+        "Baja las caderas de nuevo con control.",
+        "Repite."
+      ],
+      "tipsEs": [
+        "Mantén la barbilla recogida y las costillas abajo.",
+        "Empuja a través de los talones, no de las puntas.",
+        "Evita arquear la zona lumbar en la parte alta."
+      ],
+      "met": 6,
+      "images": {
+        "start": "/images/exercises/hip-thrust-start.webp",
+        "peak": "/images/exercises/hip-thrust-peak.webp"
+      }
+    },
+    {
+      "id": "hanging-leg-raise",
+      "nameEs": "Elevación de Piernas Colgado",
+      "nameEn": "Hanging Leg Raise",
+      "descriptionEs": "Un ejercicio avanzado de core realizado colgado de una barra.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "isolation",
+      "difficulty": "intermediate",
+      "equipment": "pull_up_bar",
+      "equipmentImage": "/images/equipment/pull-up-bar.webp",
+      "bodyPart": "core",
+      "primaryMuscles": [
+        "hip_flexors",
+        "rectus_abdominis"
+      ],
+      "secondaryMuscles": [
+        "obliques"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Cuélgate de una barra de dominadas con agarre prono.",
+        "Sube las piernas hacia adelante hasta que queden paralelas al suelo.",
+        "Mantén brevemente y baja de forma controlada.",
+        "Evita balancearte.",
+        "Repite."
+      ],
+      "tipsEs": [
+        "Inclina la pelvis hacia atrás al subir las piernas.",
+        "Empieza cada repetición desde una posición completamente quieta.",
+        "Flexiona las rodillas si con las piernas rectas resulta demasiado difícil."
+      ],
+      "met": 5,
+      "images": {
+        "start": "/images/exercises/hanging-leg-raise-start.webp",
+        "peak": "/images/exercises/hanging-leg-raise-peak.webp"
+      }
+    },
+    {
+      "id": "kettlebell-swing",
+      "nameEs": "Swing con pesa rusa",
+      "nameEn": "Kettlebell Swing",
+      "descriptionEs": "Un movimiento explosivo de bisagra de cadera con pesa rusa para potencia y acondicionamiento físico.",
+      "category": "strength",
+      "forceType": "dynamic",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "kettlebell",
+      "equipmentImage": "/images/equipment/kettlebell.webp",
+      "bodyPart": "upper_legs",
+      "primaryMuscles": [
+        "gluteus_maximus",
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "erector_spinae",
+        "quadriceps"
+      ],
+      "goals": [
+        "power",
+        "endurance"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Párate con los pies a la anchura de los hombros y la pesa rusa en el suelo por delante.",
+        "Bisagra en las caderas, agarra la pesa rusa y llévala hacia atrás entre las piernas.",
+        "Extiende las caderas de forma explosiva para balancear la pesa rusa hasta la altura del pecho.",
+        "Deja que la pesa rusa vuelva a balancearse entre las piernas.",
+        "Repite en un movimiento fluido."
+      ],
+      "tipsEs": [
+        "La fuerza nace de la cadera, no de los brazos.",
+        "Aprieta glúteos y abdomen en la parte alta del swing.",
+        "Es una bisagra de cadera, no una sentadilla."
+      ],
+      "met": 8,
+      "images": {
+        "start": "/images/exercises/kettlebell-swing-start.webp",
+        "peak": "/images/exercises/kettlebell-swing-peak.webp"
+      }
+    },
+    {
+      "id": "burpees",
+      "nameEs": "Burpees",
+      "nameEn": "Burpees",
+      "descriptionEs": "Un ejercicio de acondicionamiento de cuerpo completo que combina sentadilla, plank, flexión y salto.",
+      "category": "cardio",
+      "forceType": "dynamic",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": null,
+      "equipmentImage": null,
+      "bodyPart": "full_body",
+      "primaryMuscles": [
+        "gluteus_maximus",
+        "pectoralis_major",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "anterior_deltoid",
+        "rectus_abdominis",
+        "triceps_brachii"
+      ],
+      "goals": [
+        "endurance",
+        "power"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": true,
+      "instructionsEs": [
+        "Mantente en pie con los pies a la anchura de los hombros.",
+        "Baja en sentadilla y apoya las manos en el suelo delante de ti.",
+        "Salta o lleva los pies atrás a la posición de plank y haz una flexión.",
+        "Salta o lleva los pies adelante hasta las manos.",
+        "Levántate y salta explosivamente con los brazos arriba."
+      ],
+      "tipsEs": [
+        "Mantén la espalda recta en el plank — no dejes caer las caderas.",
+        "Aterriza suavemente del salto.",
+        "Escálalo dando pasos atrás en lugar de saltar."
+      ],
+      "met": 8,
+      "images": {
+        "main": "/images/exercises/burpees-main.webp"
+      }
+    },
+    {
+      "id": "air-bike",
+      "nameEs": "Bicicleta de Aire",
+      "nameEn": "Air Bike",
+      "descriptionEs": "Un ejercicio de cuerpo completo en bicicleta de aire que combina el empuje y la tracción de los brazos con el pedaleo continuo.",
+      "category": "cardio",
+      "forceType": "push",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "air_bike",
+      "equipmentImage": "/images/equipment/air-bike.webp",
+      "bodyPart": "full_body",
+      "primaryMuscles": [
+        "hamstrings",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "gluteus_maximus",
+        "latissimus_dorsi",
+        "pectoralis_major",
+        "rectus_abdominis"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Siéntate en la bicicleta de aire y sujeta los manillares móviles.",
+        "Coloca los pies en los pedales y contrae el core.",
+        "Empuja y jala los manillares mientras pedaleas a un ritmo constante.",
+        "Impulsa con brazos y piernas para mantener la potencia.",
+        "Continúa durante la duración o distancia deseada."
+      ],
+      "tipsEs": [
+        "Mantén las rodillas alineadas con los pedales al pedalear.",
+        "Evita encorvar la espalda cuando aumente la fatiga.",
+        "Respira de forma rítmica para sostener la potencia."
+      ],
+      "met": 8,
+      "images": {
+        "main": "/images/exercises/air-bike-main.webp"
+      }
+    },
+    {
+      "id": "standing-calf-raise",
+      "nameEs": "Elevación de Talones de Pie",
+      "nameEn": "Standing Calf Raise",
+      "descriptionEs": "Una elevación de talones realizada de pie para desarrollar el gastrocnemio a través de un rango completo de movimiento.",
+      "category": "strength",
+      "forceType": "push",
+      "mechanic": "isolation",
+      "difficulty": "beginner",
+      "equipment": "standing_calf_raise_machine",
+      "equipmentImage": "/images/equipment/standing-calf-raise-machine.webp",
+      "bodyPart": "lower_legs",
+      "primaryMuscles": [
+        "gastrocnemius"
+      ],
+      "secondaryMuscles": [
+        "soleus"
+      ],
+      "goals": [
+        "hypertrophy"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Párate en el borde de una plataforma o máquina de elevación de talones.",
+        "Baja los talones por debajo de la plataforma.",
+        "Empuja hacia arriba de puntillas.",
+        "Baja lentamente.",
+        "Repite."
+      ],
+      "tipsEs": [
+        "Haz una pausa en la parte superior para maximizar la contracción.",
+        "Bajar el talón completamente aumenta el rango de movimiento."
+      ],
+      "met": 5,
+      "images": {
+        "start": "/images/exercises/machine-calf-raise-start.webp",
+        "peak": "/images/exercises/machine-calf-raise-peak.webp"
+      }
+    },
+    {
+      "id": "wrist-curl",
+      "nameEs": "Curl de Muñeca con Mancuernas Bilateral",
+      "nameEn": "Bilateral Dumbbell Wrist Curl",
+      "descriptionEs": "Un curl de muñeca con mancuernas realizado con ambos brazos a la vez, que aísla los flexores del antebrazo para un entrenamiento eficiente.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "isolation",
+      "difficulty": "beginner",
+      "equipment": "dumbbell",
+      "equipmentImage": "/images/equipment/dumbbell.webp",
+      "bodyPart": "lower_arms",
+      "primaryMuscles": [
+        "forearm_flexors"
+      ],
+      "secondaryMuscles": [
+        "brachioradialis"
+      ],
+      "goals": [
+        "hypertrophy"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Siéntate en un banco sujetando una mancuerna en cada mano, con los antebrazos apoyados sobre los muslos, palmas hacia arriba.",
+        "Deja que ambas mancuernas rueden hacia las puntas de los dedos.",
+        "Flexiona las muñecas para levantar ambas mancuernas.",
+        "Aprieta arriba y baja con control.",
+        "Repite el número deseado de repeticiones."
+      ],
+      "tipsEs": [
+        "Mantén los antebrazos apoyados en los muslos durante todo el movimiento — solo se mueven las muñecas.",
+        "Usa una carga por mano más ligera que en la versión unilateral, ya que ambos lados trabajan a la vez."
+      ],
+      "met": 5,
+      "images": {
+        "start": "/images/exercises/wrist-curl-start.webp",
+        "peak": "/images/exercises/wrist-curl-peak.webp"
+      }
+    },
+    {
+      "id": "hammer-curl",
+      "nameEs": "Curl de Martillo con Mancuernas",
+      "nameEn": "Dumbbell Hammer Curl",
+      "descriptionEs": "Una variación del curl de bíceps con agarre neutro que trabaja el braquiorradial.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "isolation",
+      "difficulty": "beginner",
+      "equipment": "dumbbell",
+      "equipmentImage": "/images/equipment/dumbbell.webp",
+      "bodyPart": "upper_arms",
+      "primaryMuscles": [
+        "biceps_brachii",
+        "brachialis"
+      ],
+      "secondaryMuscles": [
+        "forearm_flexors"
+      ],
+      "goals": [
+        "hypertrophy"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "De pie, sujeta las mancuernas a los lados con las palmas enfrentadas.",
+        "Sube las mancuernas manteniendo las palmas hacia adentro.",
+        "Aprieta en la parte alta y baja de forma controlada.",
+        "Repite."
+      ],
+      "tipsEs": [
+        "Mantén los codos pegados al torso durante todo el recorrido.",
+        "Evita balancear el cuerpo para impulsar las mancuernas.",
+        "Las muñecas van firmes y neutras durante todo el curl."
+      ],
+      "met": 5,
+      "images": {
+        "start": "/images/exercises/hammer-curl-start.webp",
+        "peak": "/images/exercises/hammer-curl-peak.webp"
+      }
+    },
+    {
+      "id": "face-pull",
+      "nameEs": "Face Pull en Polea",
+      "nameEn": "Cable Face Pull",
+      "descriptionEs": "Un ejercicio de cable que trabaja los deltoides posteriores y los rotadores externos.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "compound",
+      "difficulty": "beginner",
+      "equipment": "cable",
+      "equipmentImage": "/images/equipment/cable.webp",
+      "bodyPart": "shoulders",
+      "primaryMuscles": [
+        "posterior_deltoid",
+        "rhomboids"
+      ],
+      "secondaryMuscles": [
+        "trapezius"
+      ],
+      "goals": [
+        "hypertrophy",
+        "rehabilitation"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Engancha una cuerda en una polea alta.",
+        "Tira de la cuerda hacia tu cara, separando los extremos.",
+        "Aprieta los deltoides posteriores y los rotadores externos.",
+        "Regresa a la posición inicial de forma controlada.",
+        "Repite."
+      ],
+      "tipsEs": [
+        "Mantén los codos altos, alineados con los hombros.",
+        "Junta las escápulas al final de cada repetición.",
+        "Trabaja con peso ligero para no perder la técnica."
+      ],
+      "met": 6,
+      "images": {
+        "start": "/images/exercises/face-pull-start.webp",
+        "peak": "/images/exercises/face-pull-peak.webp"
+      }
+    },
+    {
+      "id": "dips",
+      "nameEs": "Fondos para Pecho",
+      "nameEn": "Chest Dips",
+      "descriptionEs": "Un ejercicio compuesto de peso corporal que trabaja el pecho inferior y los tríceps.",
+      "category": "strength",
+      "forceType": "push",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "dip_station",
+      "equipmentImage": "/images/equipment/dip-station.webp",
+      "bodyPart": "chest",
+      "primaryMuscles": [
+        "pectoralis_major",
+        "triceps_brachii"
+      ],
+      "secondaryMuscles": [
+        "anterior_deltoid"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Agarra las barras paralelas y súbete a la posición superior con los brazos extendidos.",
+        "Inclina el torso ligeramente hacia adelante.",
+        "Baja el cuerpo doblando los codos hasta que los hombros queden por debajo de los codos.",
+        "Vuelve a empujar hasta la posición inicial.",
+        "Repite."
+      ],
+      "tipsEs": [
+        "Acentúa la inclinación del torso si quieres más trabajo de pecho.",
+        "Detén la bajada si notas molestia en el hombro.",
+        "Evita encoger los hombros hacia las orejas al empujar."
+      ],
+      "met": 6,
+      "images": {
+        "start": "/images/exercises/dips-start.webp",
+        "peak": "/images/exercises/dips-peak.webp"
+      }
+    },
+    {
+      "id": "russian-twist",
+      "nameEs": "Giro Ruso",
+      "nameEn": "Russian Twist",
+      "descriptionEs": "Un ejercicio de core rotacional que trabaja los oblicuos.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "isolation",
+      "difficulty": "beginner",
+      "equipment": null,
+      "equipmentImage": null,
+      "bodyPart": "core",
+      "primaryMuscles": [
+        "obliques",
+        "rectus_abdominis"
+      ],
+      "secondaryMuscles": [
+        "hip_flexors"
+      ],
+      "goals": [
+        "hypertrophy"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": true,
+      "instructionsEs": [
+        "Siéntate en el suelo con las rodillas flexionadas e inclínate ligeramente hacia atrás.",
+        "Junta las manos o sostén un peso a la altura del pecho.",
+        "Rota el torso hacia un lado, luego hacia el otro.",
+        "Mantén el core apretado en todo momento.",
+        "Repite."
+      ],
+      "tipsEs": [
+        "Gira desde el torso, no solo con los brazos.",
+        "Mantén la espalda recta aunque estés ligeramente reclinado.",
+        "Hazlo lento y controlado; la velocidad resta trabajo a los oblicuos."
+      ],
+      "met": 3.5,
+      "images": {
+        "start": "/images/exercises/russian-twist-start.webp",
+        "peak": "/images/exercises/russian-twist-peak.webp"
+      }
+    },
+    {
+      "id": "box-jump",
+      "nameEs": "Salto al Cajón",
+      "nameEn": "Box Jump",
+      "descriptionEs": "Un salto pliométrico desde media sentadilla a un cajón estable, que entrena la potencia del tren inferior.",
+      "category": "plyometrics",
+      "forceType": "dynamic",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "plyo_box",
+      "equipmentImage": "/images/equipment/plyo-box.webp",
+      "bodyPart": "upper_legs",
+      "primaryMuscles": [
+        "gluteus_maximus",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "gastrocnemius",
+        "hamstrings",
+        "soleus"
+      ],
+      "goals": [
+        "power"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Mantente a unos 30 cm frente a un cajón firme con los pies a la anchura de los hombros.",
+        "Baja a una media sentadilla y balancea los brazos atrás.",
+        "Lanza los brazos arriba y salta explosivamente al cajón.",
+        "Aterriza suave con los pies planos y rodillas flexionadas.",
+        "Baja caminando — no saltando — y reinicia."
+      ],
+      "tipsEs": [
+        "Baja siempre caminando — los saltos hacia abajo repetidos sobrecargan el Aquiles.",
+        "Aterriza suave con todo el pie, rodillas alineadas con los dedos.",
+        "Elige una altura que puedas superar sin doblar la cadera."
+      ],
+      "met": 7,
+      "images": {
+        "start": "/images/exercises/box-jump-start.webp",
+        "peak": "/images/exercises/box-jump-peak.webp"
+      }
+    },
+    {
+      "id": "clean-and-jerk",
+      "nameEs": "Clean and Jerk",
+      "nameEn": "Clean and Jerk",
+      "descriptionEs": "Un levantamiento olímpico en dos partes: cargas la barra hasta los hombros y luego la impulsas por encima de la cabeza en posición de tijera.",
+      "category": "olympic",
+      "forceType": "dynamic",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "barbell",
+      "equipmentImage": "/images/equipment/barbell.webp",
+      "bodyPart": "full_body",
+      "primaryMuscles": [
+        "anterior_deltoid",
+        "gluteus_maximus",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "erector_spinae",
+        "trapezius",
+        "triceps_brachii"
+      ],
+      "goals": [
+        "power",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Lleva la barra cargada desde el suelo hasta los hombros como en un clean.",
+        "Ponte completamente erguido con la barra apoyada en los deltoides anteriores.",
+        "Flexiona ligeramente las rodillas y lanza la barra sobre la cabeza de forma explosiva.",
+        "Separa las piernas para recibir la barra con los brazos extendidos.",
+        "Recupera la posición juntando los pies."
+      ],
+      "tipsEs": [
+        "Ponte de pie por completo y recoloca tu posición antes de iniciar el envión.",
+        "Impulsa la barra con las piernas, no solo con los brazos.",
+        "Bloquea los brazos mientras los pies aterrizan en la tijera."
+      ],
+      "met": 8,
+      "images": {
+        "start": "/images/exercises/clean-and-jerk-start.webp",
+        "peak": "/images/exercises/clean-and-jerk-peak.webp"
+      }
+    },
+    {
+      "id": "pigeon-stretch",
+      "nameEs": "Estiramiento de la Paloma",
+      "nameEn": "Pigeon Stretch",
+      "descriptionEs": "Un estiramiento sentado en el suelo para los glúteos y la cadera externa, con la espinilla delantera cruzada al frente.",
+      "category": "stretching",
+      "forceType": "static",
+      "mechanic": "compound",
+      "difficulty": "beginner",
+      "equipment": null,
+      "equipmentImage": null,
+      "bodyPart": "upper_legs",
+      "primaryMuscles": [
+        "gluteus_maximus"
+      ],
+      "secondaryMuscles": [
+        "gluteus_medius",
+        "hip_flexors"
+      ],
+      "goals": [
+        "mobility"
+      ],
+      "isUnilateral": true,
+      "isBodyweight": true,
+      "instructionsEs": [
+        "Desde cuadrupedia, lleva una rodilla adelante y apoya la espinilla cruzada al frente.",
+        "Extiende la otra pierna recta hacia atrás, con el empeine en el suelo.",
+        "Baja la cadera hacia el suelo y mantenla cuadrada.",
+        "Mantén de 20 a 30 segundos, respirando de forma constante.",
+        "Cambia de lado y repite."
+      ],
+      "tipsEs": [
+        "Coloca un cojín bajo la cadera si no llega al suelo.",
+        "Camina las manos hacia adelante para profundizar el estiramiento."
+      ],
+      "met": 5,
+      "images": {
+        "main": "/images/exercises/pigeon-stretch-main.webp"
+      }
+    },
+    {
+      "id": "archer-push-ups",
+      "nameEs": "Push-Ups Arquero",
+      "nameEn": "Archer Push Ups",
+      "descriptionEs": "Una flexión ancha bajando hacia una mano mientras el brazo contrario permanece estirado, cargando un lado cada vez.",
+      "category": "strength",
+      "forceType": "push",
+      "mechanic": "compound",
+      "difficulty": "advanced",
+      "equipment": null,
+      "equipmentImage": null,
+      "bodyPart": "chest",
+      "primaryMuscles": [
+        "pectoralis_major"
+      ],
+      "secondaryMuscles": [
+        "anterior_deltoid",
+        "rectus_abdominis",
+        "serratus_anterior",
+        "triceps_brachii"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": true,
+      "instructionsEs": [
+        "Colócate en posición de push-up amplia con los brazos extendidos.",
+        "Bájate hacia una mano mientras mantienes el otro brazo extendido.",
+        "Mantén el core apretado y el cuerpo en línea recta.",
+        "Empuja de vuelta a la posición inicial.",
+        "Alterna lados en cada repetición el número de veces deseado."
+      ],
+      "tipsEs": [
+        "Mantén las caderas paralelas al suelo mientras te desplazas hacia el lado.",
+        "Deja que el brazo estirado ayude lo menos posible.",
+        "Empieza con flexiones anchas y desplázate un poco más en cada sesión."
+      ],
+      "met": 5,
+      "images": {
+        "start": "/images/exercises/archer-push-ups-start.webp",
+        "peak": "/images/exercises/archer-push-ups-peak.webp"
+      }
+    },
+    {
+      "id": "cable-chest-press",
+      "nameEs": "Press de Pecho con Cable",
+      "nameEn": "Cable Chest Press",
+      "descriptionEs": "Un press de pecho de pie en polea que ofrece tensión constante sobre el pectoral durante todo el recorrido.",
+      "category": "strength",
+      "forceType": "push",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "cable",
+      "equipmentImage": "/images/equipment/cable.webp",
+      "bodyPart": "chest",
+      "primaryMuscles": [
+        "pectoralis_major"
+      ],
+      "secondaryMuscles": [
+        "anterior_deltoid",
+        "serratus_anterior",
+        "triceps_brachii"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Ajusta los cables a la altura del pecho y colócate de espaldas a la máquina.",
+        "Sujeta un agarre en cada mano y da un paso adelante adoptando una postura escalonada.",
+        "Empuja los agarres hacia adelante hasta extender los brazos completamente.",
+        "Aprieta el pecho en la parte superior.",
+        "Vuelve de forma controlada y repite."
+      ],
+      "tipsEs": [
+        "Evita que los hombros se adelanten al extender los brazos.",
+        "Mantén el core activo para no perder el equilibrio.",
+        "Mantén las muñecas rectas durante la fase de empuje."
+      ],
+      "met": 6,
+      "images": {
+        "start": "/images/exercises/cable-chest-press-start.webp",
+        "peak": "/images/exercises/cable-chest-press-peak.webp"
+      }
+    },
+    {
+      "id": "cable-fly",
+      "nameEs": "Aperturas con Cable",
+      "nameEn": "Cable Fly",
+      "descriptionEs": "Un ejercicio de aislamiento para el pecho con resistencia de cable para tensión constante.",
+      "category": "strength",
+      "forceType": "push",
+      "mechanic": "isolation",
+      "difficulty": "intermediate",
+      "equipment": "cable",
+      "equipmentImage": "/images/equipment/cable.webp",
+      "bodyPart": "chest",
+      "primaryMuscles": [
+        "pectoralis_major"
+      ],
+      "secondaryMuscles": [
+        "anterior_deltoid"
+      ],
+      "goals": [
+        "hypertrophy"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Colócate entre dos columnas de cable con los agarres enganchados a las poleas altas.",
+        "Con una ligera flexión en los codos, abre los brazos hacia los lados.",
+        "Junta las manos frente al pecho en un movimiento de abrazo.",
+        "Vuelve lentamente a la posición inicial.",
+        "Repite."
+      ],
+      "tipsEs": [
+        "Mantén el ángulo de los codos constante para no convertirlo en un press.",
+        "Aprieta el pecho un segundo cuando las manos se encuentren.",
+        "No adelantes los hombros cuando los brazos están abiertos."
+      ],
+      "met": 5,
+      "images": {
+        "start": "/images/exercises/cable-fly-start.webp",
+        "peak": "/images/exercises/cable-fly-peak.webp"
+      }
+    },
+    {
+      "id": "archer-pull-ups",
+      "nameEs": "Dominadas Arquero",
+      "nameEn": "Archer Pull Ups",
+      "descriptionEs": "Una dominada unilateral desplazando el cuerpo hacia una mano mientras el otro brazo permanece estirado, desarrollando fuerza de tracción a un brazo.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "compound",
+      "difficulty": "advanced",
+      "equipment": "pull_up_bar",
+      "equipmentImage": "/images/equipment/pull-up-bar.webp",
+      "bodyPart": "back",
+      "primaryMuscles": [
+        "latissimus_dorsi"
+      ],
+      "secondaryMuscles": [
+        "biceps_brachii",
+        "forearm_flexors",
+        "posterior_deltoid",
+        "rhomboids"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Agarra la barra más ancha que la anchura de los hombros con las palmas mirando hacia afuera.",
+        "Tírate hacia arriba desplazando el cuerpo hacia una mano.",
+        "Mantén el brazo opuesto extendido como soporte.",
+        "Bájate de forma controlada hasta quedar colgado.",
+        "Alterna lados en cada repetición o completa las repeticiones de un lado primero."
+      ],
+      "tipsEs": [
+        "Mantén el brazo estirado completamente extendido y úsalo solo como guía.",
+        "Lleva la barbilla hacia la mano que trabaja, no directamente hacia arriba.",
+        "Domina las dominadas con agarre ancho antes de progresar a las arqueras."
+      ],
+      "met": 6,
+      "images": {
+        "start": "/images/exercises/archer-pull-ups-start.webp",
+        "peak": "/images/exercises/archer-pull-ups-peak.webp"
+      }
+    },
+    {
+      "id": "assisted-pull-ups",
+      "nameEs": "Dominadas Asistidas",
+      "nameEn": "Assisted Pull Ups",
+      "descriptionEs": "Una dominada en máquina asistida que contrarresta parte del peso corporal, pensada para construir la fuerza de espalda necesaria para dominadas estrictas.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "compound",
+      "difficulty": "beginner",
+      "equipment": "assisted_pullup_machine",
+      "equipmentImage": "/images/equipment/assisted-pullup-machine.webp",
+      "bodyPart": "back",
+      "primaryMuscles": [
+        "latissimus_dorsi"
+      ],
+      "secondaryMuscles": [
+        "biceps_brachii",
+        "forearm_flexors",
+        "posterior_deltoid",
+        "rhomboids"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Coloca las rodillas en el pad de la máquina de dominadas asistidas.",
+        "Agarra la barra con las palmas mirando hacia afuera, ligeramente más ancho que los hombros.",
+        "Tira del pecho hacia la barra impulsando los codos hacia abajo.",
+        "Bájate de forma controlada hasta quedar colgado con los brazos extendidos.",
+        "Repite el número de repeticiones deseado."
+      ],
+      "tipsEs": [
+        "Inicia el movimiento bajando los omóplatos antes de doblar los codos.",
+        "Evita balancearte para no restar trabajo a la espalda.",
+        "Ajusta el contrapeso para completar todas las repeticiones con buena técnica."
+      ],
+      "met": 6,
+      "images": {
+        "start": "/images/exercises/assisted-pull-ups-start.webp",
+        "peak": "/images/exercises/assisted-pull-ups-peak.webp"
+      }
+    },
+    {
+      "id": "back-extension",
+      "nameEs": "Extensión de Espalda",
+      "nameEn": "Back Extension",
+      "descriptionEs": "Un movimiento de aislamiento que trabaja los erectores espinales de la zona lumbar en un banco de hiperextensión.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "isolation",
+      "difficulty": "beginner",
+      "equipment": null,
+      "equipmentImage": null,
+      "bodyPart": "back",
+      "primaryMuscles": [
+        "erector_spinae"
+      ],
+      "secondaryMuscles": [
+        "gluteus_maximus",
+        "hamstrings"
+      ],
+      "goals": [
+        "hypertrophy",
+        "rehabilitation"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": true,
+      "instructionsEs": [
+        "Acuéstate boca abajo en un banco de hiperextensión con las caderas en el borde del pad.",
+        "Baja el torso hacia el suelo.",
+        "Sube el torso hasta que el cuerpo quede recto.",
+        "Repite."
+      ],
+      "tipsEs": [
+        "Mantén los movimientos controlados.",
+        "No hiperextiendas más allá de la posición neutra de la columna."
+      ],
+      "met": 3.5,
+      "images": {
+        "start": "/images/exercises/back-extension-start.webp",
+        "peak": "/images/exercises/back-extension-peak.webp"
+      }
+    },
+    {
+      "id": "ball-leg-curl",
+      "nameEs": "Curl de Piernas con Pelota de Estabilidad",
+      "nameEn": "Stability Ball Leg Curl",
+      "descriptionEs": "Un curl de isquiotibiales con el propio peso usando una pelota de estabilidad, rodando los talones hacia los glúteos mientras se eleva la cadera.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "isolation",
+      "difficulty": "intermediate",
+      "equipment": "stability_ball",
+      "equipmentImage": "/images/equipment/stability-ball.webp",
+      "bodyPart": "upper_legs",
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "gastrocnemius",
+        "gluteus_maximus"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Acuéstate boca arriba en el suelo con los talones y la parte inferior de las pantorrillas sobre la pelota de estabilidad y los brazos estirados para hacer equilibrio.",
+        "Presiona con los talones para elevar las caderas formando una línea recta desde los hombros hasta los tobillos.",
+        "Manteniendo las caderas arriba, flexiona las rodillas para rodar la pelota hacia los glúteos.",
+        "Extiende las piernas de vuelta de forma controlada sin bajar las caderas.",
+        "Completa todas las repeticiones, luego baja las caderas y sepárate de la pelota."
+      ],
+      "tipsEs": [
+        "Las caderas permanecen arriba durante toda la serie: es una combinación de puente y curl.",
+        "Empieza con ambos pies; progresa a una sola pierna cuando se vuelva fácil."
+      ],
+      "met": 5,
+      "images": {
+        "start": "/images/exercises/ball-leg-curl-start.webp",
+        "peak": "/images/exercises/ball-leg-curl-peak.webp"
+      }
+    },
+    {
+      "id": "banded-clamshell",
+      "nameEs": "Almeja con Banda",
+      "nameEn": "Banded Clamshell",
+      "descriptionEs": "Una abducción de cadera tipo almeja con una banda circular por encima de las rodillas, que aísla el glúteo medio.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "isolation",
+      "difficulty": "beginner",
+      "equipment": "loop_band",
+      "equipmentImage": "/images/equipment/loop-band.webp",
+      "bodyPart": "upper_legs",
+      "primaryMuscles": [
+        "gluteus_medius"
+      ],
+      "secondaryMuscles": [
+        "gluteus_maximus"
+      ],
+      "goals": [
+        "rehabilitation",
+        "endurance",
+        "hypertrophy"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Túmbate de lado con las caderas y rodillas flexionadas a unos 45 grados y los pies juntos uno sobre otro.",
+        "Coloca una banda circular alrededor de ambas piernas por encima de las rodillas.",
+        "Mantén los pies pegados y la pelvis estable; no rotes hacia atrás durante el movimiento.",
+        "Abre la rodilla de arriba contra la banda, como una almeja al abrirse, hasta notar que el glúteo se activa.",
+        "Haz una breve pausa arriba y baja de forma controlada hasta la posición inicial.",
+        "Completa todas las repeticiones de un lado y luego cambia."
+      ],
+      "tipsEs": [
+        "La pelvis se queda fija; en cuanto rotas hacia atrás, el glúteo deja de trabajar.",
+        "Un tempo lento y controlado vale más que una banda dura.",
+        "Si te da un calambre en el lateral de la cadera, acorta la serie."
+      ],
+      "met": 5,
+      "images": {
+        "start": "/images/exercises/banded-clamshell-start.webp",
+        "peak": "/images/exercises/banded-clamshell-peak.webp"
+      }
+    },
+    {
+      "id": "banded-fire-hydrant",
+      "nameEs": "Hidrante de Fuego con Banda",
+      "nameEn": "Banded Fire Hydrant",
+      "descriptionEs": "Este ejercicio de aislamiento utiliza una banda de resistencia para fortalecer el glúteo medio y mayor, mejorando la abducción y estabilidad de la cadera.",
+      "category": "strength",
+      "forceType": "push",
+      "mechanic": "isolation",
+      "difficulty": "beginner",
+      "equipment": "loop_band",
+      "equipmentImage": "/images/equipment/loop-band.webp",
+      "bodyPart": "upper_legs",
+      "primaryMuscles": [
+        "gluteus_medius"
+      ],
+      "secondaryMuscles": [
+        "gluteus_maximus"
+      ],
+      "goals": [
+        "hypertrophy"
+      ],
+      "isUnilateral": true,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Coloca una banda de resistencia justo por encima de tus rodillas y ponte en posición de cuadrupedia, manos bajo los hombros y rodillas bajo las caderas.",
+        "Mantén tu core activado y la espalda recta, conservando una columna vertebral neutra durante todo el movimiento.",
+        "Levanta lentamente una rodilla hacia un lado, manteniendo la rodilla flexionada a 90 grados, hasta que tu muslo esté paralelo al suelo.",
+        "Sostén brevemente en la parte superior, contrayendo el glúteo, luego baja la pierna de forma controlada a la posición inicial.",
+        "Completa todas las repeticiones de un lado antes de cambiar al otro lado."
+      ],
+      "tipsEs": [
+        "Concéntrate en un movimiento controlado; evita usar el impulso para levantar la pierna.",
+        "Mantén tus caderas estables y evita que tu torso rote o se incline.",
+        "Asegúrate de que la banda permanezca tensa durante todo el rango de movimiento."
+      ],
+      "met": 5,
+      "images": {
+        "start": "/images/exercises/banded-fire-hydrant-start.webp",
+        "peak": "/images/exercises/banded-fire-hydrant-peak.webp"
+      }
+    },
+    {
+      "id": "band-pull-apart",
+      "nameEs": "Separación de Banda Elástica",
+      "nameEn": "Band Pull Apart",
+      "descriptionEs": "Un ejercicio de alto volumen para el deltoides posterior y los retractores escapulares que se realiza separando una banda elástica a la altura de los hombros.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "isolation",
+      "difficulty": "beginner",
+      "equipment": "resistance_band",
+      "equipmentImage": "/images/equipment/resistance-band.webp",
+      "bodyPart": "shoulders",
+      "primaryMuscles": [
+        "posterior_deltoid"
+      ],
+      "secondaryMuscles": [
+        "rhomboids",
+        "trapezius"
+      ],
+      "goals": [
+        "hypertrophy",
+        "rehabilitation"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Párate sosteniendo una banda elástica ligera con ambas manos, brazos extendidos al frente a la altura de los hombros.",
+        "Las manos comienzan a la anchura de los hombros, palmas mirando hacia abajo.",
+        "Manteniendo los brazos extendidos, separa la banda llevando las manos hacia los lados.",
+        "Termina con la banda tocando el pecho y los omóplatos juntos.",
+        "Vuelve lentamente a la posición inicial y repite."
+      ],
+      "tipsEs": [
+        "Lidera el movimiento con los meñiques: esto rota externamente los hombros.",
+        "Usa una banda lo suficientemente ligera para hacer 15-30 repeticiones limpias; es un ejercicio preventivo de alto número de repeticiones."
+      ],
+      "met": 5,
+      "images": {
+        "start": "/images/exercises/band-pull-apart-start.webp",
+        "peak": "/images/exercises/band-pull-apart-peak.webp"
+      }
+    },
+    {
+      "id": "barbell-front-raise",
+      "nameEs": "Elevación Frontal con Barra",
+      "nameEn": "Barbell Front Raise",
+      "descriptionEs": "Una elevación frontal con barra que aísla el deltoides anterior al subir el peso con los brazos rectos hasta la altura de los hombros.",
+      "category": "strength",
+      "forceType": "push",
+      "mechanic": "isolation",
+      "difficulty": "intermediate",
+      "equipment": "barbell",
+      "equipmentImage": "/images/equipment/barbell.webp",
+      "bodyPart": "shoulders",
+      "primaryMuscles": [
+        "anterior_deltoid"
+      ],
+      "secondaryMuscles": [
+        "lateral_deltoid",
+        "pectoralis_major",
+        "serratus_anterior"
+      ],
+      "goals": [
+        "hypertrophy"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Párate sosteniendo una barra con agarre prono a la altura de los muslos.",
+        "Mantén los brazos extendidos y el core contraído.",
+        "Eleva la barra frente a ti hasta la altura de los hombros.",
+        "Haz una breve pausa en la parte superior.",
+        "Baja de forma controlada y repite."
+      ],
+      "tipsEs": [
+        "Usa un peso moderado para no balancear el cuerpo.",
+        "Evita encoger los hombros mientras subes la barra.",
+        "Mantén las muñecas neutras, sin dejar que se doblen hacia atrás."
+      ],
+      "met": 5,
+      "images": {
+        "start": "/images/exercises/barbell-front-raise-start.webp",
+        "peak": "/images/exercises/barbell-front-raise-peak.webp"
+      }
+    },
+    {
+      "id": "barbell-rear-delt-row",
+      "nameEs": "Remo con Barra para Deltoides Posterior",
+      "nameEn": "Barbell Rear Delt Row",
+      "descriptionEs": "Un remo con barra inclinado con los codos abiertos que traslada el énfasis de los dorsales a los deltoides posteriores y la parte alta de la espalda.",
+      "category": "strength",
+      "forceType": "pull",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "barbell",
+      "equipmentImage": "/images/equipment/barbell.webp",
+      "bodyPart": "shoulders",
+      "primaryMuscles": [
+        "posterior_deltoid"
+      ],
+      "secondaryMuscles": [
+        "latissimus_dorsi",
+        "rhomboids",
+        "trapezius"
+      ],
+      "goals": [
+        "hypertrophy",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Inclínate en las caderas con la espalda plana hasta que el torso quede casi paralelo al suelo.",
+        "Sostén una barra con agarre prono, más ancho que la anchura de los hombros, brazos colgando.",
+        "Rema la barra hacia el pecho superior con los codos abiertos hacia los lados.",
+        "Haz una pausa y aprieta los deltoides posteriores y la parte alta de la espalda en la cima.",
+        "Baja la barra de forma controlada y repite."
+      ],
+      "tipsEs": [
+        "Jala con los codos, no con las manos: piensa en impulsarlos hacia arriba y hacia afuera.",
+        "Usa una carga menor que en un remo estándar; el agarre ancho reduce el brazo de palanca."
+      ],
+      "met": 6,
+      "images": {
+        "start": "/images/exercises/barbell-rear-delt-row-start.webp",
+        "peak": "/images/exercises/barbell-rear-delt-row-peak.webp"
+      }
+    },
+    {
+      "id": "battle-rope-double-slam",
+      "nameEs": "Golpe Doble con Cuerdas de Batalla",
+      "nameEn": "Battle Rope Double Slam",
+      "descriptionEs": "Un ejercicio de acondicionamiento en el que ambos extremos de la cuerda suben y se golpean contra el suelo a la vez, generando una gran onda por repetición en lugar de las ondas alternas del ejercicio clásico.",
+      "category": "cardio",
+      "forceType": "dynamic",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "battle_rope",
+      "equipmentImage": "/images/equipment/battle-rope.webp",
+      "bodyPart": "full_body",
+      "primaryMuscles": [
+        "anterior_deltoid",
+        "latissimus_dorsi"
+      ],
+      "secondaryMuscles": [
+        "forearm_flexors",
+        "gluteus_maximus",
+        "obliques",
+        "quadriceps",
+        "rectus_abdominis",
+        "trapezius"
+      ],
+      "goals": [
+        "endurance",
+        "power"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Toma un extremo de la cuerda en cada mano y colócate frente al anclaje, lo bastante atrás como para que las cuerdas queden algo destensadas.",
+        "Separa los pies algo más que la anchura de las caderas y baja a una sentadilla de cuarto, con el pecho alto.",
+        "Sube ambos brazos a la vez, dejando que las cuerdas se eleven por delante mientras extiendes la cadera.",
+        "Golpea ambos extremos contra el suelo al mismo tiempo, flexionando por la cadera y empujando desde los dorsales.",
+        "Aprovecha el rebote para encadenar el siguiente golpe, manteniendo ambos brazos al unísono en lugar de alternarlos.",
+        "Sigue golpeando el tiempo o las repeticiones deseadas."
+      ],
+      "tipsEs": [
+        "Los dos brazos se mueven juntos — en cuanto empiezan a alternarse estás haciendo el ejercicio de ondas clásico, que es otro ejercicio distinto.",
+        "Impulsa el golpe con la cadera y los dorsales en vez de con los brazos, o los hombros se agotarán mucho antes que los pulmones.",
+        "Colócate a la distancia correcta del anclaje: demasiado cerca la cuerda queda floja, demasiado lejos no consigues meterle onda."
+      ],
+      "met": 10.3,
+      "images": {
+        "start": "/images/exercises/battle-rope-double-slam-start.webp",
+        "peak": "/images/exercises/battle-rope-double-slam-peak.webp"
+      }
+    },
+    {
+      "id": "battle-ropes",
+      "nameEs": "Cuerdas de Batalla",
+      "nameEn": "Battle Ropes",
+      "descriptionEs": "Un ejercicio de acondicionamiento de alta intensidad con cuerdas gruesas, trabaja espalda alta, hombros y agarre.",
+      "category": "cardio",
+      "forceType": "dynamic",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "battle_rope",
+      "equipmentImage": "/images/equipment/battle-rope.webp",
+      "bodyPart": "full_body",
+      "primaryMuscles": [
+        "anterior_deltoid",
+        "lateral_deltoid",
+        "latissimus_dorsi"
+      ],
+      "secondaryMuscles": [
+        "forearm_flexors",
+        "quadriceps",
+        "rectus_abdominis",
+        "trapezius"
+      ],
+      "goals": [
+        "endurance",
+        "power"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Ancla las cuerdas a un punto fijo y agarra un extremo en cada mano.",
+        "Da unos pasos atrás para que las cuerdas tengan tensión moderada.",
+        "Baja a una media sentadilla con los pies a la anchura de los hombros.",
+        "Mueve cada brazo arriba y abajo rápidamente generando ondas en las cuerdas.",
+        "Continúa durante el intervalo de trabajo indicado."
+      ],
+      "tipsEs": [
+        "Permanece en media sentadilla todo el intervalo.",
+        "Genera fuerza desde piernas y caderas, no solo desde los brazos.",
+        "Mantén las ondas constantes y compactas."
+      ],
+      "met": 10.3,
+      "images": {
+        "main": "/images/exercises/battle-ropes-main.webp"
+      }
+    },
+    {
+      "id": "clean",
+      "nameEs": "Clean",
+      "nameEn": "Clean",
+      "descriptionEs": "Un levantamiento olímpico en el que tiras de la barra de forma explosiva desde el suelo hasta la posición de rack frontal sobre los hombros.",
+      "category": "olympic",
+      "forceType": "dynamic",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "barbell",
+      "equipmentImage": "/images/equipment/barbell.webp",
+      "bodyPart": "full_body",
+      "primaryMuscles": [
+        "gluteus_maximus",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "anterior_deltoid",
+        "erector_spinae",
+        "hamstrings",
+        "trapezius"
+      ],
+      "goals": [
+        "power",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Colócate sobre una barra cargada con los pies a la anchura de las caderas.",
+        "Agarra la barra justo por fuera de las rodillas con un agarre prono.",
+        "Empuja de forma explosiva con las piernas y extiende las caderas.",
+        "Métete bajo la barra y recíbela sobre los deltoides anteriores.",
+        "Ponte completamente erguido para completar el levantamiento."
+      ],
+      "tipsEs": [
+        "Mantén la barra cerca del cuerpo mientras sube.",
+        "Completa el empuje de piernas antes de tirar por debajo de la barra.",
+        "Recibe con los codos altos para que la barra descanse en los hombros."
+      ],
+      "met": 8,
+      "images": {
+        "start": "/images/exercises/clean-start.webp",
+        "peak": "/images/exercises/clean-peak.webp"
+      }
+    },
+    {
+      "id": "double-kettlebell-dead-clean",
+      "nameEs": "Dead Clean con Dos Pesas Rusas",
+      "nameEn": "Double Kettlebell Dead Clean",
+      "descriptionEs": "Un clean con dos pesas rusas desde el suelo que desarrolla potencia de cadera llevando ambas pesas a la posición de rack.",
+      "category": "olympic",
+      "forceType": "dynamic",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "kettlebell",
+      "equipmentImage": "/images/equipment/kettlebell.webp",
+      "bodyPart": "full_body",
+      "primaryMuscles": [
+        "gluteus_maximus",
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "erector_spinae",
+        "forearm_flexors",
+        "quadriceps",
+        "trapezius"
+      ],
+      "goals": [
+        "power",
+        "strength"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Coloca dos pesas rusas en el suelo entre tus pies.",
+        "Inclínate y agarra ambas asas.",
+        "Empuja de forma explosiva con las piernas y las caderas.",
+        "Tira de las pesas rusas hacia arriba y gíralas hasta la posición de rack.",
+        "Bájalas de vuelta al suelo y repite."
+      ],
+      "tipsEs": [
+        "Genera la fuerza con las caderas, no con los brazos.",
+        "Mantén las pesas cerca del cuerpo durante la subida.",
+        "Recibe en el rack con suavidad, sin golpear los antebrazos."
+      ],
+      "met": 8,
+      "images": {
+        "start": "/images/exercises/double-kettlebell-dead-clean-start.webp",
+        "peak": "/images/exercises/double-kettlebell-dead-clean-peak.webp"
+      }
+    },
+    {
+      "id": "jump-squat",
+      "nameEs": "Sentadilla con Salto",
+      "nameEn": "Jump Squat",
+      "descriptionEs": "Una sentadilla pliométrica con peso corporal donde explotas hacia arriba en un salto vertical.",
+      "category": "plyometrics",
+      "forceType": "dynamic",
+      "mechanic": "compound",
+      "difficulty": "beginner",
+      "equipment": null,
+      "equipmentImage": null,
+      "bodyPart": "upper_legs",
+      "primaryMuscles": [
+        "gluteus_maximus",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "gastrocnemius",
+        "hamstrings"
+      ],
+      "goals": [
+        "power",
+        "endurance"
+      ],
+      "isUnilateral": false,
+      "isBodyweight": true,
+      "instructionsEs": [
+        "Mantente con los pies a la anchura de los hombros.",
+        "Baja a una media sentadilla con los brazos atrás.",
+        "Explota hacia arriba, balanceando los brazos y saltando lo más alto posible.",
+        "Aterriza suave en media sentadilla para absorber el impacto.",
+        "Repite sin pausa el número de repeticiones indicado."
+      ],
+      "tipsEs": [
+        "Aterriza suave con las rodillas flexionadas.",
+        "Lanza los brazos arriba para ganar altura en el salto.",
+        "Mantén el pecho arriba — no dejes que el torso colapse."
+      ],
+      "met": 7,
+      "images": {
+        "start": "/images/exercises/jump-squat-start.webp",
+        "peak": "/images/exercises/jump-squat-peak.webp"
+      }
+    },
+    {
+      "id": "plyo-lunge",
+      "nameEs": "Zancada Pliométrica",
+      "nameEn": "Plyo Lunge",
+      "descriptionEs": "Un salto explosivo en posición de zancada que cambia las piernas en el aire, alternando cada repetición.",
+      "category": "plyometrics",
+      "forceType": "dynamic",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": null,
+      "equipmentImage": null,
+      "bodyPart": "upper_legs",
+      "primaryMuscles": [
+        "gluteus_maximus",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "gluteus_medius",
+        "hamstrings"
+      ],
+      "goals": [
+        "power",
+        "endurance"
+      ],
+      "isUnilateral": true,
+      "isBodyweight": true,
+      "instructionsEs": [
+        "Comienza en una zancada con un pie adelantado.",
+        "Baja a una zancada profunda con la rodilla trasera casi tocando el suelo.",
+        "Despega ambos pies y cambia las piernas en el aire.",
+        "Aterriza suave en zancada con la pierna opuesta adelante.",
+        "Continúa alternando sin pausa."
+      ],
+      "tipsEs": [
+        "Aterriza suave con las rodillas flexionadas.",
+        "Cambia la posición de las piernas por completo — no solo saltes en el sitio.",
+        "Mantén el torso erguido — no te inclines adelante."
+      ],
+      "met": 7,
+      "images": {
+        "start": "/images/exercises/plyo-lunge-start.webp",
+        "peak": "/images/exercises/plyo-lunge-peak.webp"
+      }
+    },
+    {
+      "id": "banded-adductor-stretch",
+      "nameEs": "Estiramiento de Aductores con Banda",
+      "nameEn": "Banded Adductor Stretch",
+      "descriptionEs": "Un estiramiento tumbado que usa una banda para llevar una pierna estirada hacia el lado y alargar el aductor.",
+      "category": "stretching",
+      "forceType": "static",
+      "mechanic": "isolation",
+      "difficulty": "beginner",
+      "equipment": "resistance_band",
+      "equipmentImage": "/images/equipment/resistance-band.webp",
+      "bodyPart": "upper_legs",
+      "primaryMuscles": [
+        "adductors"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "goals": [
+        "mobility"
+      ],
+      "isUnilateral": true,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Acuéstate boca arriba con una banda en un pie.",
+        "Eleva esa pierna y déjala abrir hacia el lado.",
+        "Sujeta la banda para controlar cuánto baja la pierna.",
+        "Mantén de 20 a 30 segundos, respirando de forma constante.",
+        "Cambia de lado y repite."
+      ],
+      "tipsEs": [
+        "Mantén las caderas planas y ambos glúteos en el suelo.",
+        "Estira hasta una tensión leve, nunca hasta el dolor."
+      ],
+      "met": 5,
+      "images": {
+        "main": "/images/exercises/banded-adductor-stretch-main.webp"
+      }
+    },
+    {
+      "id": "banded-ankle-stretch",
+      "nameEs": "Estiramiento de Tobillo con Banda",
+      "nameEn": "Banded Ankle Stretch",
+      "descriptionEs": "Un estiramiento sentado que usa una banda en el antepié para flexionar el tobillo y alargar la pantorrilla.",
+      "category": "stretching",
+      "forceType": "static",
+      "mechanic": "isolation",
+      "difficulty": "beginner",
+      "equipment": "resistance_band",
+      "equipmentImage": "/images/equipment/resistance-band.webp",
+      "bodyPart": "lower_legs",
+      "primaryMuscles": [
+        "gastrocnemius"
+      ],
+      "secondaryMuscles": [
+        "soleus"
+      ],
+      "goals": [
+        "mobility"
+      ],
+      "isUnilateral": true,
+      "isBodyweight": false,
+      "instructionsEs": [
+        "Siéntate con una pierna extendida y una banda en el antepié.",
+        "Sujeta la banda con ambas manos.",
+        "Tira para que los dedos se acerquen a la espinilla.",
+        "Mantén de 20 a 30 segundos, respirando de forma constante.",
+        "Cambia de lado y repite."
+      ],
+      "tipsEs": [
+        "Mantén la pierna estirada y relajada.",
+        "Estira hasta una tensión leve, nunca hasta el dolor."
+      ],
+      "met": 5,
+      "images": {
+        "main": "/images/exercises/banded-ankle-stretch-main.webp"
+      }
+    }
+  ]
+}

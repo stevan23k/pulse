@@ -1,0 +1,78 @@
+---
+import { SITE } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" rel="home" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 6.5v11" />
+              <path d="M17.5 6.5v11" />
+              <path d="M3 9.5v5" />
+              <path d="M21 9.5v5" />
+              <path d="M6.5 12h11" />
+            </svg>
+          </span>
+          <span class="brand-name">{SITE.name}</span>
+        </a>
+        <p>{SITE.tagline} Hecha con Flutter, SQLite local y sincronización opcional con Firebase.</p>
+        <div class="footer-actions">
+          <a href={SITE.apkDownloadUrl} class="btn btn-sm footer-btn-primary">
+            Descargar APK {SITE.version}
+          </a>
+          <a
+            href={SITE.githubRepo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-sm footer-btn-ghost"
+          >
+            Código en GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Producto</h3>
+        <ul>
+          <li><a href="/funciones">Funciones</a></li>
+          <li><a href="/ejercicios">Catálogo de ejercicios</a></li>
+          <li><a href="/temas">Diez paletas Material 3</a></li>
+          <li><a href="/novedades">Novedades</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Técnico</h3>
+        <ul>
+          <li><a href="/arquitectura">Arquitectura local-first</a></li>
+          <li><a href="/descargas">Descargas e instalación</a></li>
+          <li><a href={SITE.githubReleases} target="_blank" rel="noopener noreferrer">Versiones en GitHub</a></li>
+          <li><a href={SITE.githubRepo} target="_blank" rel="noopener noreferrer">Repositorio stevan23k/gym_hub</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Versión actual</h3>
+        <ul>
+          <li><span>{SITE.version} ({SITE.releaseDate})</span></li>
+          <li><span>APK Android · {SITE.apkSizeMB}</span></li>
+          <li><span>Base de datos SQLite v2</span></li>
+          <li><span>Catálogo de 601 ejercicios</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>Gym Hub · Aplicación creada con Flutter. Sitio estático construido con Astro y GSAP.</span>
+      <span>
+        Datos e ilustraciones de ejercicios:
+        <a href={SITE.repdbUrl} target="_blank" rel="noopener noreferrer">RepDB</a> (edición pública gratuita).
+        Tipografías: Anybody y Public Sans (SIL OFL).
+      </span>
+    </div>
+  </div>
+</footer>
+
