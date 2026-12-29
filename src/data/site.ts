@@ -19,7 +19,7 @@ export const NAV_LINKS = [
   { href: '/funciones', label: 'Funciones' },
   { href: '/ejercicios', label: 'Ejercicios' },
   { href: '/temas', label: 'Temas' },
-  { href: '/arquitectura', label: 'Arquitectura' },
+  { href: '/como-funciona', label: 'Cómo se usa' },
   { href: '/novedades', label: 'Novedades' },
   { href: '/descargas', label: 'Descargas' },
 ] as const;
@@ -372,9 +372,9 @@ export const RELEASES: ReleaseEntry[] = [
   {
     version: 'v1.1.0+3',
     date: '2026-12-29',
-    summary: 'Soporte de base de datos local en la versión web.',
+    summary: 'Guardado de rutinas y progreso también en la versión web.',
     added: [
-      'Soporte de base de datos local en la versión web, para que la app pueda guardar y leer datos en el navegador.',
+      'La versión web ahora puede guardar y leer tus datos directamente en el navegador.',
     ],
     changed: [
       'Nombre y descripción de la app actualizados en la versión web.',

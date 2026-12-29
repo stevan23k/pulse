@@ -7,19 +7,18 @@ const siteSwitchable = new Set(['mint', 'dark', 'ocean', 'forest', 'sunset']);
 ---
 
 <Layout
-  title="Temas y apariencia"
-  description="Conoce las diez paletas Material 3 de Gym Hub con sus colores semilla exactos, incluida la nueva paleta Menta de v1.3.1+7."
+  title="Temas y colores"
+  description="Explora las diez paletas de colores de Gym Hub, incluida la nueva paleta Menta, y prueba cinco de ellas en esta misma página."
 >
   <section class="page-hero">
     <div class="container page-hero-grid">
       <div data-hero>
-        <h1>Diez paletas Material 3 hechas con tres semillas.</h1>
+        <h1>Diez estilos para entrenar con tu color favorito.</h1>
       </div>
       <div data-hero>
         <p class="lead">
-          En <code>lib/themes.dart</code>, cada opción combina una semilla primaria, secundaria y
-          terciaria mediante <code>DynamicSchemeVariant.fidelity</code>. El cambio se aplica al
-          instante y se persiste con <code>SharedPreferences</code>.
+          Elige un tema claro para las mañanas o uno oscuro para entrenar de noche. El cambio se
+          aplica al instante en toda la app y queda guardado para tu próxima sesión.
         </p>
       </div>
     </div>
@@ -31,7 +30,7 @@ const siteSwitchable = new Set(['mint', 'dark', 'ocean', 'forest', 'sunset']);
       <div>
         <strong style="display:block;font-size:1.05rem;">Pruébalas en este sitio</strong>
         <span style="font-size:0.92rem;color:var(--ink-soft);">
-          Cinco de las paletas pueden aplicarse ahora mismo a toda la web promocional.
+          Toca cualquiera de estas cinco paletas para ver cómo cambia toda la página.
         </span>
       </div>
 
@@ -67,20 +66,20 @@ const siteSwitchable = new Set(['mint', 'dark', 'ocean', 'forest', 'sunset']);
             <div class="seed-row">
               <div class="seed-swatch">
                 <i style={`background:${t.seeds.primary}`}></i>
-                <span>{t.seeds.primary}</span>
+                <span>Principal</span>
               </div>
               <div class="seed-swatch">
                 <i style={`background:${t.seeds.secondary}`}></i>
-                <span>{t.seeds.secondary}</span>
+                <span>Acento</span>
               </div>
               <div class="seed-swatch">
                 <i style={`background:${t.seeds.tertiary}`}></i>
-                <span>{t.seeds.tertiary}</span>
+                <span>Detalle</span>
               </div>
             </div>
 
             <div class="theme-sample-bar">
-              <span>AppBar · {t.label}</span>
+              <span>Vista · {t.label}</span>
               {siteSwitchable.has(t.id) ? (
                 <button
                   type="button"
@@ -90,47 +89,33 @@ const siteSwitchable = new Set(['mint', 'dark', 'ocean', 'forest', 'sunset']);
                   Probar aquí
                 </button>
               ) : (
-                <span style="font-size:0.8rem;opacity:0.85;">En la app</span>
+                <span style="font-size:0.8rem;opacity:0.85;">Disponible en la app</span>
               )}
             </div>
           </article>
         ))}
       </div>
-
-      <div class="note-box" style="margin-top:2rem;" data-reveal>
-        <strong>Nota técnica fiel al código fuente:</strong> la paleta «Menta» se agregó en
-        <code>{SITE.version}</code> el {SITE.releaseDate}. En <code>lib/themes.dart</code>,
-        la semilla secundaria de «Rose» está escrita como <code>0xFF45C7A</code> (siete dígitos
-        hexadecimales); en la vista previa superior se representa el tono azulado resultante sobre
-        fondo oscuro.
-      </div>
     </div>
   </section>
 
-  <!-- Cómo se construyen las paletas -->
+  <!-- CTA final -->
   <section class="section section-surface">
     <div class="container two-col two-col-center">
       <div class="feature-band-copy" data-reveal>
-        <h2>Una tríada Material 3 sin perder contraste</h2>
+        <h2>Estrena la nueva paleta Menta</h2>
         <p>
-          En lugar de depender de una sola semilla, <code>AppThemes._buildTriad</code> genera tres
-          esquemas con <code>ColorScheme.fromSeed</code> y combina los acentos primarios,
-          secundarios y terciarios sobre un mismo brillo base.
-        </p>
-        <p>
-          Botones redondeados, tarjetas con bordes finos, diálogos y la barra de navegación toman
-          todos sus colores de ese esquema. No hay colores fijos sueltos en el banner ni en el
-          dock.
+          La versión <strong>{SITE.version}</strong> suma tonos menta, aguamarina y lima con un
+          aspecto fresco y cómodo de leer incluso a plena luz del día.
         </p>
       </div>
 
-      <div class="code-block" data-reveal data-reveal-delay="0.08">
-        <pre><code>static final mint = _buildTriad(
-  brightness: Brightness.light,
-  primarySeed: const Color(0xFF00897B),
-  secondarySeed: const Color(0xFF26A69A),
-  tertiarySeed: const Color(0xFF7CB342),
-);</code></pre>
+      <div class="info-panel" data-reveal data-reveal-delay="0.08">
+        <h3>Llévate los 10 temas en tu Android</h3>
+        <p>Descarga la última versión y cambia de estilo cuando te apetezca.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+          <a href={SITE.apkDownloadUrl} class="btn btn-primary">Descargar para Android</a>
+          <a href="/funciones" class="btn btn-secondary">Ver más funciones</a>
+        </div>
       </div>
     </div>
   </section>
@@ -166,4 +151,3 @@ const siteSwitchable = new Set(['mint', 'dark', 'ocean', 'forest', 'sunset']);
     });
   });
 </script>
-

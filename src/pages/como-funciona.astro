@@ -1,0 +1,138 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/pages.css';
+import { SITE } from '../data/site';
+
+const journey = [
+  {
+    title: 'Organizas tu semana una sola vez',
+    text: 'Elige qué días entrenas, qué ejercicios haces y cuántos sets o segundos dura cada uno. Si un día toca descansar, márcalo como descanso.',
+    detail: 'Puedes editar o cambiar tus rutinas en cualquier momento.',
+  },
+  {
+    title: 'Llegas al gimnasio y vas directo a lo tuyo',
+    text: 'Al abrir la app ya ves destacado el día de hoy. Toca los ejercicios a medida que los completas y observa cómo avanza tu barra de progreso.',
+    detail: 'No necesitas señal ni wifi para registrar tu sesión.',
+  },
+  {
+    title: 'Controlas tu música sin distraerte',
+    text: 'En Android, desliza la parte superior para pausar o pasar de canción sin salir de tu entrenamiento ni desbloquear mil pantallas.',
+    detail: 'Solo tú decides si activas el control de música.',
+  },
+  {
+    title: 'Descansas sin miedo a perder tu racha',
+    text: 'Los días configurados como descanso se muestran con su propio color en el calendario. Mantienen tu ritmo sin obligarte a entrenar los siete días.',
+    detail: 'Constancia real que se adapta a tu vida.',
+  },
+  {
+    title: 'Ves cómo vas mejorando con el tiempo',
+    text: 'Tu mapa de las últimas 12 semanas, tus días más activos y el balance de músculos se actualizan solos cada vez que terminas un entrenamiento.',
+    detail: 'Todo tu progreso siempre a mano.',
+  },
+  {
+    title: 'Tu cuenta guarda todo por si cambias de móvil',
+    text: 'Cuando vuelves a tener internet, tus rutinas y entrenamientos se respaldan automáticamente en tu cuenta. Si cierras sesión, nada se borra del teléfono.',
+    detail: 'Tranquilidad total desde el primer día.',
+  },
+];
+---
+
+<Layout
+  title="Cómo se usa"
+  description="Descubre en pocos pasos cómo es entrenar una semana entera con Gym Hub: rutinas, descansos, progreso, música y respaldo automático."
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div data-hero>
+        <h1>Pensada para que entrenes más y configures menos.</h1>
+      </div>
+      <div data-hero>
+        <p class="lead">
+          No hay tutoriales largos ni menús complicados. Así se siente llevar tu semana completa en
+          Gym Hub desde el primer día.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recorrido paso a paso -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>Una semana normal con Gym Hub</h2>
+        <p>Cada pantalla está hecha para resolver lo que necesitas en el momento exacto.</p>
+      </div>
+
+      <ol class="steps-list" data-reveal>
+        {journey.map((step) => (
+          <li>
+            <div>
+              <strong style="font-size:1.12rem;">{step.title}</strong>
+              <span style="display:block;margin-top:0.25rem;">{step.text}</span>
+              <small style="display:block;margin-top:0.45rem;color:var(--accent);font-weight:600;">
+                {step.detail}
+              </small>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Comparativa rápida: antes y con Gym Hub -->
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>Por qué se siente diferente</h2>
+        <p>Sin anuncios que interrumpan entre series y sin depender de la señal del gimnasio.</p>
+      </div>
+
+      <div class="three-col" data-reveal>
+        <div class="info-panel">
+          <h3>En vez de notas sueltas</h3>
+          <p>
+            Tienes un catálogo visual de 601 ejercicios en español con instrucciones y consejos para
+            armar cada día en segundos.
+          </p>
+        </div>
+
+        <div class="info-panel">
+          <h3>En vez de apps con anuncios</h3>
+          <p>
+            Abres Gym Hub y ves tu rutina al instante. Sin pantallas de pago, sin pop-ups y sin
+            distracciones en medio del entrenamiento.
+          </p>
+        </div>
+
+        <div class="info-panel">
+          <h3>En vez de perder tu racha</h3>
+          <p>
+            Marcar tus días de descanso mantiene tu constancia realista y sostenible semana tras
+            semana.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section-mint">
+    <div class="container two-col two-col-center" data-reveal>
+      <div class="feature-band-copy">
+        <h2>Pruébala en tu próximo entrenamiento</h2>
+        <p>
+          Instálala gratis en Android y empieza armando tus días de la semana. Cuando salga una
+          versión nueva, la misma app te avisa con las novedades.
+        </p>
+      </div>
+      <div class="info-panel">
+        <h3>Gym Hub {SITE.version}</h3>
+        <p>Descarga directa para Android ({SITE.apkSizeMB}).</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+          <a href={SITE.apkDownloadUrl} class="btn btn-primary">Descargar para Android</a>
+          <a href="/ejercicios" class="btn btn-secondary">Explorar ejercicios</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

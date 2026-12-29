@@ -6,17 +6,17 @@ import { SITE } from '../data/site';
 
 <Layout
   title="Funciones"
-  description="Recorrido por las pantallas y herramientas reales de Gym Hub: rutinas semanales, calendario con días de descanso, estadísticas, control multimedia y actualizaciones."
+  description="Todo lo que ofrece Gym Hub para organizar tu semana, seguir tus entrenamientos, descansar sin perder tu racha y entrenar con música."
 >
   <section class="page-hero">
     <div class="container page-hero-grid">
       <div data-hero>
-        <h1>Todo lo que hace la app, pantalla por pantalla.</h1>
+        <h1>Todo lo que necesitas en el gimnasio, sin relleno.</h1>
       </div>
       <div data-hero>
         <p class="lead">
-          Gym Hub evita menús recargados. Cuatro pestañas principales reúnen planificación semanal,
-          registro diario, seguimiento de constancia y configuración del dispositivo.
+          Gym Hub evita menús confusos. Cuatro secciones claras reúnen tu rutina semanal, tu
+          calendario, tus avances y tus preferencias para que te concentres en entrenar.
         </p>
       </div>
     </div>
@@ -26,16 +26,16 @@ import { SITE } from '../data/site';
   <section class="feature-band">
     <div class="container two-col two-col-center">
       <div class="feature-band-copy" data-reveal>
-        <h2>Inicio semanal con progreso en tiempo real</h2>
+        <h2>Tu semana clara desde que abres la app</h2>
         <p>
-          La pantalla principal muestra un banner curvo superior con el nombre del día actual, un
-          reloj en vivo y tu racha. Debajo aparecen las siete tarjetas de lunes a domingo con
-          barra de progreso conectada al historial local mediante streams.
+          La pantalla principal te recibe con el día de hoy, la hora y tu racha actual. Debajo
+          tienes los siete días de la semana con barras de avance que se actualizan apenas marcas
+          un ejercicio como hecho.
         </p>
         <ul class="clean-list">
-          <li><span>Al tocar un día se abre su detalle con una transición de transformación de contenedor.</span></li>
-          <li><span>El día actual queda resaltado para entrar a registrar series en un toque.</span></li>
-          <li><span>El contenido tiene un margen inferior calculado (<code>kDockClearance</code>) para que el dock flotante no tape el último elemento.</span></li>
+          <li><span>El día actual se resalta para que entres a entrenar en un solo toque.</span></li>
+          <li><span>Organiza rutinas por repeticiones o por tiempo en segundos para planchas y cardio.</span></li>
+          <li><span>El contenido respira cómodo sobre la barra flotante inferior para que nada quede tapado.</span></li>
         </ul>
       </div>
 
@@ -43,16 +43,16 @@ import { SITE } from '../data/site';
         <div class="sample-3d-frame">
           <img
             src="/images/samples/bent-over-db-row-peak.webp"
-            alt="Ejemplo visual de ejercicio dentro del catálogo de Gym Hub"
+            alt="Ejemplo visual de ejercicio dentro de Gym Hub"
             width="512"
             height="512"
           />
         </div>
         <table class="kv-table">
           <tbody>
-            <tr><th>Ruta principal</th><td><code>Rutas.inicio</code></td></tr>
-            <tr><th>Días disponibles</th><td>Lunes a domingo (7 rutinas independientes)</td></tr>
-            <tr><th>Tipos de serie</th><td>Repeticiones o tiempo en segundos (<code>durationSeconds</code>)</td></tr>
+            <tr><th>Días disponibles</th><td>Lunes a domingo, cada uno a tu medida</td></tr>
+            <tr><th>Tipos de ejercicio</th><td>Por repeticiones o por tiempo en segundos</td></tr>
+            <tr><th>Sin conexión</th><td>Funciona aunque el gimnasio no tenga señal</td></tr>
           </tbody>
         </table>
       </div>
@@ -66,24 +66,23 @@ import { SITE } from '../data/site';
         <table class="kv-table">
           <tbody>
             <tr><th>Vista mensual</th><td>Semanas completas de lunes a domingo</td></tr>
-            <tr><th>Acceso rápido</th><td>Botón «Hoy» y navegación al mes anterior o siguiente</td></tr>
-            <tr><th>Detalle diario</th><td>Hoja inferior sobre la barra de navegación (<code>v1.0.1+2</code>)</td></tr>
-            <tr><th>Días de descanso</th><td>Color distinto en la grilla y texto dedicado (<code>v1.2.0+5</code>)</td></tr>
-            <tr><th>Impacto en racha</th><td>Se saltan: no suman ejercicios ni cortan la cuenta (<code>v1.1.1+4</code>)</td></tr>
+            <tr><th>Navegación rápida</th><td>Salta al mes anterior, siguiente o vuelve a «Hoy»</td></tr>
+            <tr><th>Resumen del día</th><td>Toca cualquier fecha para ver tu porcentaje completado</td></tr>
+            <tr><th>Días de descanso</th><td>Se distinguen con un color diferente al de entrenamiento</td></tr>
+            <tr><th>Tu racha segura</th><td>Los descansos nunca cortan tus días seguidos</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="feature-band-copy" data-reveal data-reveal-delay="0.08">
-        <h2>Calendario con días de descanso visibles</h2>
+        <h2>Un calendario que respeta tu descanso</h2>
         <p>
-          Cada celda del calendario lee directamente el servicio local <code>CalendarService.watchMonth</code>.
-          Tocar cualquier fecha abre un resumen inferior con barra porcentual, total de ejercicios
-          completados y estado de descanso programado.
+          Mira de un vistazo cómo va tu mes. Al tocar cualquier día se abre una tarjeta limpia con
+          tu avance y cuántos ejercicios completaste ese día.
         </p>
         <p>
-          La corrección de la versión <code>v1.0.1+2</code> movió esa hoja al navegador raíz para
-          que nunca quede escondida debajo del dock flotante.
+          Cuando marcas un día como descanso, aparece diferenciado en otro color y tu racha se
+          mantiene intacta para cuando vuelvas a entrenar.
         </p>
       </div>
     </div>
@@ -93,99 +92,95 @@ import { SITE } from '../data/site';
   <section class="feature-band">
     <div class="container two-col two-col-center">
       <div class="feature-band-copy" data-reveal>
-        <h2>Estadísticas calculadas desde tus entrenamientos</h2>
+        <h2>Estadísticas pensadas para motivarte</h2>
         <p>
-          <code>StatisticsService</code> cruza tus registros guardados en <code>history</code> con
-          las rutinas actuales y el catálogo de ejercicios. Se recalcula automáticamente con un
-          pequeño debounce cuando entra información nueva desde sincronización.
+          Olvídate de llevar cuentas en notas o en hojas de cálculo. Cada ejercicio que marcas
+          alimenta automáticamente tu resumen de progreso.
         </p>
         <ul class="clean-list">
-          <li><span>Racha actual, mejor racha histórica, días activos y ejercicios completados en el mes.</span></li>
-          <li><span>Constancia sobre una ventana máxima de 28 días (ajustada si empezaste hace menos tiempo).</span></li>
-          <li><span>Mapa de calor de 12 semanas (84 días) ordenado de lunes a domingo.</span></li>
-          <li><span>Puntaje muscular: 1.0 por cada músculo primario y 0.5 por cada secundario.</span></li>
-          <li><span>Ranking de los 5 ejercicios más repetidos con su imagen e indicador de zona corporal.</span></li>
+          <li><span>Racha actual, mejor racha histórica y días activos del mes.</span></li>
+          <li><span>Tu constancia de las últimas cuatro semanas.</span></li>
+          <li><span>Mapa visual de tus últimas 12 semanas para ver tu ritmo real.</span></li>
+          <li><span>Balance de zonas corporales y músculos que más trabajas.</span></li>
+          <li><span>Tus 5 ejercicios más repetidos con su ilustración.</span></li>
         </ul>
       </div>
 
       <div class="feature-visual-box" data-reveal data-reveal-delay="0.08">
-        <h3 style="font-size:1.05rem;">Cálculo de músculos</h3>
+        <h3 style="font-size:1.05rem;">Balance de músculos</h3>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.65rem;">
           <div style="text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.6rem;">
             <img src="/images/muscles/pectoralis-major.webp" alt="Pectoral mayor" style="width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;" />
-            <small style="display:block;margin-top:0.35rem;font-weight:600;">Pectoral (+1.0)</small>
+            <small style="display:block;margin-top:0.35rem;font-weight:600;">Pectoral</small>
           </div>
           <div style="text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.6rem;">
             <img src="/images/muscles/triceps-brachii.webp" alt="Tríceps" style="width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;" />
-            <small style="display:block;margin-top:0.35rem;font-weight:600;">Tríceps (+0.5)</small>
+            <small style="display:block;margin-top:0.35rem;font-weight:600;">Tríceps</small>
           </div>
           <div style="text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.6rem;">
             <img src="/images/muscles/anterior-deltoid.webp" alt="Deltoides anterior" style="width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;" />
-            <small style="display:block;margin-top:0.35rem;font-weight:600;">Deltoides (+0.5)</small>
+            <small style="display:block;margin-top:0.35rem;font-weight:600;">Deltoides</small>
           </div>
         </div>
         <p style="font-size:0.88rem;color:var(--ink-muted);">
-          Ejemplo de puntuación para un ejercicio de empuje como el Press de Banca con Barra.
+          Cada movimiento suma más al músculo principal y también reconoce los músculos de apoyo.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Control multimedia Android -->
+  <!-- Control de música -->
   <section class="feature-band">
     <div class="container two-col two-col-center">
       <div class="feature-visual-box" data-reveal>
         <table class="kv-table">
           <tbody>
-            <tr><th>Plataforma</th><td>Exclusivo de Android (no activo en web ni escritorio)</td></tr>
-            <tr><th>Paquete</th><td><code>audio_control</code></td></tr>
-            <tr><th>Canal nativo</th><td><code>MethodChannel('gym_hub/media_permission')</code></td></tr>
-            <tr><th>Permiso requerido</th><td>Acceso a notificaciones del sistema Android</td></tr>
-            <tr><th>Comportamiento</th><td>Nunca abre ajustes automáticamente; pide un toque del usuario</td></tr>
+            <tr><th>Dónde funciona</th><td>En teléfonos Android</td></tr>
+            <tr><th>Cómo se abre</th><td>Deslizando el banner superior hacia un lado</td></tr>
+            <tr><th>Qué controla</th><td>Reproducir, pausar y cambiar de canción</td></tr>
+            <tr><th>Permiso</th><td>Solo se activa cuando tú decides pulsarlo</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="feature-band-copy" data-reveal data-reveal-delay="0.08">
-        <h2>Panel de música integrado en el banner</h2>
+        <h2>Tu música a un gesto de distancia</h2>
         <p>
-          La segunda página del <code>DayBanner</code> se conecta a la sesión multimedia activa de
-          otras aplicaciones en Android. Así puedes pausar o cambiar de pista sin salir de tu
-          rutina.
+          Pausa o pasa de pista sin abandonar tu rutina ni perder el ritmo entre series. El panel
+          funciona con la app de música que ya estés usando en tu Android.
         </p>
         <p>
-          Al volver a la app, <code>MediaService.onAppResumed()</code> comprueba si el permiso ya
-          fue concedido y se enlaza con la pista que esté sonando.
+          Solo te pide permiso la primera vez cuando decides activarlo; si prefieres no usarlo,
+          no molesta en ningún momento.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Ajustes y actualizaciones -->
+  <!-- Ajustes y novedades -->
   <section class="feature-band">
     <div class="container two-col two-col-center">
       <div class="feature-band-copy" data-reveal>
-        <h2>Ajustes claros y actualizaciones desde GitHub</h2>
+        <h2>Personalización y avisos cuando hay mejoras</h2>
         <p>
-          En la última pestaña puedes ver el correo de la cuenta, entrar al selector de diez
-          paletas, cerrar sesión sin borrar tus rutinas locales y consultar manualmente si existe
-          una nueva release publicada.
+          Desde la sección de ajustes puedes cambiar de paleta en un toque, revisar si hay una
+          versión más reciente o cerrar sesión sabiendo que tu progreso sigue guardado.
         </p>
         <ul class="clean-list">
-          <li><span><code>UpdateService</code> consulta <code>api.github.com/repos/stevan23k/gym_hub/releases</code> con tiempo límite de 8 segundos.</span></li>
-          <li><span>Compara tanto el nombre semántico (<code>1.3.1</code>) como el número de build (<code>+7</code>).</span></li>
-          <li><span>Reúne las notas de todas las versiones intermedias si te saltaste más de una actualización.</span></li>
+          <li><span>Diez estilos de color listos para alternar, incluida la nueva paleta Menta.</span></li>
+          <li><span>Aviso dentro de la app con el resumen de novedades cada vez que sale una actualización.</span></li>
+          <li><span>Botón para comprobar manualmente si ya tienes la última versión.</span></li>
         </ul>
       </div>
 
       <div class="info-panel" data-reveal data-reveal-delay="0.08">
-        <h3>¿Quieres probarla en tu teléfono?</h3>
+        <h3>¿Listo para probarla?</h3>
         <p>
-          Descarga la versión actual {SITE.version} directamente desde GitHub Releases o revisa el
-          catálogo interactivo de ejercicios y los diez temas disponibles.
+          Descarga {SITE.version} para Android en segundos, revisa los ejercicios o prueba las
+          diez paletas disponibles.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-          <a href={SITE.apkDownloadUrl} class="btn btn-primary">Descargar APK {SITE.version}</a>
+          <a href={SITE.apkDownloadUrl} class="btn btn-primary">Descargar para Android</a>
           <a href="/ejercicios" class="btn btn-secondary">Ver ejercicios</a>
           <a href="/temas" class="btn btn-secondary">Ver temas</a>
         </div>
@@ -193,4 +188,3 @@ import { SITE } from '../data/site';
     </div>
   </section>
 </Layout>
-

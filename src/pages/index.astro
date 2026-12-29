@@ -45,27 +45,27 @@ const sampleWeekdays = [
 ];
 
 const sampleMuscles = [
-  { id: 'pectoralis_major', name: 'Pectoral mayor', score: '14.5', note: 'Primario en 12 sesiones' },
-  { id: 'quadriceps', name: 'Cuádriceps', score: '12.0', note: 'Primario en 11 sesiones' },
-  { id: 'latissimus_dorsi', name: 'Dorsal ancho', score: '10.5', note: 'Primario en 9 sesiones' },
-  { id: 'anterior_deltoid', name: 'Deltoides anterior', score: '8.0', note: 'Combinado primario y secundario' },
+  { id: 'pectoralis_major', name: 'Pectoral mayor', score: '14.5', note: 'Músculo principal en 12 sesiones' },
+  { id: 'quadriceps', name: 'Cuádriceps', score: '12.0', note: 'Músculo principal en 11 sesiones' },
+  { id: 'latissimus_dorsi', name: 'Dorsal ancho', score: '10.5', note: 'Músculo principal en 9 sesiones' },
+  { id: 'anterior_deltoid', name: 'Deltoides anterior', score: '8.0', note: 'Apoyo en empuje y hombros' },
 ];
 ---
 
 <Layout title={SITE.name} description={SITE.tagline}>
-  <!-- 1. Opening (Steps layout) -->
+  <!-- 1. Hero -->
   <section class="hero-steps">
     <div class="container">
       <div class="hero-grid">
         <h1 class="hero-title" data-hero>
-          Tus rutinas
-          <span class="indent">guardadas local.</span>
+          Tus rutinas,
+          <span class="indent">siempre listas.</span>
         </h1>
 
         <div class="hero-meta" data-hero>
           <p class="hero-copy">
-            Gym Hub organiza tus entrenamientos por día de la semana, guarda el progreso en SQLite
-            aunque no tengas señal y sincroniza con Firestore cuando vuelves a conectarte.
+            Gym Hub ordena tu semana de entrenamiento, guarda cada ejercicio aunque no tengas señal
+            y te muestra tu progreso en segundos. Gratis y sin anuncios.
           </p>
 
           <div class="hero-actions">
@@ -75,19 +75,19 @@ const sampleMuscles = [
                 <path d="m7 10 5 5 5-5" />
                 <path d="M5 21h14" />
               </svg>
-              Descargar APK {SITE.version}
+              Descargar para Android
             </a>
             <a href="/funciones" class="btn btn-secondary btn-lg">
-              Explorar funciones
+              Ver todo lo que incluye
             </a>
           </div>
 
           <div class="hero-facts">
-            <span>Android · {SITE.apkSizeMB}</span>
+            <span>Versión {SITE.version} · {SITE.apkSizeMB}</span>
             <span>601 ejercicios en español</span>
-            <span>10 paletas Material 3</span>
+            <span>Funciona sin internet</span>
             <a href={SITE.githubRepo} target="_blank" rel="noopener noreferrer" style="text-underline-offset:3px;">
-              Código en GitHub
+              Ver en GitHub
             </a>
           </div>
         </div>
@@ -122,7 +122,7 @@ const sampleMuscles = [
 
               <div class="phase-switch" role="group" aria-label="Fase del ejercicio">
                 <button type="button" class="phase-btn" data-phase="start" aria-pressed="true">Inicio</button>
-                <button type="button" class="phase-btn" data-phase="peak" aria-pressed="false">Tope</button>
+                <button type="button" class="phase-btn" data-phase="peak" aria-pressed="false">Final</button>
               </div>
             </div>
           </div>
@@ -153,39 +153,39 @@ const sampleMuscles = [
   <section class="section section-surface">
     <div class="container app-split">
       <div class="app-copy" data-reveal>
-        <h2>Cuatro pestañas en un dock flotante.</h2>
+        <h2>Tu semana entera en un vistazo.</h2>
         <p>
-          La pantalla de inicio muestra el día actual en el banner superior y la semana completa
-          debajo. Cambia de pestaña en la vista previa para recorrer cómo se divide la app.
+          Abre la app y ya sabes qué te toca hoy, cuánto llevas completado y cuántos días seguidos
+          llevas entrenando. Prueba las cuatro secciones directamente en la vista previa.
         </p>
 
         <ul class="feature-points">
           <li>
             <span class="fp-dot" aria-hidden="true"></span>
             <div>
-              <strong>Inicio semanal</strong>
-              <span>Siete tarjetas de lunes a domingo con progreso en tiempo real y marca de día actual.</span>
+              <strong>Semana organizada de lunes a domingo</strong>
+              <span>El día de hoy siempre aparece destacado con tu avance al instante.</span>
             </div>
           </li>
           <li>
             <span class="fp-dot" aria-hidden="true"></span>
             <div>
-              <strong>Calendario mensual</strong>
-              <span>Resumen diario sobre el navbar y color propio para los días configurados como descanso.</span>
+              <strong>Calendario claro con días de descanso</strong>
+              <span>Mira el mes completo y distingue de inmediato cuándo entrenaste y cuándo descansaste.</span>
             </div>
           </li>
           <li>
             <span class="fp-dot" aria-hidden="true"></span>
             <div>
-              <strong>Estadísticas calculadas en el dispositivo</strong>
-              <span>Racha, constancia de 28 días, mapa de calor de 12 semanas y puntaje muscular.</span>
+              <strong>Estadísticas que te motivan</strong>
+              <span>Descubre tu mejor racha, tu constancia del mes y qué músculos trabajas más.</span>
             </div>
           </li>
           <li>
             <span class="fp-dot" aria-hidden="true"></span>
             <div>
-              <strong>Configuración y actualizaciones</strong>
-              <span>Selector de diez paletas y búsqueda manual de nuevas versiones en GitHub Releases.</span>
+              <strong>A tu estilo y siempre al día</strong>
+              <span>Elige entre diez paletas de color y entérate dentro de la app cuando salga una nueva versión.</span>
             </div>
           </li>
         </ul>
@@ -243,7 +243,7 @@ const sampleMuscles = [
               </div>
               <div class="mock-day-card is-rest" style="margin-top:0.5rem;">
                 <div class="mock-day-row"><strong>Días de descanso</strong><span>Color distinto</span></div>
-                <span style="font-size:0.78rem;color:var(--ink-muted);">No suman ejercicios ni rompen tu racha.</span>
+                <span style="font-size:0.78rem;color:var(--ink-muted);">Forman parte de tu plan y nunca rompen tu racha.</span>
               </div>
             </div>
 
@@ -256,7 +256,7 @@ const sampleMuscles = [
                 <div class="mock-stat-box"><strong>184</strong><span>Ejercicios hechos</span></div>
               </div>
               <div class="mock-day-card">
-                <div class="mock-day-row"><strong>Parte más trabajada</strong><span>Muslos</span></div>
+                <div class="mock-day-row"><strong>Zona más trabajada</strong><span>Muslos</span></div>
                 <div class="mock-progress"><i style="width:74%"></i></div>
               </div>
               <div class="mock-day-card">
@@ -268,24 +268,24 @@ const sampleMuscles = [
             <!-- Tab: Configuración -->
             <div class="mock-body" data-tab-panel="configuracion" hidden>
               <div class="mock-setting-item">
-                <div><strong>Aspecto</strong><small>Menta (10 paletas disponibles)</small></div>
+                <div><strong>Aspecto</strong><small>Menta (10 temas disponibles)</small></div>
                 <span>›</span>
               </div>
               <div class="mock-setting-item">
-                <div><strong>Buscar actualización</strong><small>Instalada: {SITE.version}</small></div>
+                <div><strong>Buscar actualización</strong><small>Versión {SITE.version}</small></div>
                 <span>›</span>
               </div>
               <div class="mock-setting-item">
-                <div><strong>Sincronización</strong><small>SQLite v2 + Cloud Firestore</small></div>
-                <span>Activa</span>
+                <div><strong>Respaldo en tu cuenta</strong><small>Tus rutinas siempre seguras</small></div>
+                <span>Activo</span>
               </div>
               <div class="mock-setting-item">
-                <div><strong>Cerrar sesión</strong><small>Los datos locales se conservan</small></div>
+                <div><strong>Cerrar sesión</strong><small>Tus datos siguen guardados en el móvil</small></div>
                 <span>›</span>
               </div>
             </div>
 
-            <div class="mock-dock" role="tablist" aria-label="Pestañas de Gym Hub">
+            <div class="mock-dock" role="tablist" aria-label="Secciones de Gym Hub">
               <button type="button" role="tab" class="dock-btn" data-dock-tab="inicio" aria-selected="true" aria-label="Inicio">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
                 <span>Inicio</span>
@@ -298,27 +298,26 @@ const sampleMuscles = [
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
                 <span>Estadísticas</span>
               </button>
-              <button type="button" role="tab" class="dock-btn" data-dock-tab="configuracion" aria-selected="false" aria-label="Configuración">
+              <button type="button" role="tab" class="dock-btn" data-dock-tab="configuracion" aria-selected="false" aria-label="Ajustes">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
                 <span>Ajustes</span>
               </button>
             </div>
           </div>
         </div>
-        <p class="mock-caption">Vista interactiva de ejemplo basada en la estructura de Gym Hub.</p>
+        <p class="mock-caption">Vista interactiva de ejemplo.</p>
       </div>
     </div>
   </section>
 
-  <!-- 3. Local-first SQLite <-> Firestore simulator -->
+  <!-- 3. Funciona sin señal -->
   <section class="section">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2>Primero guarda en el teléfono. Después sincroniza.</h2>
+        <h2>¿Sin señal en el gimnasio? No pierdes nada.</h2>
         <p>
-          En el gimnasio suele haber mala señal. Cada cambio se escribe en SQLite
-          (<code>gym_hub.db</code>) con una marca de pendiente y <code>SyncService</code> lo sube a
-          Cloud Firestore sin sobrescribir tus ediciones locales.
+          Gym Hub funciona perfectamente sin internet. Marca tus ejercicios al momento y, cuando
+          vuelves a tener conexión, tu historial se respalda solo en tu cuenta.
         </p>
       </div>
 
@@ -326,14 +325,14 @@ const sampleMuscles = [
         <div class="sync-toolbar">
           <div class="sync-status">
             <span class="status-dot" id="sync-dot" aria-hidden="true"></span>
-            <span id="sync-status-text">Con conexión</span>
+            <span id="sync-status-text">Con internet</span>
           </div>
           <div class="sync-actions">
             <button type="button" class="btn btn-secondary btn-sm" id="sync-toggle-net">
-              Simular sin conexión
+              Probar sin señal
             </button>
             <button type="button" class="btn btn-primary btn-sm" id="sync-add-btn">
-              Completar ejercicio
+              Marcar ejercicio
             </button>
             <button type="button" class="btn btn-ghost btn-sm" id="sync-reset-btn">
               Reiniciar
@@ -344,25 +343,25 @@ const sampleMuscles = [
         <div class="sync-lanes">
           <div class="sync-lane">
             <div class="sync-lane-head">
-              <h3>Base local SQLite</h3>
-              <code>gym_hub.db · v2</code>
+              <h3>En tu teléfono</h3>
+              <span style="font-size:0.84rem;color:var(--ink-muted);">Siempre disponible</span>
             </div>
             <ul class="sync-rows" id="sync-local-list"></ul>
           </div>
 
           <div class="sync-lane">
             <div class="sync-lane-head">
-              <h3>Nube Cloud Firestore</h3>
-              <code>pullAll() / pushPending()</code>
+              <h3>En tu cuenta</h3>
+              <span style="font-size:0.84rem;color:var(--ink-muted);">Respaldo automático</span>
             </div>
             <ul class="sync-rows" id="sync-cloud-list"></ul>
           </div>
         </div>
 
         <div class="sync-footnote">
-          <span id="sync-summary">Todo sincronizado entre SQLite y Firestore.</span>
-          <a href="/arquitectura" style="font-weight:600;color:var(--accent);text-underline-offset:3px;">
-            Ver arquitectura completa
+          <span id="sync-summary">Tu progreso está guardado en el teléfono y respaldado en tu cuenta.</span>
+          <a href="/como-funciona" style="font-weight:600;color:var(--accent);text-underline-offset:3px;">
+            Ver cómo se usa
           </a>
         </div>
       </div>
@@ -373,21 +372,21 @@ const sampleMuscles = [
   <section class="section section-mint">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2>601 ejercicios documentados en español.</h2>
+        <h2>601 ejercicios claros y en español.</h2>
         <p>
-          El catálogo viene incluido dentro de la app junto a ilustraciones de posición inicial y
-          punto máximo, músculos primarios y secundarios, equipamiento y consejos de ejecución.
+          Encuentra movimientos para casa o gimnasio con ilustraciones paso a paso, músculos que
+          trabajas, equipo necesario y consejos prácticos para entrenar mejor.
         </p>
       </div>
 
       <div class="metrics-row" data-reveal>
         <div class="metric-cell">
           <strong data-count={catalog.stats.total}>{catalog.stats.total}</strong>
-          <span>Ejercicios en el catálogo</span>
+          <span>Ejercicios listos para usar</span>
         </div>
         <div class="metric-cell">
           <strong data-count={catalog.stats.distinctEquipment}>{catalog.stats.distinctEquipment}</strong>
-          <span>Tipos de equipamiento</span>
+          <span>Tipos de equipo distintos</span>
         </div>
         <div class="metric-cell">
           <strong data-count={catalog.stats.distinctMuscles}>{catalog.stats.distinctMuscles}</strong>
@@ -395,7 +394,7 @@ const sampleMuscles = [
         </div>
         <div class="metric-cell">
           <strong data-count={catalog.stats.bodyweight}>{catalog.stats.bodyweight}</strong>
-          <span>Con peso corporal</span>
+          <span>Solo con tu peso corporal</span>
         </div>
       </div>
 
@@ -414,7 +413,7 @@ const sampleMuscles = [
             <div class="ex-tile-body">
               <h3>{ex.nameEs}</h3>
               <p>
-                {LABELS.bodyPart[ex.bodyPart]} · {LABELS.mechanic[ex.mechanic]}
+                {LABELS.bodyPart[ex.bodyPart]} · {LABELS.difficulty[ex.difficulty]}
               </p>
             </div>
           </article>
@@ -423,7 +422,7 @@ const sampleMuscles = [
 
       <div class="catalog-bar" data-reveal>
         <p style="color:var(--ink-soft);font-size:0.95rem;">
-          Puedes agregar ejercicios por repeticiones o por tiempo en segundos para planchas y cardio.
+          Puedes registrar tus ejercicios por repeticiones o por tiempo en segundos para planchas y cardio.
         </p>
         <a href="/ejercicios" class="btn btn-primary">
           Explorar catálogo interactivo
@@ -436,11 +435,10 @@ const sampleMuscles = [
   <section class="section">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2>Descansar no rompe tu racha.</h2>
+        <h2>Descansar es parte de entrenar.</h2>
         <p>
-          Desde la versión <code>v1.1.1+4</code>, <code>StreakService</code> salta los días
-          marcados como descanso sin sumar ni cortar la cuenta. Pulsa cualquier día para probar la
-          regla.
+          Tus días de descanso tienen su propio color en el calendario y nunca cortan tu racha.
+          Pulsa cualquier día de este ejemplo para comprobar cómo se mantiene tu constancia.
         </p>
       </div>
 
@@ -460,35 +458,35 @@ const sampleMuscles = [
         <div class="streak-legend">
           <div class="legend-items">
             <span class="legend-item"><i class="legend-swatch is-trained"></i>Entrenado (+1)</span>
-            <span class="legend-item"><i class="legend-swatch is-rest"></i>Descanso (se salta)</span>
-            <span class="legend-item"><i class="legend-swatch"></i>Sin actividad (corta)</span>
+            <span class="legend-item"><i class="legend-swatch is-rest"></i>Descanso (se mantiene)</span>
+            <span class="legend-item"><i class="legend-swatch"></i>Sin actividad</span>
           </div>
-          <span>Pulsa un día para cambiar su estado.</span>
+          <span>Pulsa un día para cambiarlo.</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. Estadísticas (Labeled sample) -->
+  <!-- 6. Estadísticas (muestra ilustrativa) -->
   <section class="section section-surface">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2>Estadísticas armadas desde tu historial.</h2>
+        <h2>Mira tu avance de un vistazo.</h2>
         <p>
-          No hace falta cargar hojas de cálculo. Cada ejercicio marcado alimenta un mapa de calor
-          de doce semanas, tu constancia en veintiocho días y el reparto por músculo.
+          Cada vez que completas un ejercicio, tu resumen se actualiza solo: semanas más activas,
+          días favoritos para entrenar y músculos que más trabajas.
         </p>
       </div>
 
       <div class="stats-layout" data-reveal>
         <div class="stats-card">
           <div class="stats-card-head">
-            <h3>Mapa de calor de 12 semanas</h3>
-            <span>84 días · datos de ejemplo</span>
+            <h3>Tus últimas 12 semanas</h3>
+            <span>Ejemplo visual</span>
           </div>
 
           <div class="heatmap-wrap">
-            <div class="heatmap-grid" aria-label="Mapa de calor de ejemplo de 12 semanas">
+            <div class="heatmap-grid" aria-label="Mapa de actividad de ejemplo de 12 semanas">
               {sampleHeatmap.map((lvl) => (
                 <div class="hm-cell" data-level={lvl}></div>
               ))}
@@ -496,7 +494,7 @@ const sampleMuscles = [
           </div>
 
           <div class="stats-card-head" style="margin-top:0.5rem;">
-            <h3>Actividad por día de la semana</h3>
+            <h3>Días en que más entrenas</h3>
             <span>Días activos</span>
           </div>
 
@@ -515,8 +513,8 @@ const sampleMuscles = [
 
         <div class="stats-card">
           <div class="stats-card-head">
-            <h3>Puntaje por músculo</h3>
-            <span>1.0 primario · 0.5 secundario</span>
+            <h3>Músculos que más trabajas</h3>
+            <span>Balance de tus sesiones</span>
           </div>
 
           <div class="muscle-mini-list">
@@ -539,67 +537,66 @@ const sampleMuscles = [
           </div>
 
           <p class="sample-disclosure">
-            Muestra ilustrativa calculada con la fórmula real de <code>StatisticsService</code>.
-            Dentro de la app los valores salen de tu tabla local <code>history</code>.
+            Valores de ejemplo. Dentro de la app se calculan automáticamente con los entrenamientos
+            que vas registrando.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. Control multimedia Android -->
+  <!-- 7. Control de música en Android -->
   <section class="section">
     <div class="container media-split">
       <div class="app-copy" data-reveal>
-        <h2>Controla tu música sin cambiar de app.</h2>
+        <h2>Controla tu música sin salir de la rutina.</h2>
         <p>
-          En Android, deslizar el banner superior abre el panel multimedia. Conecta con la sesión
-          activa de otras apps mediante el permiso de acceso a notificaciones, sin abrir ajustes
-          por su cuenta hasta que pulses activar.
+          En Android, solo desliza el banner superior para pausar, retroceder o pasar a la
+          siguiente canción que esté sonando en tu teléfono. Tú decides cuándo activar el permiso.
         </p>
 
-        <div class="tab-group" role="group" aria-label="Estado del panel multimedia">
+        <div class="tab-group" role="group" aria-label="Vista del control de música">
           <button type="button" class="tab-btn is-active" data-media-step="permission" aria-pressed="true">
-            Antes del permiso
+            Al activarlo
           </button>
           <button type="button" class="tab-btn" data-media-step="active" aria-pressed="false">
-            Sesión conectada
+            Mientras entrenas
           </button>
         </div>
       </div>
 
       <div class="media-player-mock" data-reveal data-reveal-delay="0.08">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.86rem;opacity:0.9;">
-          <span>Panel multimedia · Banner superior</span>
-          <span>Solo Android</span>
+          <span>Control de música</span>
+          <span>Disponible en Android</span>
         </div>
 
         <div class="media-step-card" data-media-panel="permission">
-          <strong style="font-size:1.15rem;">Acceso a notificaciones necesario</strong>
+          <strong style="font-size:1.15rem;">Activa el control de música</strong>
           <p style="font-size:0.92rem;opacity:0.9;">
-            Android solo deja leer y controlar sesiones de otras apps cuando el usuario concede este
-            permiso. Pulsa el botón cuando quieras habilitarlo.
+            Solo la primera vez Android te pide confirmar el permiso para que Gym Hub pueda pausar o
+            cambiar las canciones de tu reproductor favorito.
           </p>
           <button type="button" class="btn btn-sm" style="background:#fff;color:#111917;justify-self:start;" id="media-grant-demo">
-            Simular permiso concedido
+            Ver cómo queda activo
           </button>
         </div>
 
         <div class="media-step-card" data-media-panel="active" hidden>
           <div class="media-track">
             <div>
-              <strong>Pista de ejemplo</strong>
-              <span id="media-state-label">En pausa · Vista demostrativa</span>
+              <strong>Tu playlist de entrenamiento</strong>
+              <span id="media-state-label">En pausa · Vista de ejemplo</span>
             </div>
             <div class="media-controls">
-              <button type="button" class="media-icon-btn" aria-label="Anterior (demostración)">
+              <button type="button" class="media-icon-btn" aria-label="Canción anterior (ejemplo)">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
               </button>
-              <button type="button" class="media-icon-btn is-primary" id="media-play-btn" aria-label="Reproducir o pausar pista de ejemplo" aria-pressed="false">
+              <button type="button" class="media-icon-btn is-primary" id="media-play-btn" aria-label="Reproducir o pausar" aria-pressed="false">
                 <svg id="media-play-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                 <svg id="media-pause-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
               </button>
-              <button type="button" class="media-icon-btn" aria-label="Siguiente (demostración)">
+              <button type="button" class="media-icon-btn" aria-label="Siguiente canción (ejemplo)">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6z"/></svg>
               </button>
             </div>
@@ -610,15 +607,14 @@ const sampleMuscles = [
     </div>
   </section>
 
-  <!-- 8. Spectrum — 10 paletas Material 3 -->
+  <!-- 8. 10 paletas de color -->
   <section class="section section-mint">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2>Diez paletas Material 3 listas para cambiar.</h2>
+        <h2>Diez paletas para que se sienta tuya.</h2>
         <p>
-          Cada tema combina tres colores semilla en <code>lib/themes.dart</code>. El cambio se
-          aplica al instante y se guarda en el dispositivo. La última en llegar es <strong>Menta</strong>{' '}
-          en <code>{SITE.version}</code>.
+          Cambia de colores cuando quieras, desde temas claros y frescos hasta estilos oscuros
+          pensados para entrenar de noche. La novedad de {SITE.version} es <strong>Menta</strong>.
         </p>
       </div>
 
@@ -651,7 +647,7 @@ const sampleMuscles = [
         >
           <div class="tp-appbar">
             <strong id="tp-name">{initialTheme.label}</strong>
-            <span id="tp-mode">{initialTheme.brightness === 'dark' ? 'Brillo oscuro' : 'Brillo claro'}</span>
+            <span id="tp-mode">{initialTheme.brightness === 'dark' ? 'Estilo oscuro' : 'Estilo claro'}</span>
           </div>
 
           <div class="tp-card">
@@ -659,10 +655,10 @@ const sampleMuscles = [
             <p id="tp-desc">{initialTheme.description}</p>
             <div class="tp-pills">
               <span class="tp-pill" id="tp-pill-1" style={`background:${initialTheme.preview.primarySoft};color:${initialTheme.preview.ink};`}>
-                Primario {initialTheme.seeds.primary}
+                En progreso
               </span>
               <span class="tp-pill" id="tp-pill-2" style={`background:${initialTheme.preview.secondarySoft};color:${initialTheme.preview.ink};`}>
-                Secundario {initialTheme.seeds.secondary}
+                Racha activa
               </span>
             </div>
           </div>
@@ -670,7 +666,7 @@ const sampleMuscles = [
           <div class="tp-cta">Guardar rutina</div>
 
           <a href="/temas" style="font-size:0.9rem;font-weight:600;color:var(--tp-primary);text-align:center;text-underline-offset:3px;">
-            Abrir estudio de temas completo
+            Ver y probar los 10 temas
           </a>
         </div>
       </div>
@@ -681,10 +677,10 @@ const sampleMuscles = [
   <section class="section cta-band">
     <div class="container cta-grid" data-reveal>
       <div>
-        <h2>Lleva Gym Hub en tu Android hoy mismo.</h2>
+        <h2>Empieza a llevar tu entrenamiento con orden.</h2>
         <p>
-          Descarga el APK publicado en GitHub Releases o revisa el código fuente del proyecto en
-          Flutter. Desde Ajustes puedes comprobar si hay versiones nuevas cuando quieras.
+          Descarga Gym Hub gratis para Android. Sin suscripciones, sin publicidad y con avisos
+          dentro de la misma app cada vez que hay mejoras nuevas.
         </p>
       </div>
 
@@ -695,13 +691,13 @@ const sampleMuscles = [
             <path d="m7 10 5 5 5-5" />
             <path d="M5 21h14" />
           </svg>
-          Descargar APK {SITE.version}
+          Descargar Gym Hub {SITE.version}
         </a>
         <a href="/descargas" class="btn btn-secondary btn-block">
-          Guía de instalación y versiones
+          Guía rápida de instalación
         </a>
         <div class="cta-meta">
-          <span>{SITE.apkName}</span>
+          <span>Android · APK directo</span>
           <span>{SITE.apkSizeMB}</span>
         </div>
       </div>
@@ -710,7 +706,7 @@ const sampleMuscles = [
 </Layout>
 
 <script>
-  // 1. Hero exercise & start/peak switch
+  // 1. Selector de ejercicio en el hero
   const heroStart = document.getElementById('hero-img-start') as HTMLImageElement | null;
   const heroPeak = document.getElementById('hero-img-peak') as HTMLImageElement | null;
   const heroName = document.getElementById('hero-ex-name');
@@ -752,7 +748,7 @@ const sampleMuscles = [
     });
   });
 
-  // 2. Interactive Phone Dock tabs
+  // 2. Pestañas del dock de la vista previa
   const tabTitles: Record<string, string> = {
     inicio: 'Lunes',
     calendario: 'Calendario',
@@ -773,7 +769,7 @@ const sampleMuscles = [
     });
   });
 
-  // 3. Offline-first SQLite <-> Firestore simulator
+  // 3. Demo de guardado sin conexión
   type SyncItem = { name: string; pending: boolean };
   const initialItems: SyncItem[] = [
     { name: 'Press de Banca · 4×8', pending: false },
@@ -804,7 +800,7 @@ const sampleMuscles = [
       .map(
         (item) => `<li class="sync-row ${item.pending ? 'is-pending' : ''}">
           <span>${item.name}</span>
-          <span class="state-text">${item.pending ? 'pending = 1' : 'sincronizado'}</span>
+          <span class="state-text">${item.pending ? 'Guardado' : 'Al día'}</span>
         </li>`
       )
       .join('');
@@ -813,20 +809,20 @@ const sampleMuscles = [
       .map(
         (item) => `<li class="sync-row ${item.pending ? 'is-waiting' : ''}">
           <span>${item.name}</span>
-          <span class="state-text">${item.pending ? 'esperando señal' : 'en Firestore'}</span>
+          <span class="state-text">${item.pending ? 'Se respalda al volver' : 'Respaldado'}</span>
         </li>`
       )
       .join('');
 
     const pendingCount = localItems.filter((i) => i.pending).length;
     if (dotEl) dotEl.classList.toggle('is-offline', !online);
-    if (statusText) statusText.textContent = online ? 'Con conexión' : 'Sin conexión';
-    if (netBtn) netBtn.textContent = online ? 'Simular sin conexión' : 'Volver a conectarse';
+    if (statusText) statusText.textContent = online ? 'Con internet' : 'Sin señal';
+    if (netBtn) netBtn.textContent = online ? 'Probar sin señal' : 'Volver a conectar';
     if (summaryEl) {
       summaryEl.textContent =
         pendingCount > 0
-          ? `${pendingCount} ${pendingCount === 1 ? 'cambio pendiente' : 'cambios pendientes'} en SQLite. Se enviarán automáticamente al volver la red.`
-          : 'Todo sincronizado entre SQLite y Firestore.';
+          ? `${pendingCount} ${pendingCount === 1 ? 'ejercicio guardado' : 'ejercicios guardados'} en tu teléfono. Se respaldarán solos cuando vuelvas a tener internet.`
+          : 'Tu progreso está guardado en el teléfono y respaldado en tu cuenta.';
     }
   };
 
@@ -853,7 +849,7 @@ const sampleMuscles = [
   });
   renderSync();
 
-  // 4. Interactive StreakService.calcular() simulator
+  // 4. Simulador de racha con descanso
   type DayState = 'trained' | 'rest' | 'empty';
   const defaultStates: DayState[] = [
     'empty', 'trained', 'rest', 'trained', 'empty',
@@ -916,7 +912,7 @@ const sampleMuscles = [
   });
   renderStreak();
 
-  // 5. Media panel Android demo
+  // 5. Demo de música en Android
   let isPlaying = false;
   let progressTimer: number | undefined;
   let pct = 42;
@@ -948,8 +944,8 @@ const sampleMuscles = [
     if (pauseIcon) pauseIcon.toggleAttribute('hidden', !isPlaying);
     if (stateLabel) {
       stateLabel.textContent = isPlaying
-        ? 'Reproduciendo · Vista demostrativa'
-        : 'En pausa · Vista demostrativa';
+        ? 'Reproduciendo · Vista de ejemplo'
+        : 'En pausa · Vista de ejemplo';
     }
     if (isPlaying) {
       progressTimer = window.setInterval(() => {
@@ -961,7 +957,7 @@ const sampleMuscles = [
     }
   });
 
-  // 6. Theme spectrum switcher
+  // 6. Selector de paletas
   const tpCard = document.getElementById('home-theme-preview');
   const tpName = document.getElementById('tp-name');
   const tpMode = document.getElementById('tp-mode');
@@ -985,15 +981,13 @@ const sampleMuscles = [
         tpCard.style.setProperty('--tp-on-primary', t.preview.onPrimary);
       }
       if (tpName) tpName.textContent = t.label;
-      if (tpMode) tpMode.textContent = t.brightness === 'dark' ? 'Brillo oscuro' : 'Brillo claro';
+      if (tpMode) tpMode.textContent = t.brightness === 'dark' ? 'Estilo oscuro' : 'Estilo claro';
       if (tpDesc) tpDesc.textContent = t.description;
       if (tpPill1) {
-        tpPill1.textContent = `Primario ${t.seeds.primary}`;
         tpPill1.style.background = t.preview.primarySoft;
         tpPill1.style.color = t.preview.ink;
       }
       if (tpPill2) {
-        tpPill2.textContent = `Secundario ${t.seeds.secondary}`;
         tpPill2.style.background = t.preview.secondarySoft;
         tpPill2.style.color = t.preview.ink;
       }
