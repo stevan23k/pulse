@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/pages.css';
+import { RELEASES, SITE } from '../data/site';
+---
+
+<Layout
+  title="Novedades y versiones"
+  description="Historial completo de versiones de Gym Hub tomado de CHANGELOG.md y GitHub Releases, con enlaces directos a cada APK."
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div data-hero>
+        <h1>Historial de cambios y lanzamientos.</h1>
+      </div>
+      <div data-hero>
+        <p class="lead">
+          Todas las notas reflejan exactamente <code>CHANGELOG.md</code> y las releases publicadas
+          en GitHub. La versión más reciente es <strong>{SITE.version}</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="release-list">
+        {RELEASES.map((rel, idx) => (
+          <article class={`release-card ${idx === 0 ? 'is-latest' : ''}`} data-reveal>
+            <div class="release-ver">
+              <strong>{rel.version}</strong>
+              <time datetime={rel.date}>{rel.date}</time>
+              {idx === 0 && (
+                <span style="display:inline-block;margin-top:0.55rem;padding:0.2rem 0.6rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:0.78rem;font-weight:650;">
+                  Última versión
+                </span>
+              )}
+            </div>
+
+            <div class="release-body">
+              <h3>{rel.summary}</h3>
+
+              {rel.added && rel.added.length > 0 && (
+                <>
+                  <h4>Agregado</h4>
+                  <ul class="clean-list">
+                    {rel.added.map((item) => <li><span>{item}</span></li>)}
+                  </ul>
+                </>
+              )}
+
+              {rel.changed && rel.changed.length > 0 && (
+                <>
+                  <h4>Cambiado</h4>
+                  <ul class="clean-list">
+                    {rel.changed.map((item) => <li><span>{item}</span></li>)}
+                  </ul>
+                </>
+              )}
+
+              {rel.fixed && rel.fixed.length > 0 && (
+                <>
+                  <h4>Corregido</h4>
+                  <ul class="clean-list">
+                    {rel.fixed.map((item) => <li><span>{item}</span></li>)}
+                  </ul>
+                </>
+              )}
+            </div>
+
+            <div class="release-actions">
+              {rel.apkUrl && (
+                <a href={rel.apkUrl} class="btn btn-primary btn-sm">
+                  APK ({rel.apkSize})
+                </a>
+              )}
+              <a
+                href={rel.tagUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >
+                Ver en GitHub
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="note-box" style="margin-top:2rem;" data-reveal>
+        Gym Hub puede avisarte de futuras releases directamente dentro de la app. Entra en
+        <strong>Configuración → Buscar actualización</strong> para comprobar GitHub Releases de
+        forma manual.
+      </div>
+    </div>
+  </section>
+</Layout>
+

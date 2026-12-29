@@ -1,0 +1,169 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/pages.css';
+import { APP_THEMES, SITE } from '../data/site';
+
+const siteSwitchable = new Set(['mint', 'dark', 'ocean', 'forest', 'sunset']);
+---
+
+<Layout
+  title="Temas y apariencia"
+  description="Conoce las diez paletas Material 3 de Gym Hub con sus colores semilla exactos, incluida la nueva paleta Menta de v1.3.1+7."
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div data-hero>
+        <h1>Diez paletas Material 3 hechas con tres semillas.</h1>
+      </div>
+      <div data-hero>
+        <p class="lead">
+          En <code>lib/themes.dart</code>, cada opción combina una semilla primaria, secundaria y
+          terciaria mediante <code>DynamicSchemeVariant.fidelity</code>. El cambio se aplica al
+          instante y se persiste con <code>SharedPreferences</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selector rápido para probar paletas en esta misma web -->
+  <section class="section-tight section-mint">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+      <div>
+        <strong style="display:block;font-size:1.05rem;">Pruébalas en este sitio</strong>
+        <span style="font-size:0.92rem;color:var(--ink-soft);">
+          Cinco de las paletas pueden aplicarse ahora mismo a toda la web promocional.
+        </span>
+      </div>
+
+      <div class="tab-group" role="group" aria-label="Aplicar tema al sitio">
+        <button type="button" class="tab-btn" data-apply-site-theme="mint" aria-pressed="true">Menta</button>
+        <button type="button" class="tab-btn" data-apply-site-theme="dark" aria-pressed="false">Oscuro</button>
+        <button type="button" class="tab-btn" data-apply-site-theme="ocean" aria-pressed="false">Océano</button>
+        <button type="button" class="tab-btn" data-apply-site-theme="forest" aria-pressed="false">Bosque</button>
+        <button type="button" class="tab-btn" data-apply-site-theme="sunset" aria-pressed="false">Atardecer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grilla completa de las 10 paletas -->
+  <section class="section">
+    <div class="container">
+      <div class="theme-cards-grid" data-reveal>
+        {APP_THEMES.map((t) => (
+          <article
+            class="theme-detail-card"
+            style={`--tc-bg:${t.preview.bg};--tc-surface:${t.preview.surface};--tc-ink:${t.preview.ink};--tc-muted:${t.preview.muted};--tc-border:${t.preview.border};--tc-primary:${t.preview.primary};--tc-on-primary:${t.preview.onPrimary};`}
+          >
+            <div class="theme-detail-head">
+              <div>
+                <h3>{t.label}{t.isNew ? ' · Nueva' : ''}</h3>
+                <p>{t.description}</p>
+              </div>
+              <span style={`font-size:0.82rem;font-weight:600;padding:0.25rem 0.65rem;border-radius:999px;background:${t.preview.primarySoft};color:${t.preview.ink};white-space:nowrap;`}>
+                {t.brightness === 'dark' ? 'Oscuro' : 'Claro'}
+              </span>
+            </div>
+
+            <div class="seed-row">
+              <div class="seed-swatch">
+                <i style={`background:${t.seeds.primary}`}></i>
+                <span>{t.seeds.primary}</span>
+              </div>
+              <div class="seed-swatch">
+                <i style={`background:${t.seeds.secondary}`}></i>
+                <span>{t.seeds.secondary}</span>
+              </div>
+              <div class="seed-swatch">
+                <i style={`background:${t.seeds.tertiary}`}></i>
+                <span>{t.seeds.tertiary}</span>
+              </div>
+            </div>
+
+            <div class="theme-sample-bar">
+              <span>AppBar · {t.label}</span>
+              {siteSwitchable.has(t.id) ? (
+                <button
+                  type="button"
+                  data-apply-site-theme={t.id}
+                  style="border:1px solid rgba(255,255,255,0.4);background:rgba(255,255,255,0.16);color:inherit;border-radius:8px;padding:0.28rem 0.65rem;font-size:0.8rem;font-weight:600;cursor:pointer;"
+                >
+                  Probar aquí
+                </button>
+              ) : (
+                <span style="font-size:0.8rem;opacity:0.85;">En la app</span>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="note-box" style="margin-top:2rem;" data-reveal>
+        <strong>Nota técnica fiel al código fuente:</strong> la paleta «Menta» se agregó en
+        <code>{SITE.version}</code> el {SITE.releaseDate}. En <code>lib/themes.dart</code>,
+        la semilla secundaria de «Rose» está escrita como <code>0xFF45C7A</code> (siete dígitos
+        hexadecimales); en la vista previa superior se representa el tono azulado resultante sobre
+        fondo oscuro.
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo se construyen las paletas -->
+  <section class="section section-surface">
+    <div class="container two-col two-col-center">
+      <div class="feature-band-copy" data-reveal>
+        <h2>Una tríada Material 3 sin perder contraste</h2>
+        <p>
+          En lugar de depender de una sola semilla, <code>AppThemes._buildTriad</code> genera tres
+          esquemas con <code>ColorScheme.fromSeed</code> y combina los acentos primarios,
+          secundarios y terciarios sobre un mismo brillo base.
+        </p>
+        <p>
+          Botones redondeados, tarjetas con bordes finos, diálogos y la barra de navegación toman
+          todos sus colores de ese esquema. No hay colores fijos sueltos en el banner ni en el
+          dock.
+        </p>
+      </div>
+
+      <div class="code-block" data-reveal data-reveal-delay="0.08">
+        <pre><code>static final mint = _buildTriad(
+  brightness: Brightness.light,
+  primarySeed: const Color(0xFF00897B),
+  secondarySeed: const Color(0xFF26A69A),
+  tertiarySeed: const Color(0xFF7CB342),
+);</code></pre>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const applyTheme = (id: string) => {
+    if (id === 'mint') {
+      document.documentElement.removeAttribute('data-site-theme');
+    } else {
+      document.documentElement.setAttribute('data-site-theme', id);
+    }
+    try {
+      localStorage.setItem('gymhub-site-theme', id);
+    } catch (_) {}
+
+    document.querySelectorAll<HTMLButtonElement>('.tab-group [data-apply-site-theme]').forEach((btn) => {
+      const on = btn.dataset.applySiteTheme === id;
+      btn.setAttribute('aria-pressed', String(on));
+      btn.classList.toggle('is-active', on);
+    });
+  };
+
+  let current = 'mint';
+  try {
+    current = localStorage.getItem('gymhub-site-theme') || 'mint';
+  } catch (_) {}
+  applyTheme(current);
+
+  document.querySelectorAll<HTMLButtonElement>('[data-apply-site-theme]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyTheme(btn.dataset.applySiteTheme || 'mint');
+    });
+  });
+</script>
+

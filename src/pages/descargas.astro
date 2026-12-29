@@ -1,0 +1,181 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/pages.css';
+import { RELEASES, SITE } from '../data/site';
+
+const apkReleases = RELEASES.filter((r) => Boolean(r.apkUrl));
+---
+
+<Layout
+  title="Descargas e instalación"
+  description={`Descarga Gym Hub ${SITE.version} para Android (${SITE.apkSizeMB}) desde GitHub Releases o compila el proyecto Flutter desde el código fuente.`}
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div data-hero>
+        <h1>Descarga Gym Hub para Android.</h1>
+      </div>
+      <div data-hero>
+        <p class="lead">
+          El paquete APK se publica en GitHub Releases. No requiere tiendas de terceros y se
+          actualiza desde la propia app con el enlace oficial al siguiente lanzamiento.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tarjeta principal de descarga -->
+  <section class="section">
+    <div class="container">
+      <div class="download-hero-card" data-reveal>
+        <div>
+          <h2>Gym Hub {SITE.version}</h2>
+          <p>
+            Publicada el {SITE.releaseDate}. Incluye la nueva paleta Menta, el aviso interno de
+            actualizaciones, días de descanso con color propio en el calendario, protección de racha
+            y soporte SQLite local.
+          </p>
+          <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.75rem 1.5rem;font-size:0.9rem;opacity:0.92;">
+            <span>Archivo: <code>{SITE.apkName}</code></span>
+            <span>Tamaño: {SITE.apkSizeMB}</span>
+            <span>Plataforma: Android</span>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:0.75rem;">
+          <a href={SITE.apkDownloadUrl} class="btn btn-lg dl-white-btn btn-block">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            Descargar APK ahora
+          </a>
+          <a
+            href={SITE.githubLatestRelease}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn dl-outline-btn btn-block"
+          >
+            Ver release en GitHub
+          </a>
+          <a
+            href={SITE.githubRepo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn dl-outline-btn btn-block"
+          >
+            Ver código fuente
+          </a>
+        </div>
+      </div>
+
+      <div class="note-box" style="margin-top:1.5rem;" data-reveal>
+        <strong>Aviso honesto sobre la firma del APK:</strong> en el repositorio actual
+        (<code>android/app/build.gradle.kts</code>), el build de <code>release</code> usa la
+        clave de depuración predeterminada de Flutter. Por eso Android puede mostrar un aviso de
+        «fuente desconocida» o pedirte confirmación antes de instalarlo.
+      </div>
+    </div>
+  </section>
+
+  <!-- Pasos de instalación en Android -->
+  <section class="section section-surface">
+    <div class="container two-col">
+      <div class="feature-band-copy" data-reveal>
+        <h2>Cómo instalar el APK en Android</h2>
+        <p>Solo necesitas unos segundos la primera vez que instalas una app fuera de Play Store.</p>
+      </div>
+
+      <ol class="steps-list" data-reveal data-reveal-delay="0.06">
+        <li>
+          <div>
+            <strong>Descarga el archivo APK</strong>
+            <span>Pulsa «Descargar APK ahora» para obtener <code>{SITE.apkName}</code> ({SITE.apkSizeMB}) desde GitHub Releases.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Abre el archivo desde tus descargas</strong>
+            <span>Si Android te lo pide, autoriza a tu navegador o gestor de archivos para instalar aplicaciones desconocidas.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Confirma la instalación</strong>
+            <span>Al abrir Gym Hub podrás iniciar sesión o crear tu cuenta y tus rutinas quedarán guardadas localmente en SQLite.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Mantente al día</strong>
+            <span>Desde la versión <code>v1.3.0+6</code>, la app revisa si hay lanzamientos nuevos en GitHub y te deja comprobarlo desde Configuración.</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Versiones anteriores -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>Versiones anteriores con APK</h2>
+        <p>Por si necesitas revisar o instalar una publicación previa desde GitHub Releases.</p>
+      </div>
+
+      <div class="schema-table-wrap" data-reveal>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Versión</th>
+              <th>Fecha</th>
+              <th>Resumen</th>
+              <th>Tamaño</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            {apkReleases.map((r) => (
+              <tr>
+                <td><strong>{r.version}</strong></td>
+                <td>{r.date}</td>
+                <td>{r.summary}</td>
+                <td>{r.apkSize}</td>
+                <td>
+                  <a href={r.apkUrl} class="btn btn-secondary btn-sm">Descargar</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compilar desde el código fuente -->
+  <section class="section section-mint">
+    <div class="container two-col two-col-center">
+      <div class="feature-band-copy" data-reveal>
+        <h2>Compilar desde el repositorio</h2>
+        <p>
+          El proyecto está escrito en Flutter (Dart <code>^3.13.2</code>) e incluye soporte de
+          base de datos local en web desde <code>v1.1.0+3</code>. Si prefieres compilarlo tú
+          mismo, clona el repositorio oficial en GitHub.
+        </p>
+        <p style="font-size:0.92rem;color:var(--ink-muted);">
+          Nota: para usar sincronización remota en tu propia copia necesitarás configurar tu
+          proyecto de Firebase (<code>google-services.json</code> / <code>firebase_options.dart</code>).
+        </p>
+      </div>
+
+      <div class="code-block" data-reveal data-reveal-delay="0.08">
+        <pre><code>git clone https://github.com/stevan23k/gym_hub.git
+cd gym_hub
+flutter pub get
+flutter build apk --release</code></pre>
+      </div>
+    </div>
+  </section>
+</Layout>
+
