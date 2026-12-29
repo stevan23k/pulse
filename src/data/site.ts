@@ -1,28 +1,19 @@
 export const SITE = {
-  name: 'Gym Hub',
+  name: 'Pulse',
   tagline: 'Tus rutinas, tu progreso y tus estadísticas de entrenamiento.',
-  version: 'v1.3.1+7',
-  versionShort: '1.3.1',
-  buildNumber: 7,
+  version: 'v1.3.2+8',
+  versionShort: '1.3.2',
+  buildNumber: 8,
   releaseDate: '2026-12-29',
-  apkName: 'gym_hub-v1.3.1+7.apk',
+  apkName: 'gym_hub-v1.3.2+8.apk',
   apkSizeMB: '84.2 MB',
   githubRepo: 'https://github.com/stevan23k/gym_hub',
   githubReleases: 'https://github.com/stevan23k/gym_hub/releases',
-  githubLatestRelease: 'https://github.com/stevan23k/gym_hub/releases/tag/v1.3.1%2B7',
+  githubLatestRelease: 'https://github.com/stevan23k/gym_hub/releases/tag/v1.3.2%2B8',
   apkDownloadUrl:
-    'https://github.com/stevan23k/gym_hub/releases/download/v1.3.1%2B7/gym_hub-v1.3.1%2B7.apk',
+    'https://github.com/stevan23k/gym_hub/releases/download/v1.3.2%2B8/gym_hub-v1.3.2%2B8.apk',
   repdbUrl: 'https://repdb.co',
 } as const;
-
-export const NAV_LINKS = [
-  { href: '/funciones', label: 'Funciones' },
-  { href: '/ejercicios', label: 'Ejercicios' },
-  { href: '/temas', label: 'Temas' },
-  { href: '/como-funciona', label: 'Cómo se usa' },
-  { href: '/novedades', label: 'Novedades' },
-  { href: '/descargas', label: 'Descargas' },
-] as const;
 
 export interface AppThemeSpec {
   id: string;
@@ -52,7 +43,7 @@ export interface AppThemeSpec {
 }
 
 /**
- * Diez paletas reales tomadas de `lib/themes.dart` en gym_hub.
+ * Diez paletas reales tomadas de `lib/themes.dart` en la app.
  * Los colores semilla coinciden exactamente con el código fuente de la app.
  */
 export const APP_THEMES: AppThemeSpec[] = [
@@ -323,6 +314,16 @@ export interface ReleaseEntry {
 
 export const RELEASES: ReleaseEntry[] = [
   {
+    version: 'v1.3.2+8',
+    date: '2026-12-29',
+    summary: 'La app ahora se llama Pulse.',
+    added: ['Nuevo nombre: Pulse, en la app y en el sitio web.'],
+    apkUrl:
+      'https://github.com/stevan23k/gym_hub/releases/download/v1.3.2%2B8/gym_hub-v1.3.2%2B8.apk',
+    apkSize: '84.2 MB',
+    tagUrl: 'https://github.com/stevan23k/gym_hub/releases/tag/v1.3.2%2B8',
+  },
+  {
     version: 'v1.3.1+7',
     date: '2026-12-29',
     summary: 'Nueva paleta de colores Menta.',
@@ -394,131 +395,6 @@ export const RELEASES: ReleaseEntry[] = [
     tagUrl: 'https://github.com/stevan23k/gym_hub/releases/tag/v1.0.1%2B2',
   },
 ];
-
-export const LABELS = {
-  bodyPart: {
-    back: 'Espalda',
-    chest: 'Pecho',
-    core: 'Core',
-    full_body: 'Cuerpo completo',
-    lower_arms: 'Antebrazos',
-    lower_legs: 'Piernas inferiores',
-    shoulders: 'Hombros',
-    upper_arms: 'Brazos',
-    upper_legs: 'Muslos',
-  } as Record<string, string>,
-  category: {
-    strength: 'Fuerza',
-    cardio: 'Cardio',
-    olympic: 'Olímpico',
-    plyometrics: 'Pliometría',
-    stretching: 'Estiramiento',
-  } as Record<string, string>,
-  difficulty: {
-    beginner: 'Principiante',
-    intermediate: 'Intermedio',
-    advanced: 'Avanzado',
-  } as Record<string, string>,
-  mechanic: {
-    compound: 'Compuesto',
-    isolation: 'Aislamiento',
-  } as Record<string, string>,
-  forceType: {
-    push: 'Empuje',
-    pull: 'Tracción',
-    dynamic: 'Dinámico',
-    static: 'Estático',
-  } as Record<string, string>,
-  muscle: {
-    abductors: 'Abductores',
-    adductors: 'Aductores',
-    anterior_deltoid: 'Deltoides anterior',
-    biceps_brachii: 'Bíceps',
-    brachialis: 'Braquial',
-    brachioradialis: 'Braquiorradial',
-    erector_spinae: 'Erector de la columna',
-    forearm_extensors: 'Extensores del antebrazo',
-    forearm_flexors: 'Flexores del antebrazo',
-    forearms: 'Antebrazos',
-    gastrocnemius: 'Gastrocnemio',
-    gluteus_maximus: 'Glúteo mayor',
-    gluteus_medius: 'Glúteo medio',
-    hamstrings: 'Isquiotibiales',
-    hip_flexors: 'Flexores de cadera',
-    lateral_deltoid: 'Deltoides lateral',
-    latissimus_dorsi: 'Dorsal ancho',
-    obliques: 'Oblicuos',
-    pectoralis_major: 'Pectoral mayor',
-    posterior_deltoid: 'Deltoides posterior',
-    quadratus_lumborum: 'Cuadrado lumbar',
-    quadriceps: 'Cuádriceps',
-    rectus_abdominis: 'Recto abdominal',
-    rhomboids: 'Romboides',
-    serratus_anterior: 'Serrato anterior',
-    soleus: 'Sóleo',
-    supraspinatus: 'Supraespinoso',
-    transverse_abdominis: 'Transverso abdominal',
-    trapezius: 'Trapecio',
-    triceps_brachii: 'Tríceps',
-  } as Record<string, string>,
-  equipment: {
-    ab_crunch_machine: 'Máquina de abdominales',
-    ab_wheel: 'Rueda abdominal',
-    air_bike: 'Bicicleta de aire',
-    assisted_pullup_machine: 'Dominadas asistidas',
-    back_extension_machine: 'Extensión de espalda',
-    barbell: 'Barra',
-    battle_rope: 'Cuerda de batalla',
-    bicep_curl_machine: 'Curl de bíceps',
-    cable: 'Polea',
-    chest_fly_machine: 'Máquina de aperturas',
-    chest_press_machine: 'Press de pecho',
-    climbing_rope: 'Cuerda de escalada',
-    dip_machine: 'Máquina de fondos',
-    dip_station: 'Estación de fondos',
-    donkey_calf_raise_machine: 'Gemelos burro',
-    dumbbell: 'Mancuerna',
-    elliptical: 'Elíptica',
-    ez_bar: 'Barra EZ',
-    flat_bench: 'Banco plano',
-    glute_ham_developer: 'GHD',
-    hack_squat: 'Hack squat',
-    hip_abduction_machine: 'Abducción de cadera',
-    hip_adduction_machine: 'Aducción de cadera',
-    hip_thrust_machine: 'Hip thrust',
-    jump_rope: 'Cuerda para saltar',
-    kettlebell: 'Pesa rusa',
-    lat_pulldown_machine: 'Jalón al pecho',
-    leg_curl: 'Curl femoral',
-    leg_extension: 'Extensión de cuádriceps',
-    leg_press: 'Prensa de piernas',
-    loop_band: 'Banda elástica',
-    pec_deck: 'Pec deck',
-    plate_loaded_lateral_raise_machine: 'Elevaciones laterales',
-    plates: 'Discos',
-    plyo_box: 'Cajón pliométrico',
-    preacher_curl_machine: 'Curl predicador',
-    pull_up_bar: 'Barra de dominadas',
-    resistance_band: 'Banda de resistencia',
-    rings: 'Anillas',
-    rower: 'Remo',
-    seated_calf_raise_machine: 'Gemelos sentado',
-    shoulder_press_machine: 'Press de hombros',
-    shrug_machine: 'Encogimientos',
-    slam_ball: 'Balón medicinal',
-    sled: 'Trineo',
-    smith_machine: 'Máquina Smith',
-    stability_ball: 'Balón de estabilidad',
-    stair_climber: 'Escaladora',
-    standing_calf_raise_machine: 'Gemelos de pie',
-    stationary_bike: 'Bicicleta estática',
-    suspension_trainer: 'Entrenador de suspensión',
-    trap_bar: 'Barra hexagonal',
-    treadmill: 'Cinta de correr',
-    tricep_extension_machine: 'Extensión de tríceps',
-    wrist_roller: 'Rodillo de muñeca',
-  } as Record<string, string>,
-};
 
 export const MUSCLES_WITHOUT_IMAGE = new Set([
   'forearms',

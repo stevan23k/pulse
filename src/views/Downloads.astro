@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/pages.css';
+import { RELEASES, SITE } from '../data/site';
+import { localizedRelease } from '../i18n/content';
+import { t, format } from '../i18n/translations';
+import type { Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const c = copy.downloads;
+const apkReleases = RELEASES.filter((r) => Boolean(r.apkUrl)).map((r) =>
+  localizedRelease(r, locale)
+);
+---
+
+<Layout
+  locale={locale}
+  page="downloads"
+  title={c.metaTitle}
+  description={format(c.metaDescription, { version: SITE.version, size: SITE.apkSizeMB })}
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div data-hero>
+        <h1>{c.heroH1}</h1>
+      </div>
+      <div data-hero>
+        <p class="lead">{c.heroLead}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tarjeta principal de descarga -->
+  <section class="section">
+    <div class="container">
+      <div class="download-hero-card" data-reveal>
+        <div>
+          <h2>{format(c.cardH2, { version: SITE.version })}</h2>
+          <p>{format(c.cardP, { date: SITE.releaseDate })}</p>
+          <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.75rem 1.5rem;font-size:0.9rem;opacity:0.92;">
+            <span>{format(c.metaSize, { size: SITE.apkSizeMB })}</span>
+            <span>{c.metaAndroid}</span>
+            <span>{c.metaFree}</span>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:0.75rem;">
+          <a href={SITE.apkDownloadUrl} class="btn btn-lg dl-white-btn btn-block">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            {c.downloadNow}
+          </a>
+          <a
+            href={SITE.githubLatestRelease}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn dl-outline-btn btn-block"
+          >
+            {c.seeReleaseGithub}
+          </a>
+          <a
+            href={SITE.githubRepo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn dl-outline-btn btn-block"
+          >
+            {c.goToRepo}
+          </a>
+        </div>
+      </div>
+
+      <div class="note-box" style="margin-top:1.5rem;" data-reveal>
+        <strong>{c.noteTitle}</strong> {c.noteText}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pasos de instalación en Android -->
+  <section class="section section-surface">
+    <div class="container two-col">
+      <div class="feature-band-copy" data-reveal>
+        <h2>{c.installH2}</h2>
+        <p>{c.installP}</p>
+      </div>
+
+      <ol class="steps-list" data-reveal data-reveal-delay="0.06">
+        {c.steps.map((step) => (
+          <li>
+            <div>
+              <strong>{step.title}</strong>
+              <span>{format(step.text, { size: SITE.apkSizeMB })}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Versiones anteriores -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>{c.previousH2}</h2>
+        <p>{c.previousP}</p>
+      </div>
+
+      <div class="schema-table-wrap" data-reveal>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>{c.tableVersion}</th>
+              <th>{c.tableDate}</th>
+              <th>{c.tableWhat}</th>
+              <th>{c.tableSize}</th>
+              <th>{c.tableDownload}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {apkReleases.map((r) => (
+              <tr>
+                <td><strong>{r.version}</strong></td>
+                <td>{r.date}</td>
+                <td>{r.summary}</td>
+                <td>{r.apkSize}</td>
+                <td>
+                  <a href={r.apkUrl} class="btn btn-secondary btn-sm">{c.tableDownloadBtn}</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Layout>

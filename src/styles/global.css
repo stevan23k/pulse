@@ -1,6 +1,6 @@
-/* Gym Hub — Sistema de diseño global.
+/* Pulse — Sistema de diseño global.
    Tipografía: Anybody (display variable) + Public Sans (texto/UI).
-   Paleta base inspirada en el tema "Menta" de Gym Hub v1.3.1+7. */
+   Paleta base inspirada en el tema "Menta" de Pulse v1.3.2+8. */
 
 :root {
   --bg: #f5f8f7;
@@ -426,6 +426,46 @@ p {
   flex-shrink: 0;
 }
 
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding-inline: 0.35rem;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--ink-muted);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.lang-switch a:hover {
+  color: var(--ink);
+  background: var(--surface-alt);
+}
+
+.lang-switch a[aria-current="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.lang-switch-mobile {
+  align-self: flex-start;
+}
+
 .nav-toggle {
   display: none;
   width: 44px;
@@ -529,6 +569,9 @@ p {
   }
   .nav-actions {
     gap: 0.35rem;
+  }
+  .nav-actions .lang-switch {
+    display: none;
   }
   .nav-actions .btn-primary {
     padding-inline: 0.62rem;

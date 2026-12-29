@@ -1,0 +1,40 @@
+---
+import Home from '../views/Home.astro';
+import Features from '../views/Features.astro';
+import Exercises from '../views/Exercises.astro';
+import Themes from '../views/Themes.astro';
+import How from '../views/How.astro';
+import Changelog from '../views/Changelog.astro';
+import Downloads from '../views/Downloads.astro';
+import {
+  LOCALES,
+  PAGE_KEYS,
+  ROUTE_PATHS,
+  type Locale,
+  type PageKey,
+} from '../i18n/utils';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) =>
+    PAGE_KEYS.map((page) => ({
+      params: { slug: ROUTE_PATHS[locale][page].replace(/^\/|\/$/g, '') || undefined },
+      props: { locale, page },
+    }))
+  );
+}
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+}
+
+const { locale, page } = Astro.props;
+---
+
+{page === 'home' && <Home locale={locale} />}
+{page === 'features' && <Features locale={locale} />}
+{page === 'exercises' && <Exercises locale={locale} />}
+{page === 'themes' && <Themes locale={locale} />}
+{page === 'how' && <How locale={locale} />}
+{page === 'changelog' && <Changelog locale={locale} />}
+{page === 'downloads' && <Downloads locale={locale} />}

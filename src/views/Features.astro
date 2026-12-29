@@ -1,0 +1,163 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/pages.css';
+import { SITE } from '../data/site';
+import { t, format } from '../i18n/translations';
+import { routeFor, type Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const c = copy.features;
+---
+
+<Layout
+  locale={locale}
+  page="features"
+  title={c.metaTitle}
+  description={c.metaDescription}
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div data-hero>
+        <h1>{c.heroH1}</h1>
+      </div>
+      <div data-hero>
+        <p class="lead">{c.heroLead}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inicio y rutina semanal -->
+  <section class="feature-band">
+    <div class="container two-col two-col-center">
+      <div class="feature-band-copy" data-reveal>
+        <h2>{c.weekly.h2}</h2>
+        <p>{c.weekly.p}</p>
+        <ul class="clean-list">
+          {c.weekly.points.map((point) => (
+            <li><span>{point}</span></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="feature-visual-box" data-reveal data-reveal-delay="0.08">
+        <div class="sample-3d-frame">
+          <img
+            src="/images/samples/bent-over-db-row-peak.webp"
+            alt={c.weekly.imgAlt}
+            width="512"
+            height="512"
+          />
+        </div>
+        <table class="kv-table">
+          <tbody>
+            {c.weekly.table.map(([key, value]) => (
+              <tr><th>{key}</th><td>{value}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calendario mensual y días de descanso -->
+  <section class="feature-band">
+    <div class="container two-col two-col-center">
+      <div class="feature-visual-box" data-reveal>
+        <table class="kv-table">
+          <tbody>
+            {c.calendar.table.map(([key, value]) => (
+              <tr><th>{key}</th><td>{value}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="feature-band-copy" data-reveal data-reveal-delay="0.08">
+        <h2>{c.calendar.h2}</h2>
+        <p>{c.calendar.p1}</p>
+        <p>{c.calendar.p2}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estadísticas -->
+  <section class="feature-band">
+    <div class="container two-col two-col-center">
+      <div class="feature-band-copy" data-reveal>
+        <h2>{c.stats.h2}</h2>
+        <p>{c.stats.p}</p>
+        <ul class="clean-list">
+          {c.stats.points.map((point) => (
+            <li><span>{point}</span></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="feature-visual-box" data-reveal data-reveal-delay="0.08">
+        <h3 style="font-size:1.05rem;">{c.stats.balanceTitle}</h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.65rem;">
+          {c.stats.muscles.map((m) => (
+            <div style="text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.6rem;">
+              <img src={`/images/muscles/${m.img}`} alt={m.name} style="width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;" />
+              <small style="display:block;margin-top:0.35rem;font-weight:600;">{m.short}</small>
+            </div>
+          ))}
+        </div>
+        <p style="font-size:0.88rem;color:var(--ink-muted);">
+          {c.stats.balanceNote}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Control de música -->
+  <section class="feature-band">
+    <div class="container two-col two-col-center">
+      <div class="feature-visual-box" data-reveal>
+        <table class="kv-table">
+          <tbody>
+            {c.music.table.map(([key, value]) => (
+              <tr><th>{key}</th><td>{value}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="feature-band-copy" data-reveal data-reveal-delay="0.08">
+        <h2>{c.music.h2}</h2>
+        <p>{c.music.p1}</p>
+        <p>{c.music.p2}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ajustes y novedades -->
+  <section class="feature-band">
+    <div class="container two-col two-col-center">
+      <div class="feature-band-copy" data-reveal>
+        <h2>{c.settings.h2}</h2>
+        <p>{c.settings.p}</p>
+        <ul class="clean-list">
+          {c.settings.points.map((point) => (
+            <li><span>{point}</span></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="info-panel" data-reveal data-reveal-delay="0.08">
+        <h3>{c.settings.panelTitle}</h3>
+        <p>{format(c.settings.panelText, { version: SITE.version })}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+          <a href={SITE.apkDownloadUrl} class="btn btn-primary">{c.settings.downloadAndroid}</a>
+          <a href={routeFor(locale, 'exercises')} class="btn btn-secondary">{c.settings.seeExercises}</a>
+          <a href={routeFor(locale, 'themes')} class="btn btn-secondary">{c.settings.seeThemes}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

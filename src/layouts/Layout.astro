@@ -3,41 +3,53 @@ import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../data/site';
+import { t } from '../i18n/translations';
+import { alternateUrls, type Locale, type PageKey } from '../i18n/utils';
 
 interface Props {
+  locale: Locale;
+  page: PageKey;
   title: string;
   description?: string;
 }
 
-const { title, description = SITE.tagline } = Astro.props;
-const currentPath = Astro.url.pathname;
-const fullTitle = title === SITE.name ? `${SITE.name} — ${SITE.tagline}` : `${title} | ${SITE.name}`;
+const { locale, page, title, description } = Astro.props;
+const copy = t(locale);
+const fullTitle =
+  title === SITE.name ? `${SITE.name} — ${copy.site.tagline}` : `${title} | ${SITE.name}`;
+const alternates = alternateUrls(page);
+const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
+    <meta name="description" content={description ?? copy.site.tagline} />
     <meta name="theme-color" content="#00796b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/fonts/font.css" />
     <title>{fullTitle}</title>
+    <link rel="canonical" href={absolute(alternates.find((a) => a.locale === locale)!.href)} />
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.locale} href={absolute(alt.href)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={absolute(alternates.find((a) => a.locale === 'es')!.href)} />
     <script is:inline>
       try {
-        const saved = localStorage.getItem('gymhub-site-theme');
+        const saved = localStorage.getItem('pulse-site-theme');
         if (saved && saved !== 'mint') document.documentElement.setAttribute('data-site-theme', saved);
       } catch (_) {}
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Saltar al contenido</a>
-    <Navbar currentPath={currentPath} />
+    <a class="skip-link" href="#main-content">{copy.site.skipLink}</a>
+    <Navbar locale={locale} page={page} />
     <main id="main-content">
       <slot />
     </main>
-    <Footer />
+    <Footer locale={locale} />
     <script>
       import { initMotion } from '../scripts/motion';
       initMotion();

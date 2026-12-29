@@ -1,18 +1,33 @@
 ---
-import { NAV_LINKS, SITE } from '../data/site';
+import { SITE } from '../data/site';
+import { t, format } from '../i18n/translations';
+import {
+  LOCALES,
+  LOCALE_SHORT,
+  PAGE_KEYS,
+  routeFor,
+  type Locale,
+  type PageKey,
+} from '../i18n/utils';
 
 interface Props {
-  currentPath: string;
+  locale: Locale;
+  page: PageKey;
 }
 
-const { currentPath } = Astro.props;
-const norm = (p: string) => (p.endsWith('/') && p !== '/' ? p.slice(0, -1) : p);
-const activePath = norm(currentPath);
+const { locale, page } = Astro.props;
+const copy = t(locale);
+const homeHref = routeFor(locale, 'home');
+const navLinks = PAGE_KEYS.filter((key) => key !== 'home').map((key) => ({
+  key,
+  href: routeFor(locale, key),
+  label: copy.site.pages[key],
+}));
 ---
 
 <header class="site-header" data-site-header>
   <div class="container nav-inner">
-    <a href="/" rel="home" class="brand" aria-label="Gym Hub — Inicio">
+    <a href={homeHref} rel="home" class="brand" aria-label={copy.site.brandHome}>
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6.5 6.5v11" />
@@ -25,13 +40,13 @@ const activePath = norm(currentPath);
       <span class="brand-name">{SITE.name}</span>
     </a>
 
-    <nav aria-label="Navegación principal">
+    <nav aria-label={copy.site.navAria}>
       <ul class="nav-links">
-        {NAV_LINKS.map((link) => (
+        {navLinks.map((link) => (
           <li>
             <a
               href={link.href}
-              aria-current={activePath === link.href ? 'page' : undefined}
+              aria-current={page === link.key ? 'page' : undefined}
             >
               {link.label}
             </a>
@@ -41,30 +56,43 @@ const activePath = norm(currentPath);
     </nav>
 
     <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label={copy.site.languageAria}>
+        {LOCALES.map((loc) => (
+          <a
+            href={routeFor(loc, page)}
+            hreflang={loc}
+            lang={loc}
+            aria-current={loc === locale ? 'true' : undefined}
+          >
+            {LOCALE_SHORT[loc]}
+          </a>
+        ))}
+      </div>
+
       <a
         href={SITE.githubRepo}
         target="_blank"
         rel="noopener noreferrer"
         class="btn btn-secondary btn-sm nav-github"
-        aria-label="Ver Gym Hub en GitHub (se abre en una nueva pestaña)"
+        aria-label={copy.site.githubAria}
       >
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
         </svg>
-        <span>GitHub</span>
+        <span>{copy.site.github}</span>
       </a>
 
       <a
         href={SITE.apkDownloadUrl}
         class="btn btn-primary btn-sm"
-        aria-label={`Descargar APK de Gym Hub ${SITE.version} (${SITE.apkSizeMB})`}
+        aria-label={format(copy.site.downloadAria, { version: SITE.version, size: SITE.apkSizeMB })}
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3v12" />
           <path d="m7 10 5 5 5-5" />
           <path d="M5 21h14" />
         </svg>
-        <span>Descargar<span class="label-long"> APK</span></span>
+        <span>{copy.site.download}<span class="label-long">{copy.site.downloadLong}</span></span>
       </a>
 
       <button
@@ -72,7 +100,9 @@ const activePath = norm(currentPath);
         class="nav-toggle"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        aria-label="Abrir menú de navegación"
+        aria-label={copy.site.openMenu}
+        data-label-open={copy.site.openMenu}
+        data-label-close={copy.site.closeMenu}
         data-menu-toggle
       >
         <svg data-icon-open viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -89,13 +119,13 @@ const activePath = norm(currentPath);
 <div id="mobile-menu" class="mobile-menu" hidden data-mobile-menu>
   <ul class="mobile-nav-list">
     <li>
-      <a href="/" aria-current={activePath === '/' ? 'page' : undefined}>Inicio</a>
+      <a href={homeHref} aria-current={page === 'home' ? 'page' : undefined}>{copy.site.pages.home}</a>
     </li>
-    {NAV_LINKS.map((link) => (
+    {navLinks.map((link) => (
       <li>
         <a
           href={link.href}
-          aria-current={activePath === link.href ? 'page' : undefined}
+          aria-current={page === link.key ? 'page' : undefined}
         >
           {link.label}
         </a>
@@ -104,13 +134,25 @@ const activePath = norm(currentPath);
   </ul>
 
   <div class="mobile-nav-actions">
+    <div class="lang-switch lang-switch-mobile" role="group" aria-label={copy.site.languageAria}>
+      {LOCALES.map((loc) => (
+        <a
+          href={routeFor(loc, page)}
+          hreflang={loc}
+          lang={loc}
+          aria-current={loc === locale ? 'true' : undefined}
+        >
+          {LOCALE_SHORT[loc]}
+        </a>
+      ))}
+    </div>
     <a href={SITE.apkDownloadUrl} class="btn btn-primary btn-lg btn-block">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3v12" />
         <path d="m7 10 5 5 5-5" />
         <path d="M5 21h14" />
       </svg>
-      Descargar APK {SITE.version}
+      {format(copy.site.downloadApkVersion, { version: SITE.version })}
     </a>
     <a
       href={SITE.githubRepo}
@@ -121,7 +163,7 @@ const activePath = norm(currentPath);
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
       </svg>
-      Ver en GitHub
+      {copy.site.viewGithub}
     </a>
   </div>
 </div>
@@ -142,7 +184,7 @@ const activePath = norm(currentPath);
   const setMenuOpen = (open: boolean) => {
     if (!toggle || !menu) return;
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    toggle.setAttribute('aria-label', open ? (toggle.dataset.labelClose || '') : (toggle.dataset.labelOpen || ''));
     menu.hidden = !open;
     if (iconOpen) iconOpen.toggleAttribute('hidden', open);
     if (iconClose) iconClose.toggleAttribute('hidden', !open);
@@ -171,4 +213,3 @@ const activePath = norm(currentPath);
     }
   });
 </script>
-

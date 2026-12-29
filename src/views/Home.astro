@@ -2,7 +2,20 @@
 import Layout from '../layouts/Layout.astro';
 import '../styles/home.css';
 import catalog from '../data/catalog.json';
-import { APP_THEMES, LABELS, SITE, muscleImageUrl } from '../data/site';
+import { APP_THEMES, SITE, muscleImageUrl } from '../data/site';
+import { EXERCISE_LABELS } from '../i18n/labels';
+import { exerciseText, localizedTheme } from '../i18n/content';
+import { t, format } from '../i18n/translations';
+import { routeFor, type Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const h = copy.home;
+const labels = EXERCISE_LABELS[locale];
 
 const heroExercises = ['ab-wheel-rollout', 'bench-press', 'lat-pulldown', 'romanian-deadlift']
   .map((id) => catalog.exercises.find((e) => e.id === id))
@@ -21,7 +34,8 @@ const showcaseExercises = [
   .map((id) => catalog.exercises.find((e) => e.id === id))
   .filter((e): e is NonNullable<typeof e> => Boolean(e));
 
-const initialTheme = APP_THEMES[0];
+const themes = APP_THEMES.map((theme) => localizedTheme(theme, locale));
+const initialTheme = themes[0];
 
 // Datos de ejemplo (claramente etiquetados en la página)
 const sampleHeatmap = [
@@ -35,38 +49,52 @@ const sampleHeatmap = [
 ];
 
 const sampleWeekdays = [
-  { label: 'Lun', pct: '88%', count: 14 },
-  { label: 'Mar', pct: '75%', count: 12 },
-  { label: 'Mié', pct: '56%', count: 9 },
-  { label: 'Jue', pct: '81%', count: 13 },
-  { label: 'Vie', pct: '69%', count: 11 },
-  { label: 'Sáb', pct: '38%', count: 6 },
-  { label: 'Dom', pct: '19%', count: 3 },
+  { pct: '88%', count: 14 },
+  { pct: '75%', count: 12 },
+  { pct: '56%', count: 9 },
+  { pct: '81%', count: 13 },
+  { pct: '69%', count: 11 },
+  { pct: '38%', count: 6 },
+  { pct: '19%', count: 3 },
+].map((wd, i) => ({ ...wd, label: h.streak.weekdays[i] }));
+
+const sampleMuscleIds = [
+  'pectoralis_major',
+  'quadriceps',
+  'latissimus_dorsi',
+  'anterior_deltoid',
 ];
 
-const sampleMuscles = [
-  { id: 'pectoralis_major', name: 'Pectoral mayor', score: '14.5', note: 'Músculo principal en 12 sesiones' },
-  { id: 'quadriceps', name: 'Cuádriceps', score: '12.0', note: 'Músculo principal en 11 sesiones' },
-  { id: 'latissimus_dorsi', name: 'Dorsal ancho', score: '10.5', note: 'Músculo principal en 9 sesiones' },
-  { id: 'anterior_deltoid', name: 'Deltoides anterior', score: '8.0', note: 'Apoyo en empuje y hombros' },
-];
+const jsStrings = {
+  appName: SITE.name,
+  version: SITE.version,
+  heroAltStart: h.hero.altStart,
+  heroAltPeak: h.hero.altPeak,
+  tabTitles: h.preview.tabs,
+  sync: h.offline,
+  streak: h.streak,
+  media: h.media,
+  themeLabels: copy.themeLabels,
+};
 ---
 
-<Layout title={SITE.name} description={SITE.tagline}>
+<Layout
+  locale={locale}
+  page="home"
+  title={h.metaTitle}
+  description={copy.site.tagline}
+>
   <!-- 1. Hero -->
   <section class="hero-steps">
     <div class="container">
       <div class="hero-grid">
         <h1 class="hero-title" data-hero>
-          Tus rutinas,
-          <span class="indent">siempre listas.</span>
+          {h.hero.title1}
+          <span class="indent">{h.hero.title2}</span>
         </h1>
 
         <div class="hero-meta" data-hero>
-          <p class="hero-copy">
-            Gym Hub ordena tu semana de entrenamiento, guarda cada ejercicio aunque no tengas señal
-            y te muestra tu progreso en segundos. Gratis y sin anuncios.
-          </p>
+          <p class="hero-copy">{h.hero.copy}</p>
 
           <div class="hero-actions">
             <a href={SITE.apkDownloadUrl} class="btn btn-primary btn-lg">
@@ -75,19 +103,19 @@ const sampleMuscles = [
                 <path d="m7 10 5 5 5-5" />
                 <path d="M5 21h14" />
               </svg>
-              Descargar para Android
+              {h.hero.downloadAndroid}
             </a>
-            <a href="/funciones" class="btn btn-secondary btn-lg">
-              Ver todo lo que incluye
+            <a href={routeFor(locale, 'features')} class="btn btn-secondary btn-lg">
+              {h.hero.seeAll}
             </a>
           </div>
 
           <div class="hero-facts">
-            <span>Versión {SITE.version} · {SITE.apkSizeMB}</span>
-            <span>601 ejercicios en español</span>
-            <span>Funciona sin internet</span>
+            <span>{format(h.hero.factVersion, { version: SITE.version, size: SITE.apkSizeMB })}</span>
+            <span>{format(h.hero.factExercises, { total: catalog.stats.total })}</span>
+            <span>{h.hero.factOffline}</span>
             <a href={SITE.githubRepo} target="_blank" rel="noopener noreferrer" style="text-underline-offset:3px;">
-              Ver en GitHub
+              {copy.site.viewGithub}
             </a>
           </div>
         </div>
@@ -98,14 +126,14 @@ const sampleMuscles = [
               <img
                 id="hero-img-start"
                 src={heroExercises[0].images.start}
-                alt={`${heroExercises[0].nameEs} — posición inicial`}
+                alt={format(h.hero.altStart, { name: exerciseText(heroExercises[0], locale).name })}
                 width="512"
                 height="512"
               />
               <img
                 id="hero-img-peak"
                 src={heroExercises[0].images.peak}
-                alt={`${heroExercises[0].nameEs} — punto máximo`}
+                alt={format(h.hero.altPeak, { name: exerciseText(heroExercises[0], locale).name })}
                 width="512"
                 height="512"
                 class="is-hidden"
@@ -114,35 +142,38 @@ const sampleMuscles = [
 
             <div class="hero-stage-bar">
               <div class="hero-stage-name">
-                <strong id="hero-ex-name">{heroExercises[0].nameEs}</strong>
+                <strong id="hero-ex-name">{exerciseText(heroExercises[0], locale).name}</strong>
                 <span id="hero-ex-meta">
-                  {LABELS.bodyPart[heroExercises[0].bodyPart]} · {LABELS.difficulty[heroExercises[0].difficulty]}
+                  {labels.bodyPart[heroExercises[0].bodyPart]} · {labels.difficulty[heroExercises[0].difficulty]}
                 </span>
               </div>
 
-              <div class="phase-switch" role="group" aria-label="Fase del ejercicio">
-                <button type="button" class="phase-btn" data-phase="start" aria-pressed="true">Inicio</button>
-                <button type="button" class="phase-btn" data-phase="peak" aria-pressed="false">Final</button>
+              <div class="phase-switch" role="group" aria-label={h.hero.phaseAria}>
+                <button type="button" class="phase-btn" data-phase="start" aria-pressed="true">{h.hero.phaseStart}</button>
+                <button type="button" class="phase-btn" data-phase="peak" aria-pressed="false">{h.hero.phasePeak}</button>
               </div>
             </div>
           </div>
 
-          <div class="hero-ex-strip" role="group" aria-label="Elegir ejercicio de muestra">
-            {heroExercises.map((ex, i) => (
-              <button
-                type="button"
-                class="ex-chip"
-                aria-pressed={i === 0 ? 'true' : 'false'}
-                data-hero-ex={JSON.stringify({
-                  name: ex.nameEs,
-                  meta: `${LABELS.bodyPart[ex.bodyPart]} · ${LABELS.difficulty[ex.difficulty]}`,
-                  start: ex.images.start,
-                  peak: ex.images.peak,
-                })}
-              >
-                {ex.nameEs}
-              </button>
-            ))}
+          <div class="hero-ex-strip" role="group" aria-label={h.hero.chooseAria}>
+            {heroExercises.map((ex, i) => {
+              const text = exerciseText(ex, locale);
+              return (
+                <button
+                  type="button"
+                  class="ex-chip"
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                  data-hero-ex={JSON.stringify({
+                    name: text.name,
+                    meta: `${labels.bodyPart[ex.bodyPart]} · ${labels.difficulty[ex.difficulty]}`,
+                    start: ex.images.start,
+                    peak: ex.images.peak,
+                  })}
+                >
+                  {text.name}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -153,85 +184,63 @@ const sampleMuscles = [
   <section class="section section-surface">
     <div class="container app-split">
       <div class="app-copy" data-reveal>
-        <h2>Tu semana entera en un vistazo.</h2>
-        <p>
-          Abre la app y ya sabes qué te toca hoy, cuánto llevas completado y cuántos días seguidos
-          llevas entrenando. Prueba las cuatro secciones directamente en la vista previa.
-        </p>
+        <h2>{h.preview.h2}</h2>
+        <p>{h.preview.p}</p>
 
         <ul class="feature-points">
-          <li>
-            <span class="fp-dot" aria-hidden="true"></span>
-            <div>
-              <strong>Semana organizada de lunes a domingo</strong>
-              <span>El día de hoy siempre aparece destacado con tu avance al instante.</span>
-            </div>
-          </li>
-          <li>
-            <span class="fp-dot" aria-hidden="true"></span>
-            <div>
-              <strong>Calendario claro con días de descanso</strong>
-              <span>Mira el mes completo y distingue de inmediato cuándo entrenaste y cuándo descansaste.</span>
-            </div>
-          </li>
-          <li>
-            <span class="fp-dot" aria-hidden="true"></span>
-            <div>
-              <strong>Estadísticas que te motivan</strong>
-              <span>Descubre tu mejor racha, tu constancia del mes y qué músculos trabajas más.</span>
-            </div>
-          </li>
-          <li>
-            <span class="fp-dot" aria-hidden="true"></span>
-            <div>
-              <strong>A tu estilo y siempre al día</strong>
-              <span>Elige entre diez paletas de color y entérate dentro de la app cuando salga una nueva versión.</span>
-            </div>
-          </li>
+          {h.preview.points.map((point) => (
+            <li>
+              <span class="fp-dot" aria-hidden="true"></span>
+              <div>
+                <strong>{point.title}</strong>
+                <span>{point.text}</span>
+              </div>
+            </li>
+          ))}
         </ul>
       </div>
 
       <div data-reveal data-reveal-delay="0.08">
-        <div class="phone-frame" aria-label="Vista previa interactiva de Gym Hub">
+        <div class="phone-frame" aria-label={h.preview.phoneAria}>
           <div class="phone-screen">
             <div class="mock-banner">
               <div class="mock-banner-top">
                 <span id="mock-clock">09:42</span>
-                <span class="mock-streak-pill">Racha: 9 días</span>
+                <span class="mock-streak-pill">{h.preview.streakPill}</span>
               </div>
-              <div class="mock-banner-title" id="mock-banner-title">Lunes</div>
+              <div class="mock-banner-title" id="mock-banner-title">{h.preview.tabs.inicio}</div>
             </div>
 
             <!-- Tab: Inicio -->
             <div class="mock-body" data-tab-panel="inicio">
               <div class="mock-day-card is-today">
-                <div class="mock-day-row"><strong>Lunes · Empuje</strong><span>4 / 5</span></div>
+                <div class="mock-day-row"><strong>{h.preview.days.monday}</strong><span>4 / 5</span></div>
                 <div class="mock-progress"><i style="width:80%"></i></div>
               </div>
               <div class="mock-day-card">
-                <div class="mock-day-row"><strong>Martes · Tracción</strong><span>5 / 5</span></div>
+                <div class="mock-day-row"><strong>{h.preview.days.tuesday}</strong><span>5 / 5</span></div>
                 <div class="mock-progress"><i style="width:100%"></i></div>
               </div>
               <div class="mock-day-card is-rest">
-                <div class="mock-day-row"><strong>Miércoles</strong><span>Descanso</span></div>
+                <div class="mock-day-row"><strong>{h.preview.days.wednesday}</strong><span>{h.preview.days.rest}</span></div>
               </div>
               <div class="mock-day-card">
-                <div class="mock-day-row"><strong>Jueves · Pierna</strong><span>3 / 6</span></div>
+                <div class="mock-day-row"><strong>{h.preview.days.thursday}</strong><span>3 / 6</span></div>
                 <div class="mock-progress"><i style="width:50%"></i></div>
               </div>
               <div class="mock-day-card">
-                <div class="mock-day-row"><strong>Viernes · Torso</strong><span>0 / 5</span></div>
+                <div class="mock-day-row"><strong>{h.preview.days.friday}</strong><span>0 / 5</span></div>
                 <div class="mock-progress"><i style="width:0%"></i></div>
               </div>
               <div class="mock-day-card is-rest">
-                <div class="mock-day-row"><strong>Sábado</strong><span>Descanso</span></div>
+                <div class="mock-day-row"><strong>{h.preview.days.saturday}</strong><span>{h.preview.days.rest}</span></div>
               </div>
             </div>
 
             <!-- Tab: Calendario -->
             <div class="mock-body" data-tab-panel="calendario" hidden>
               <div class="mock-cal-grid" aria-hidden="true">
-                {['L','M','X','J','V','S','D'].map((d) => <div class="mock-cal-head">{d}</div>)}
+                {h.preview.calendarWeekdays.map((d) => <div class="mock-cal-head">{d}</div>)}
                 {[
                   {n:1,c:'done'},{n:2,c:'done'},{n:3,c:'rest'},{n:4,c:'done'},{n:5,c:'partial'},{n:6,c:'rest'},{n:7,c:''},
                   {n:8,c:'done'},{n:9,c:'done'},{n:10,c:'rest'},{n:11,c:'done'},{n:12,c:'done'},{n:13,c:'rest'},{n:14,c:''},
@@ -242,25 +251,25 @@ const sampleMuscles = [
                 ))}
               </div>
               <div class="mock-day-card is-rest" style="margin-top:0.5rem;">
-                <div class="mock-day-row"><strong>Días de descanso</strong><span>Color distinto</span></div>
-                <span style="font-size:0.78rem;color:var(--ink-muted);">Forman parte de tu plan y nunca rompen tu racha.</span>
+                <div class="mock-day-row"><strong>{h.preview.calendarRestTitle}</strong><span>{h.preview.calendarRestBadge}</span></div>
+                <span style="font-size:0.78rem;color:var(--ink-muted);">{h.preview.calendarRestText}</span>
               </div>
             </div>
 
             <!-- Tab: Estadísticas -->
             <div class="mock-body" data-tab-panel="estadisticas" hidden>
               <div class="mock-stat-grid">
-                <div class="mock-stat-box"><strong>9</strong><span>Racha actual</span></div>
-                <div class="mock-stat-box"><strong>21</strong><span>Mejor racha</span></div>
-                <div class="mock-stat-box"><strong>79%</strong><span>Constancia 28 días</span></div>
-                <div class="mock-stat-box"><strong>184</strong><span>Ejercicios hechos</span></div>
+                <div class="mock-stat-box"><strong>9</strong><span>{h.preview.statCurrentStreak}</span></div>
+                <div class="mock-stat-box"><strong>21</strong><span>{h.preview.statBestStreak}</span></div>
+                <div class="mock-stat-box"><strong>79%</strong><span>{h.preview.statConsistency}</span></div>
+                <div class="mock-stat-box"><strong>184</strong><span>{h.preview.statExercisesDone}</span></div>
               </div>
               <div class="mock-day-card">
-                <div class="mock-day-row"><strong>Zona más trabajada</strong><span>Muslos</span></div>
+                <div class="mock-day-row"><strong>{h.preview.statTopZone}</strong><span>{h.preview.statTopZoneVal}</span></div>
                 <div class="mock-progress"><i style="width:74%"></i></div>
               </div>
               <div class="mock-day-card">
-                <div class="mock-day-row"><strong>Músculo principal</strong><span>Cuádriceps</span></div>
+                <div class="mock-day-row"><strong>{h.preview.statTopMuscle}</strong><span>{h.preview.statTopMuscleVal}</span></div>
                 <div class="mock-progress"><i style="width:82%"></i></div>
               </div>
             </div>
@@ -268,44 +277,44 @@ const sampleMuscles = [
             <!-- Tab: Configuración -->
             <div class="mock-body" data-tab-panel="configuracion" hidden>
               <div class="mock-setting-item">
-                <div><strong>Aspecto</strong><small>Menta (10 temas disponibles)</small></div>
+                <div><strong>{h.preview.settingsAppearance}</strong><small>{h.preview.settingsAppearanceSub}</small></div>
                 <span>›</span>
               </div>
               <div class="mock-setting-item">
-                <div><strong>Buscar actualización</strong><small>Versión {SITE.version}</small></div>
+                <div><strong>{h.preview.settingsUpdate}</strong><small>{format(h.preview.settingsUpdateSub, { version: SITE.version })}</small></div>
                 <span>›</span>
               </div>
               <div class="mock-setting-item">
-                <div><strong>Respaldo en tu cuenta</strong><small>Tus rutinas siempre seguras</small></div>
-                <span>Activo</span>
+                <div><strong>{h.preview.settingsBackup}</strong><small>{h.preview.settingsBackupSub}</small></div>
+                <span>{h.preview.settingsActive}</span>
               </div>
               <div class="mock-setting-item">
-                <div><strong>Cerrar sesión</strong><small>Tus datos siguen guardados en el móvil</small></div>
+                <div><strong>{h.preview.settingsLogout}</strong><small>{h.preview.settingsLogoutSub}</small></div>
                 <span>›</span>
               </div>
             </div>
 
-            <div class="mock-dock" role="tablist" aria-label="Secciones de Gym Hub">
-              <button type="button" role="tab" class="dock-btn" data-dock-tab="inicio" aria-selected="true" aria-label="Inicio">
+            <div class="mock-dock" role="tablist" aria-label={h.preview.dockAria}>
+              <button type="button" role="tab" class="dock-btn" data-dock-tab="inicio" aria-selected="true" aria-label={h.preview.tabs.inicio}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-                <span>Inicio</span>
+                <span>{h.preview.tabs.inicio}</span>
               </button>
-              <button type="button" role="tab" class="dock-btn" data-dock-tab="calendario" aria-selected="false" aria-label="Calendario">
+              <button type="button" role="tab" class="dock-btn" data-dock-tab="calendario" aria-selected="false" aria-label={h.preview.tabs.calendario}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                <span>Calendario</span>
+                <span>{h.preview.tabs.calendario}</span>
               </button>
-              <button type="button" role="tab" class="dock-btn" data-dock-tab="estadisticas" aria-selected="false" aria-label="Estadísticas">
+              <button type="button" role="tab" class="dock-btn" data-dock-tab="estadisticas" aria-selected="false" aria-label={h.preview.tabs.estadisticas}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-                <span>Estadísticas</span>
+                <span>{h.preview.tabs.estadisticas}</span>
               </button>
-              <button type="button" role="tab" class="dock-btn" data-dock-tab="configuracion" aria-selected="false" aria-label="Ajustes">
+              <button type="button" role="tab" class="dock-btn" data-dock-tab="configuracion" aria-selected="false" aria-label={h.preview.tabs.configuracion}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
-                <span>Ajustes</span>
+                <span>{h.preview.tabs.configuracion}</span>
               </button>
             </div>
           </div>
         </div>
-        <p class="mock-caption">Vista interactiva de ejemplo.</p>
+        <p class="mock-caption">{h.preview.caption}</p>
       </div>
     </div>
   </section>
@@ -314,28 +323,25 @@ const sampleMuscles = [
   <section class="section">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2>¿Sin señal en el gimnasio? No pierdes nada.</h2>
-        <p>
-          Gym Hub funciona perfectamente sin internet. Marca tus ejercicios al momento y, cuando
-          vuelves a tener conexión, tu historial se respalda solo en tu cuenta.
-        </p>
+        <h2>{h.offline.h2}</h2>
+        <p>{h.offline.p}</p>
       </div>
 
       <div class="sync-panel" data-reveal>
         <div class="sync-toolbar">
           <div class="sync-status">
             <span class="status-dot" id="sync-dot" aria-hidden="true"></span>
-            <span id="sync-status-text">Con internet</span>
+            <span id="sync-status-text">{h.offline.statusOnline}</span>
           </div>
           <div class="sync-actions">
             <button type="button" class="btn btn-secondary btn-sm" id="sync-toggle-net">
-              Probar sin señal
+              {h.offline.toggleOffline}
             </button>
             <button type="button" class="btn btn-primary btn-sm" id="sync-add-btn">
-              Marcar ejercicio
+              {h.offline.addExercise}
             </button>
             <button type="button" class="btn btn-ghost btn-sm" id="sync-reset-btn">
-              Reiniciar
+              {h.offline.reset}
             </button>
           </div>
         </div>
@@ -343,25 +349,25 @@ const sampleMuscles = [
         <div class="sync-lanes">
           <div class="sync-lane">
             <div class="sync-lane-head">
-              <h3>En tu teléfono</h3>
-              <span style="font-size:0.84rem;color:var(--ink-muted);">Siempre disponible</span>
+              <h3>{h.offline.lanePhone}</h3>
+              <span style="font-size:0.84rem;color:var(--ink-muted);">{h.offline.lanePhoneHint}</span>
             </div>
             <ul class="sync-rows" id="sync-local-list"></ul>
           </div>
 
           <div class="sync-lane">
             <div class="sync-lane-head">
-              <h3>En tu cuenta</h3>
-              <span style="font-size:0.84rem;color:var(--ink-muted);">Respaldo automático</span>
+              <h3>{h.offline.laneAccount}</h3>
+              <span style="font-size:0.84rem;color:var(--ink-muted);">{h.offline.laneAccountHint}</span>
             </div>
             <ul class="sync-rows" id="sync-cloud-list"></ul>
           </div>
         </div>
 
         <div class="sync-footnote">
-          <span id="sync-summary">Tu progreso está guardado en el teléfono y respaldado en tu cuenta.</span>
-          <a href="/como-funciona" style="font-weight:600;color:var(--accent);text-underline-offset:3px;">
-            Ver cómo se usa
+          <span id="sync-summary">{h.offline.summarySynced}</span>
+          <a href={routeFor(locale, 'how')} style="font-weight:600;color:var(--accent);text-underline-offset:3px;">
+            {h.offline.seeHow}
           </a>
         </div>
       </div>
@@ -372,60 +378,60 @@ const sampleMuscles = [
   <section class="section section-mint">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2>601 ejercicios claros y en español.</h2>
-        <p>
-          Encuentra movimientos para casa o gimnasio con ilustraciones paso a paso, músculos que
-          trabajas, equipo necesario y consejos prácticos para entrenar mejor.
-        </p>
+        <h2>{format(h.catalog.h2, { total: catalog.stats.total })}</h2>
+        <p>{h.catalog.p}</p>
       </div>
 
       <div class="metrics-row" data-reveal>
         <div class="metric-cell">
           <strong data-count={catalog.stats.total}>{catalog.stats.total}</strong>
-          <span>Ejercicios listos para usar</span>
+          <span>{h.catalog.metricExercises}</span>
         </div>
         <div class="metric-cell">
           <strong data-count={catalog.stats.distinctEquipment}>{catalog.stats.distinctEquipment}</strong>
-          <span>Tipos de equipo distintos</span>
+          <span>{h.catalog.metricEquipment}</span>
         </div>
         <div class="metric-cell">
           <strong data-count={catalog.stats.distinctMuscles}>{catalog.stats.distinctMuscles}</strong>
-          <span>Grupos musculares</span>
+          <span>{h.catalog.metricMuscles}</span>
         </div>
         <div class="metric-cell">
           <strong data-count={catalog.stats.bodyweight}>{catalog.stats.bodyweight}</strong>
-          <span>Solo con tu peso corporal</span>
+          <span>{h.catalog.metricBodyweight}</span>
         </div>
       </div>
 
       <div class="catalog-preview-grid" data-reveal>
-        {showcaseExercises.map((ex) => (
-          <article class="ex-tile">
-            <div class="ex-tile-img">
-              <img
-                src={ex.images.peak || ex.images.main || ex.images.start}
-                alt={ex.nameEs}
-                loading="lazy"
-                width="400"
-                height="400"
-              />
-            </div>
-            <div class="ex-tile-body">
-              <h3>{ex.nameEs}</h3>
-              <p>
-                {LABELS.bodyPart[ex.bodyPart]} · {LABELS.difficulty[ex.difficulty]}
-              </p>
-            </div>
-          </article>
-        ))}
+        {showcaseExercises.map((ex) => {
+          const text = exerciseText(ex, locale);
+          return (
+            <article class="ex-tile">
+              <div class="ex-tile-img">
+                <img
+                  src={ex.images.peak || ex.images.main || ex.images.start}
+                  alt={text.name}
+                  loading="lazy"
+                  width="400"
+                  height="400"
+                />
+              </div>
+              <div class="ex-tile-body">
+                <h3>{text.name}</h3>
+                <p>
+                  {labels.bodyPart[ex.bodyPart]} · {labels.difficulty[ex.difficulty]}
+                </p>
+              </div>
+            </article>
+          );
+        })}
       </div>
 
       <div class="catalog-bar" data-reveal>
         <p style="color:var(--ink-soft);font-size:0.95rem;">
-          Puedes registrar tus ejercicios por repeticiones o por tiempo en segundos para planchas y cardio.
+          {h.catalog.bar}
         </p>
-        <a href="/ejercicios" class="btn btn-primary">
-          Explorar catálogo interactivo
+        <a href={routeFor(locale, 'exercises')} class="btn btn-primary">
+          {h.catalog.cta}
         </a>
       </div>
     </div>
@@ -435,33 +441,30 @@ const sampleMuscles = [
   <section class="section">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2>Descansar es parte de entrenar.</h2>
-        <p>
-          Tus días de descanso tienen su propio color en el calendario y nunca cortan tu racha.
-          Pulsa cualquier día de este ejemplo para comprobar cómo se mantiene tu constancia.
-        </p>
+        <h2>{h.streak.h2}</h2>
+        <p>{h.streak.p}</p>
       </div>
 
       <div class="streak-box" data-reveal>
         <div class="streak-head">
           <div class="streak-readout">
             <strong id="streak-count">6</strong>
-            <span id="streak-label">días de entrenamiento seguidos</span>
+            <span id="streak-label">{h.streak.labelMany}</span>
           </div>
           <button type="button" class="btn btn-secondary btn-sm" id="streak-reset">
-            Restaurar ejemplo
+            {h.streak.reset}
           </button>
         </div>
 
-        <div class="streak-days" id="streak-days" role="group" aria-label="Últimos 14 días"></div>
+        <div class="streak-days" id="streak-days" role="group" aria-label={h.streak.daysAria}></div>
 
         <div class="streak-legend">
           <div class="legend-items">
-            <span class="legend-item"><i class="legend-swatch is-trained"></i>Entrenado (+1)</span>
-            <span class="legend-item"><i class="legend-swatch is-rest"></i>Descanso (se mantiene)</span>
-            <span class="legend-item"><i class="legend-swatch"></i>Sin actividad</span>
+            <span class="legend-item"><i class="legend-swatch is-trained"></i>{h.streak.legendTrained}</span>
+            <span class="legend-item"><i class="legend-swatch is-rest"></i>{h.streak.legendRest}</span>
+            <span class="legend-item"><i class="legend-swatch"></i>{h.streak.legendEmpty}</span>
           </div>
-          <span>Pulsa un día para cambiarlo.</span>
+          <span>{h.streak.legendHint}</span>
         </div>
       </div>
     </div>
@@ -471,22 +474,19 @@ const sampleMuscles = [
   <section class="section section-surface">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2>Mira tu avance de un vistazo.</h2>
-        <p>
-          Cada vez que completas un ejercicio, tu resumen se actualiza solo: semanas más activas,
-          días favoritos para entrenar y músculos que más trabajas.
-        </p>
+        <h2>{h.stats.h2}</h2>
+        <p>{h.stats.p}</p>
       </div>
 
       <div class="stats-layout" data-reveal>
         <div class="stats-card">
           <div class="stats-card-head">
-            <h3>Tus últimas 12 semanas</h3>
-            <span>Ejemplo visual</span>
+            <h3>{h.stats.heatmapTitle}</h3>
+            <span>{h.stats.heatmapBadge}</span>
           </div>
 
           <div class="heatmap-wrap">
-            <div class="heatmap-grid" aria-label="Mapa de actividad de ejemplo de 12 semanas">
+            <div class="heatmap-grid" aria-label={h.stats.heatmapAria}>
               {sampleHeatmap.map((lvl) => (
                 <div class="hm-cell" data-level={lvl}></div>
               ))}
@@ -494,8 +494,8 @@ const sampleMuscles = [
           </div>
 
           <div class="stats-card-head" style="margin-top:0.5rem;">
-            <h3>Días en que más entrenas</h3>
-            <span>Días activos</span>
+            <h3>{h.stats.weekdaysTitle}</h3>
+            <span>{h.stats.weekdaysBadge}</span>
           </div>
 
           <div class="weekday-bars">
@@ -513,33 +513,30 @@ const sampleMuscles = [
 
         <div class="stats-card">
           <div class="stats-card-head">
-            <h3>Músculos que más trabajas</h3>
-            <span>Balance de tus sesiones</span>
+            <h3>{h.stats.musclesTitle}</h3>
+            <span>{h.stats.musclesBadge}</span>
           </div>
 
           <div class="muscle-mini-list">
-            {sampleMuscles.map((m) => (
+            {sampleMuscleIds.map((id, i) => (
               <div class="muscle-mini-item">
                 <img
-                  src={muscleImageUrl(m.id)!}
-                  alt={m.name}
+                  src={muscleImageUrl(id)!}
+                  alt={labels.muscle[id]}
                   loading="lazy"
                   width="52"
                   height="52"
                 />
                 <div>
-                  <strong>{m.name}</strong>
-                  <span>{m.note}</span>
+                  <strong>{labels.muscle[id]}</strong>
+                  <span>{h.stats.muscleNotes[i]}</span>
                 </div>
-                <span class="muscle-score">{m.score}</span>
+                <span class="muscle-score">{['14.5', '12.0', '10.5', '8.0'][i]}</span>
               </div>
             ))}
           </div>
 
-          <p class="sample-disclosure">
-            Valores de ejemplo. Dentro de la app se calculan automáticamente con los entrenamientos
-            que vas registrando.
-          </p>
+          <p class="sample-disclosure">{h.stats.disclosure}</p>
         </div>
       </div>
     </div>
@@ -549,54 +546,48 @@ const sampleMuscles = [
   <section class="section">
     <div class="container media-split">
       <div class="app-copy" data-reveal>
-        <h2>Controla tu música sin salir de la rutina.</h2>
-        <p>
-          En Android, solo desliza el banner superior para pausar, retroceder o pasar a la
-          siguiente canción que esté sonando en tu teléfono. Tú decides cuándo activar el permiso.
-        </p>
+        <h2>{h.media.h2}</h2>
+        <p>{h.media.p}</p>
 
-        <div class="tab-group" role="group" aria-label="Vista del control de música">
+        <div class="tab-group" role="group" aria-label={h.media.tabsAria}>
           <button type="button" class="tab-btn is-active" data-media-step="permission" aria-pressed="true">
-            Al activarlo
+            {h.media.tabPermission}
           </button>
           <button type="button" class="tab-btn" data-media-step="active" aria-pressed="false">
-            Mientras entrenas
+            {h.media.tabActive}
           </button>
         </div>
       </div>
 
       <div class="media-player-mock" data-reveal data-reveal-delay="0.08">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.86rem;opacity:0.9;">
-          <span>Control de música</span>
-          <span>Disponible en Android</span>
+          <span>{h.media.header}</span>
+          <span>{h.media.headerHint}</span>
         </div>
 
         <div class="media-step-card" data-media-panel="permission">
-          <strong style="font-size:1.15rem;">Activa el control de música</strong>
-          <p style="font-size:0.92rem;opacity:0.9;">
-            Solo la primera vez Android te pide confirmar el permiso para que Gym Hub pueda pausar o
-            cambiar las canciones de tu reproductor favorito.
-          </p>
+          <strong style="font-size:1.15rem;">{h.media.permissionTitle}</strong>
+          <p style="font-size:0.92rem;opacity:0.9;">{h.media.permissionText}</p>
           <button type="button" class="btn btn-sm" style="background:#fff;color:#111917;justify-self:start;" id="media-grant-demo">
-            Ver cómo queda activo
+            {h.media.grantBtn}
           </button>
         </div>
 
         <div class="media-step-card" data-media-panel="active" hidden>
           <div class="media-track">
             <div>
-              <strong>Tu playlist de entrenamiento</strong>
-              <span id="media-state-label">En pausa · Vista de ejemplo</span>
+              <strong>{h.media.playlist}</strong>
+              <span id="media-state-label">{h.media.statePaused}</span>
             </div>
             <div class="media-controls">
-              <button type="button" class="media-icon-btn" aria-label="Canción anterior (ejemplo)">
+              <button type="button" class="media-icon-btn" aria-label={h.media.prevAria}>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
               </button>
-              <button type="button" class="media-icon-btn is-primary" id="media-play-btn" aria-label="Reproducir o pausar" aria-pressed="false">
+              <button type="button" class="media-icon-btn is-primary" id="media-play-btn" aria-label={h.media.playPauseAria} aria-pressed="false">
                 <svg id="media-play-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                 <svg id="media-pause-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
               </button>
-              <button type="button" class="media-icon-btn" aria-label="Siguiente canción (ejemplo)">
+              <button type="button" class="media-icon-btn" aria-label={h.media.nextAria}>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6z"/></svg>
               </button>
             </div>
@@ -611,30 +602,27 @@ const sampleMuscles = [
   <section class="section section-mint">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2>Diez paletas para que se sienta tuya.</h2>
-        <p>
-          Cambia de colores cuando quieras, desde temas claros y frescos hasta estilos oscuros
-          pensados para entrenar de noche. La novedad de {SITE.version} es <strong>Menta</strong>.
-        </p>
+        <h2>{h.themes.h2}</h2>
+        <p set:html={format(h.themes.p, { version: SITE.version })} />
       </div>
 
       <div class="theme-studio" data-reveal>
-        <div class="theme-swatches" role="group" aria-label="Elegir paleta de Gym Hub">
-          {APP_THEMES.map((t, i) => (
+        <div class="theme-swatches" role="group" aria-label={h.themes.swatchesAria}>
+          {themes.map((theme, i) => (
             <button
               type="button"
               class="swatch-btn"
               aria-pressed={i === 0 ? 'true' : 'false'}
-              data-theme-pick={JSON.stringify(t)}
+              data-theme-pick={JSON.stringify(theme)}
             >
               <div>
-                <strong>{t.label}{t.isNew ? ' · Nueva' : ''}</strong>
-                <small>{t.brightness === 'dark' ? 'Oscuro' : 'Claro'}</small>
+                <strong>{theme.label}{theme.isNew ? copy.themeLabels.newBadge : ''}</strong>
+                <small>{theme.brightness === 'dark' ? copy.themeLabels.dark : copy.themeLabels.light}</small>
               </div>
               <div class="swatch-dots" aria-hidden="true">
-                <i style={`background:${t.seeds.primary}`}></i>
-                <i style={`background:${t.seeds.secondary}`}></i>
-                <i style={`background:${t.seeds.tertiary}`}></i>
+                <i style={`background:${theme.seeds.primary}`}></i>
+                <i style={`background:${theme.seeds.secondary}`}></i>
+                <i style={`background:${theme.seeds.tertiary}`}></i>
               </div>
             </button>
           ))}
@@ -647,26 +635,26 @@ const sampleMuscles = [
         >
           <div class="tp-appbar">
             <strong id="tp-name">{initialTheme.label}</strong>
-            <span id="tp-mode">{initialTheme.brightness === 'dark' ? 'Estilo oscuro' : 'Estilo claro'}</span>
+            <span id="tp-mode">{initialTheme.brightness === 'dark' ? copy.themeLabels.styleDark : copy.themeLabels.styleLight}</span>
           </div>
 
           <div class="tp-card">
-            <strong>Lunes · Empuje</strong>
+            <strong>{h.themes.previewTitle}</strong>
             <p id="tp-desc">{initialTheme.description}</p>
             <div class="tp-pills">
               <span class="tp-pill" id="tp-pill-1" style={`background:${initialTheme.preview.primarySoft};color:${initialTheme.preview.ink};`}>
-                En progreso
+                {h.themes.pill1}
               </span>
               <span class="tp-pill" id="tp-pill-2" style={`background:${initialTheme.preview.secondarySoft};color:${initialTheme.preview.ink};`}>
-                Racha activa
+                {h.themes.pill2}
               </span>
             </div>
           </div>
 
-          <div class="tp-cta">Guardar rutina</div>
+          <div class="tp-cta">{h.themes.saveRoutine}</div>
 
-          <a href="/temas" style="font-size:0.9rem;font-weight:600;color:var(--tp-primary);text-align:center;text-underline-offset:3px;">
-            Ver y probar los 10 temas
+          <a href={routeFor(locale, 'themes')} style="font-size:0.9rem;font-weight:600;color:var(--tp-primary);text-align:center;text-underline-offset:3px;">
+            {h.themes.seeThemes}
           </a>
         </div>
       </div>
@@ -677,11 +665,8 @@ const sampleMuscles = [
   <section class="section cta-band">
     <div class="container cta-grid" data-reveal>
       <div>
-        <h2>Empieza a llevar tu entrenamiento con orden.</h2>
-        <p>
-          Descarga Gym Hub gratis para Android. Sin suscripciones, sin publicidad y con avisos
-          dentro de la misma app cada vez que hay mejoras nuevas.
-        </p>
+        <h2>{h.cta.h2}</h2>
+        <p>{h.cta.p}</p>
       </div>
 
       <div class="cta-box">
@@ -691,13 +676,13 @@ const sampleMuscles = [
             <path d="m7 10 5 5 5-5" />
             <path d="M5 21h14" />
           </svg>
-          Descargar Gym Hub {SITE.version}
+          {format(h.cta.downloadPulse, { version: SITE.version })}
         </a>
-        <a href="/descargas" class="btn btn-secondary btn-block">
-          Guía rápida de instalación
+        <a href={routeFor(locale, 'downloads')} class="btn btn-secondary btn-block">
+          {h.cta.installGuide}
         </a>
         <div class="cta-meta">
-          <span>Android · APK directo</span>
+          <span>{h.cta.metaApk}</span>
           <span>{SITE.apkSizeMB}</span>
         </div>
       </div>
@@ -705,7 +690,11 @@ const sampleMuscles = [
   </section>
 </Layout>
 
+<script type="application/json" id="home-strings" set:html={JSON.stringify(jsStrings)} />
+
 <script>
+  const s = JSON.parse(document.getElementById('home-strings')?.textContent || '{}');
+
   // 1. Selector de ejercicio en el hero
   const heroStart = document.getElementById('hero-img-start') as HTMLImageElement | null;
   const heroPeak = document.getElementById('hero-img-peak') as HTMLImageElement | null;
@@ -737,11 +726,11 @@ const sampleMuscles = [
       });
       if (heroStart) {
         heroStart.src = data.start;
-        heroStart.alt = `${data.name} — posición inicial`;
+        heroStart.alt = s.heroAltStart.replace('{name}', data.name);
       }
       if (heroPeak) {
         heroPeak.src = data.peak;
-        heroPeak.alt = `${data.name} — punto máximo`;
+        heroPeak.alt = s.heroAltPeak.replace('{name}', data.name);
       }
       if (heroName) heroName.textContent = data.name;
       if (heroMeta) heroMeta.textContent = data.meta;
@@ -749,12 +738,6 @@ const sampleMuscles = [
   });
 
   // 2. Pestañas del dock de la vista previa
-  const tabTitles: Record<string, string> = {
-    inicio: 'Lunes',
-    calendario: 'Calendario',
-    estadisticas: 'Estadísticas',
-    configuracion: 'Ajustes',
-  };
   document.querySelectorAll<HTMLButtonElement>('[data-dock-tab]').forEach((tab) => {
     tab.addEventListener('click', () => {
       const target = tab.dataset.dockTab || 'inicio';
@@ -765,25 +748,16 @@ const sampleMuscles = [
         p.hidden = p.dataset.tabPanel !== target;
       });
       const titleEl = document.getElementById('mock-banner-title');
-      if (titleEl) titleEl.textContent = tabTitles[target] || 'Gym Hub';
+      if (titleEl) titleEl.textContent = s.tabTitles[target] || s.appName;
     });
   });
 
   // 3. Demo de guardado sin conexión
   type SyncItem = { name: string; pending: boolean };
-  const initialItems: SyncItem[] = [
-    { name: 'Press de Banca · 4×8', pending: false },
-    { name: 'Jalón al Pecho · 3×12', pending: false },
-  ];
-  const extraExercises = [
-    'Sentadilla Búlgara · 3×10',
-    'Rueda Abdominal · 3×12',
-    'Plancha · 3×45s',
-    'Peso Muerto Rumano · 4×8',
-  ];
+  const sync = s.sync;
   let online = true;
   let extraIdx = 0;
-  let localItems: SyncItem[] = initialItems.map((i) => ({ ...i }));
+  let localItems: SyncItem[] = sync.initialItems.map((name: string) => ({ name, pending: false }));
 
   const dotEl = document.getElementById('sync-dot');
   const statusText = document.getElementById('sync-status-text');
@@ -800,7 +774,7 @@ const sampleMuscles = [
       .map(
         (item) => `<li class="sync-row ${item.pending ? 'is-pending' : ''}">
           <span>${item.name}</span>
-          <span class="state-text">${item.pending ? 'Guardado' : 'Al día'}</span>
+          <span class="state-text">${item.pending ? sync.stateSaved : sync.stateUpToDate}</span>
         </li>`
       )
       .join('');
@@ -809,20 +783,20 @@ const sampleMuscles = [
       .map(
         (item) => `<li class="sync-row ${item.pending ? 'is-waiting' : ''}">
           <span>${item.name}</span>
-          <span class="state-text">${item.pending ? 'Se respalda al volver' : 'Respaldado'}</span>
+          <span class="state-text">${item.pending ? sync.stateWillBackup : sync.stateBackedUp}</span>
         </li>`
       )
       .join('');
 
     const pendingCount = localItems.filter((i) => i.pending).length;
     if (dotEl) dotEl.classList.toggle('is-offline', !online);
-    if (statusText) statusText.textContent = online ? 'Con internet' : 'Sin señal';
-    if (netBtn) netBtn.textContent = online ? 'Probar sin señal' : 'Volver a conectar';
+    if (statusText) statusText.textContent = online ? sync.statusOnline : sync.statusOffline;
+    if (netBtn) netBtn.textContent = online ? sync.toggleOffline : sync.toggleOnline;
     if (summaryEl) {
       summaryEl.textContent =
         pendingCount > 0
-          ? `${pendingCount} ${pendingCount === 1 ? 'ejercicio guardado' : 'ejercicios guardados'} en tu teléfono. Se respaldarán solos cuando vuelvas a tener internet.`
-          : 'Tu progreso está guardado en el teléfono y respaldado en tu cuenta.';
+          ? (pendingCount === 1 ? sync.summaryPendingOne : sync.summaryPendingMany).replace('{n}', String(pendingCount))
+          : sync.summarySynced;
     }
   };
 
@@ -835,7 +809,7 @@ const sampleMuscles = [
   });
 
   addBtn?.addEventListener('click', () => {
-    const name = extraExercises[extraIdx % extraExercises.length];
+    const name = sync.extraExercises[extraIdx % sync.extraExercises.length];
     extraIdx++;
     localItems.push({ name, pending: !online });
     renderSync();
@@ -844,18 +818,19 @@ const sampleMuscles = [
   resetBtn?.addEventListener('click', () => {
     online = true;
     extraIdx = 0;
-    localItems = initialItems.map((i) => ({ ...i }));
+    localItems = sync.initialItems.map((name: string) => ({ name, pending: false }));
     renderSync();
   });
   renderSync();
 
   // 4. Simulador de racha con descanso
   type DayState = 'trained' | 'rest' | 'empty';
+  const streak = s.streak;
   const defaultStates: DayState[] = [
     'empty', 'trained', 'rest', 'trained', 'empty',
     'trained', 'trained', 'rest', 'trained', 'trained', 'rest', 'trained', 'trained', 'rest',
   ];
-  const weekdayLabels = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Hoy'];
+  const weekdayLabels = streak.weekdays;
   let states: DayState[] = [...defaultStates];
   const streakWrap = document.getElementById('streak-days');
   const streakCountEl = document.getElementById('streak-count');
@@ -872,17 +847,13 @@ const sampleMuscles = [
     return count;
   };
 
-  const stateTextMap: Record<DayState, string> = {
-    trained: 'Entrené',
-    rest: 'Descanso',
-    empty: 'Libre',
-  };
+  const stateTextMap: Record<DayState, string> = streak.state;
 
   const renderStreak = () => {
     if (!streakWrap) return;
     streakWrap.innerHTML = states
       .map(
-        (st, idx) => `<button type="button" class="streak-day-btn" data-day-idx="${idx}" data-state="${st}" aria-label="${weekdayLabels[idx]}: ${stateTextMap[st]}. Pulsa para cambiar.">
+        (st, idx) => `<button type="button" class="streak-day-btn" data-day-idx="${idx}" data-state="${st}" aria-label="${weekdayLabels[idx]}: ${stateTextMap[st]}. ${streak.ariaClick}">
           <span class="d-wd">${weekdayLabels[idx]}</span>
           <span class="d-state">${stateTextMap[st]}</span>
         </button>`
@@ -901,8 +872,7 @@ const sampleMuscles = [
     const n = computeStreak(states);
     if (streakCountEl) streakCountEl.textContent = String(n);
     if (streakLabelEl) {
-      streakLabelEl.textContent =
-        n === 1 ? 'día de entrenamiento seguido' : 'días de entrenamiento seguidos';
+      streakLabelEl.textContent = n === 1 ? streak.labelOne : streak.labelMany;
     }
   };
 
@@ -913,6 +883,7 @@ const sampleMuscles = [
   renderStreak();
 
   // 5. Demo de música en Android
+  const media = s.media;
   let isPlaying = false;
   let progressTimer: number | undefined;
   let pct = 42;
@@ -943,9 +914,7 @@ const sampleMuscles = [
     if (playIcon) playIcon.toggleAttribute('hidden', isPlaying);
     if (pauseIcon) pauseIcon.toggleAttribute('hidden', !isPlaying);
     if (stateLabel) {
-      stateLabel.textContent = isPlaying
-        ? 'Reproduciendo · Vista de ejemplo'
-        : 'En pausa · Vista de ejemplo';
+      stateLabel.textContent = isPlaying ? media.statePlaying : media.statePaused;
     }
     if (isPlaying) {
       progressTimer = window.setInterval(() => {
@@ -981,7 +950,7 @@ const sampleMuscles = [
         tpCard.style.setProperty('--tp-on-primary', t.preview.onPrimary);
       }
       if (tpName) tpName.textContent = t.label;
-      if (tpMode) tpMode.textContent = t.brightness === 'dark' ? 'Estilo oscuro' : 'Estilo claro';
+      if (tpMode) tpMode.textContent = t.brightness === 'dark' ? s.themeLabels.styleDark : s.themeLabels.styleLight;
       if (tpDesc) tpDesc.textContent = t.description;
       if (tpPill1) {
         tpPill1.style.background = t.preview.primarySoft;

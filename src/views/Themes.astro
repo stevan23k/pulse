@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/pages.css';
+import { APP_THEMES, SITE } from '../data/site';
+import { localizedTheme } from '../i18n/content';
+import { t, format } from '../i18n/translations';
+import { routeFor, type Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const c = copy.themes;
+const siteSwitchable = new Set(['mint', 'dark', 'ocean', 'forest', 'sunset']);
+const themes = APP_THEMES.map((theme) => localizedTheme(theme, locale));
+const switchableThemes = themes.filter((theme) => siteSwitchable.has(theme.id));
+---
+
+<Layout
+  locale={locale}
+  page="themes"
+  title={c.metaTitle}
+  description={c.metaDescription}
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div data-hero>
+        <h1>{c.heroH1}</h1>
+      </div>
+      <div data-hero>
+        <p class="lead">{c.heroLead}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selector rápido para probar paletas en esta misma web -->
+  <section class="section-tight section-mint">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+      <div>
+        <strong style="display:block;font-size:1.05rem;">{c.tryTitle}</strong>
+        <span style="font-size:0.92rem;color:var(--ink-soft);">
+          {c.tryText}
+        </span>
+      </div>
+
+      <div class="tab-group" role="group" aria-label={c.tryAria}>
+        {switchableThemes.map((theme, i) => (
+          <button type="button" class="tab-btn" data-apply-site-theme={theme.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {theme.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Grilla completa de las 10 paletas -->
+  <section class="section">
+    <div class="container">
+      <div class="theme-cards-grid" data-reveal>
+        {themes.map((theme) => (
+          <article
+            class="theme-detail-card"
+            style={`--tc-bg:${theme.preview.bg};--tc-surface:${theme.preview.surface};--tc-ink:${theme.preview.ink};--tc-muted:${theme.preview.muted};--tc-border:${theme.preview.border};--tc-primary:${theme.preview.primary};--tc-on-primary:${theme.preview.onPrimary};`}
+          >
+            <div class="theme-detail-head">
+              <div>
+                <h3>{theme.label}{theme.isNew ? copy.themeLabels.newBadge : ''}</h3>
+                <p>{theme.description}</p>
+              </div>
+              <span style={`font-size:0.82rem;font-weight:600;padding:0.25rem 0.65rem;border-radius:999px;background:${theme.preview.primarySoft};color:${theme.preview.ink};white-space:nowrap;`}>
+                {theme.brightness === 'dark' ? copy.themeLabels.dark : copy.themeLabels.light}
+              </span>
+            </div>
+
+            <div class="seed-row">
+              <div class="seed-swatch">
+                <i style={`background:${theme.seeds.primary}`}></i>
+                <span>{copy.themeLabels.primary}</span>
+              </div>
+              <div class="seed-swatch">
+                <i style={`background:${theme.seeds.secondary}`}></i>
+                <span>{copy.themeLabels.accent}</span>
+              </div>
+              <div class="seed-swatch">
+                <i style={`background:${theme.seeds.tertiary}`}></i>
+                <span>{copy.themeLabels.detail}</span>
+              </div>
+            </div>
+
+            <div class="theme-sample-bar">
+              <span>{format(c.view, { label: theme.label })}</span>
+              {siteSwitchable.has(theme.id) ? (
+                <button
+                  type="button"
+                  data-apply-site-theme={theme.id}
+                  style="border:1px solid rgba(255,255,255,0.4);background:rgba(255,255,255,0.16);color:inherit;border-radius:8px;padding:0.28rem 0.65rem;font-size:0.8rem;font-weight:600;cursor:pointer;"
+                >
+                  {c.tryHere}
+                </button>
+              ) : (
+                <span style="font-size:0.8rem;opacity:0.85;">{c.onlyInApp}</span>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="section section-surface">
+    <div class="container two-col two-col-center">
+      <div class="feature-band-copy" data-reveal>
+        <h2>{c.ctaH2}</h2>
+        <p set:html={format(c.ctaP, { version: SITE.version })} />
+      </div>
+
+      <div class="info-panel" data-reveal data-reveal-delay="0.08">
+        <h3>{c.panelH3}</h3>
+        <p>{c.panelP}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+          <a href={SITE.apkDownloadUrl} class="btn btn-primary">{c.downloadAndroid}</a>
+          <a href={routeFor(locale, 'features')} class="btn btn-secondary">{c.seeFeatures}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const applyTheme = (id: string) => {
+    if (id === 'mint') {
+      document.documentElement.removeAttribute('data-site-theme');
+    } else {
+      document.documentElement.setAttribute('data-site-theme', id);
+    }
+    try {
+      localStorage.setItem('pulse-site-theme', id);
+    } catch (_) {}
+
+    document.querySelectorAll<HTMLButtonElement>('.tab-group [data-apply-site-theme]').forEach((btn) => {
+      const on = btn.dataset.applySiteTheme === id;
+      btn.setAttribute('aria-pressed', String(on));
+      btn.classList.toggle('is-active', on);
+    });
+  };
+
+  let current = 'mint';
+  try {
+    current = localStorage.getItem('pulse-site-theme') || 'mint';
+  } catch (_) {}
+  applyTheme(current);
+
+  document.querySelectorAll<HTMLButtonElement>('[data-apply-site-theme]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyTheme(btn.dataset.applySiteTheme || 'mint');
+    });
+  });
+</script>

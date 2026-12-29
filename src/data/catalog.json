@@ -86,7 +86,34 @@
       "images": {
         "start": "/images/exercises/ab-wheel-rollout-start.webp",
         "peak": "/images/exercises/ab-wheel-rollout-peak.webp"
-      }
+      },
+      "nameDe": "Bauchroller",
+      "descriptionEn": "A core exercise rolling a wheel forward and back, training anti-extension of the spine.",
+      "descriptionDe": "Eine Rumpfübung, bei der ein Rad nach vorn und zurück gerollt wird, um Anti-Extension der Wirbelsäule zu trainieren.",
+      "instructionsEn": [
+        "Kneel on the floor and grip the ab wheel handles shoulder-width.",
+        "Brace the core hard so the lower back stays neutral.",
+        "Roll the wheel slowly forward, extending the body as far as you can control.",
+        "Stop before the hips sag or the back arches.",
+        "Pull the wheel back to the knees by contracting the abs."
+      ],
+      "instructionsDe": [
+        "Knie dich auf den Boden und greife die Griffe des Bauchrollers schulterbreit.",
+        "Spanne den Rumpf fest an, damit der untere Rücken neutral bleibt.",
+        "Rolle das Rad langsam nach vorn und strecke den Körper so weit, wie du kontrollieren kannst.",
+        "Stoppe, bevor die Hüfte durchhängt oder der Rücken überstreckt.",
+        "Ziehe das Rad zurück zu den Knien, indem du die Bauchmuskeln anspannst."
+      ],
+      "tipsEn": [
+        "Brace the core before each rep — do not let the lower back arch.",
+        "Build range gradually, stopping short of any hip sag.",
+        "Drop to a wall stop if you cannot control the bottom."
+      ],
+      "tipsDe": [
+        "Spanne den Rumpf vor jeder Wiederholung an — der untere Rücken darf nicht überstrecken.",
+        "Erweitere die Reichweite schrittweise, stoppe vor jeglichem Hüftdurchhang.",
+        "Nutze einen Wand-Stopp, wenn du den unteren Punkt nicht kontrollieren kannst."
+      ]
     },
     {
       "id": "arnold-press",
@@ -131,7 +158,34 @@
       "images": {
         "start": "/images/exercises/arnold-press-start.webp",
         "peak": "/images/exercises/arnold-press-peak.webp"
-      }
+      },
+      "nameDe": "Arnold Press",
+      "descriptionEn": "An overhead press variation rotating the palms from facing the body to facing forward, working the front and side deltoids.",
+      "descriptionDe": "Eine Schulterdrückvariante mit Kurzhanteln, bei der die Handflächen während des Drückens von innen nach vorn rotieren.",
+      "instructionsEn": [
+        "Hold a pair of dumbbells at shoulder height with palms facing you.",
+        "Press the dumbbells overhead while rotating your palms to face forward.",
+        "Fully extend your arms at the top without locking the elbows.",
+        "Reverse the motion and rotate back to the start.",
+        "Repeat for the desired number of reps."
+      ],
+      "instructionsDe": [
+        "Halte ein Paar Kurzhanteln auf Schulterhöhe mit zur dir zeigenden Handflächen.",
+        "Drücke die Kurzhanteln nach oben und drehe dabei die Handflächen nach vorne.",
+        "Strecke die Arme oben vollständig aus, ohne die Ellbogen zu überstrecken.",
+        "Kehre die Bewegung um und drehe zurück zur Ausgangsposition.",
+        "Wiederhole die gewünschte Anzahl von Wiederholungen."
+      ],
+      "tipsEn": [
+        "Time the palm rotation evenly throughout the press, not all at once.",
+        "Avoid arching your lower back as the weight goes overhead.",
+        "Use a lighter load than a standard press to control the rotation."
+      ],
+      "tipsDe": [
+        "Spanne den Rumpf an, um ein Hohlkreuz zu vermeiden.",
+        "Verteile die Rotation gleichmäßig über den gesamten Weg nach oben.",
+        "Senke die Hanteln kontrolliert ab, ohne die Spannung zu verlieren."
+      ]
     },
     {
       "id": "bench-press",
@@ -175,7 +229,34 @@
       "images": {
         "start": "/images/exercises/bench-press-start.webp",
         "peak": "/images/exercises/bench-press-peak.webp"
-      }
+      },
+      "nameDe": "Langhantel-Bankdrücken",
+      "descriptionEn": "A compound pushing movement that targets the chest, shoulders, and triceps.",
+      "descriptionDe": "Eine Verbunddrückübung, die Brust, Schultern und Trizeps beansprucht.",
+      "instructionsEn": [
+        "Lie flat on a bench with your eyes under the bar.",
+        "Grip the bar slightly wider than shoulder-width.",
+        "Unrack the bar and lower it to your mid-chest.",
+        "Press the bar back up to full arm extension.",
+        "Repeat for the desired number of reps."
+      ],
+      "instructionsDe": [
+        "Lege dich flach auf eine Bank mit den Augen unter der Stange.",
+        "Greife die Stange etwas breiter als schulterbreit.",
+        "Nehme die Stange ab und senke sie zur Brustmitte.",
+        "Drücke die Stange zurück in die vollständige Armstreckung.",
+        "Wiederhole die gewünschte Anzahl von Wiederholungen."
+      ],
+      "tipsEn": [
+        "Keep your feet flat on the floor.",
+        "Maintain a slight arch in your lower back.",
+        "Drive through your legs for stability."
+      ],
+      "tipsDe": [
+        "Halte die Füße flach auf dem Boden.",
+        "Behalte eine leichte Wölbung im unteren Rücken.",
+        "Drücke durch die Beine für Stabilität."
+      ]
     },
     {
       "id": "lat-pulldown",
@@ -219,7 +300,34 @@
       "images": {
         "start": "/images/exercises/lat-pulldown-start.webp",
         "peak": "/images/exercises/lat-pulldown-peak.webp"
-      }
+      },
+      "nameDe": "Latzug",
+      "descriptionEn": "A cable machine exercise targeting the latissimus dorsi.",
+      "descriptionDe": "Eine Kabelzugübung, die den Latissimus dorsi anspricht.",
+      "instructionsEn": [
+        "Sit at the lat pulldown machine with thighs secured under the pads.",
+        "Grip the wide bar with an overhand grip.",
+        "Pull the bar down to your upper chest, squeezing your lats.",
+        "Slowly return the bar to the starting position.",
+        "Repeat."
+      ],
+      "instructionsDe": [
+        "Setze dich an das Latzuggerät und sichere die Oberschenkel unter den Polstern.",
+        "Greife die breite Stange im Obergriff.",
+        "Ziehe die Stange zur Oberseite der Brust und spanne den Latissimus an.",
+        "Führe die Stange langsam in die Ausgangsposition zurück.",
+        "Wiederhole."
+      ],
+      "tipsEn": [
+        "Drive your elbows down and back rather than pulling with your hands.",
+        "Avoid leaning far back or using momentum to move the weight.",
+        "Keep your chest lifted and shoulders down away from your ears."
+      ],
+      "tipsDe": [
+        "Leite den Zug über die Ellbogen ein, nicht über die Hände.",
+        "Lehne den Oberkörper nur leicht zurück und vermeide jeden Schwung.",
+        "Strecke die Arme oben vollständig, ohne die Schulterspannung zu verlieren."
+      ]
     },
     {
       "id": "bicep-curl",
@@ -259,7 +367,30 @@
       "images": {
         "start": "/images/exercises/bicep-curl-start.webp",
         "peak": "/images/exercises/bicep-curl-peak.webp"
-      }
+      },
+      "nameDe": "Kurzhantel-Bizepscurl",
+      "descriptionEn": "An isolation exercise targeting the biceps.",
+      "descriptionDe": "Eine Isolationsübung für den Bizeps.",
+      "instructionsEn": [
+        "Stand holding dumbbells at your sides, palms forward.",
+        "Curl the weights up toward your shoulders.",
+        "Squeeze at the top, then lower under control.",
+        "Repeat."
+      ],
+      "instructionsDe": [
+        "Stehe mit Kurzhanteln an den Seiten, Handflächen nach vorne.",
+        "Curle die Gewichte zu den Schultern.",
+        "Spanne oben an, dann senke kontrolliert.",
+        "Wiederhole."
+      ],
+      "tipsEn": [
+        "Keep your elbows pinned to your sides.",
+        "Avoid swinging the weights."
+      ],
+      "tipsDe": [
+        "Halte die Ellbogen nah am Körper.",
+        "Vermeide Schwung mit den Gewichten."
+      ]
     },
     {
       "id": "tricep-pushdown",
@@ -297,7 +428,32 @@
       "images": {
         "start": "/images/exercises/tricep-pushdown-start.webp",
         "peak": "/images/exercises/tricep-pushdown-peak.webp"
-      }
+      },
+      "nameDe": "Kabel-Trizeps-Pushdown",
+      "descriptionEn": "An isolation exercise targeting the triceps using a cable machine.",
+      "descriptionDe": "Eine Isolationsübung für den Trizeps am Kabelzug.",
+      "instructionsEn": [
+        "Stand facing a cable machine with a straight bar attachment.",
+        "Grip the bar and pin your elbows to your sides.",
+        "Push the bar down until your arms are fully extended.",
+        "Slowly return to the starting position.",
+        "Repeat."
+      ],
+      "instructionsDe": [
+        "Stehe vor dem Kabelzug mit einem geraden Stangenaufsatz.",
+        "Greife die Stange und fixiere die Ellbogen an den Seiten.",
+        "Drücke die Stange herunter, bis die Arme vollständig gestreckt sind.",
+        "Langsam in die Ausgangsposition zurück.",
+        "Wiederhole."
+      ],
+      "tipsEn": [
+        "Keep your torso upright.",
+        "Only your forearms should move."
+      ],
+      "tipsDe": [
+        "Halte den Oberkörper aufrecht.",
+        "Nur die Unterarme bewegen sich."
+      ]
     },
     {
       "id": "plank",
@@ -339,7 +495,34 @@
       "met": 3.5,
       "images": {
         "main": "/images/exercises/plank-main.webp"
-      }
+      },
+      "nameDe": "Plank",
+      "descriptionEn": "An isometric core exercise that strengthens the entire midsection.",
+      "descriptionDe": "Eine isometrische Rumpfübung, die die gesamte Körpermitte stärkt.",
+      "instructionsEn": [
+        "Place your forearms on the floor with elbows under your shoulders.",
+        "Extend your legs back and rise onto your toes.",
+        "Keep your body in a straight line from head to heels.",
+        "Brace your core and squeeze your glutes.",
+        "Hold the position for the desired duration.",
+        "Lower your knees to exit the hold."
+      ],
+      "instructionsDe": [
+        "Lege die Unterarme auf den Boden, Ellenbogen unter den Schultern.",
+        "Strecke die Beine nach hinten und stelle dich auf die Zehenspitzen.",
+        "Halte den Körper in einer geraden Linie von Kopf bis Ferse.",
+        "Spanne den Rumpf an und drücke die Gesäßmuskeln zusammen.",
+        "Halte die Position für die gewünschte Dauer.",
+        "Senke die Knie ab, um die Halteposition zu beenden."
+      ],
+      "tipsEn": [
+        "Do not let your hips sag or pike up.",
+        "Squeeze your glutes and quads."
+      ],
+      "tipsDe": [
+        "Hüften weder durchhängen noch hochschieben.",
+        "Gesäß- und Quadrizepsmuskeln anspannen."
+      ]
     },
     {
       "id": "romanian-deadlift",
@@ -382,7 +565,34 @@
       "images": {
         "start": "/images/exercises/romanian-deadlift-start.webp",
         "peak": "/images/exercises/romanian-deadlift-peak.webp"
-      }
+      },
+      "nameDe": "Rumänisches Kreuzheben",
+      "descriptionEn": "A hip-hinge movement emphasizing the hamstrings and glutes.",
+      "descriptionDe": "Eine Hüftscharnierübung mit Schwerpunkt auf Beinbeugern und Gesäßmuskeln.",
+      "instructionsEn": [
+        "Stand holding a barbell at hip level with an overhand grip.",
+        "Hinge at the hips, pushing them back while keeping legs nearly straight.",
+        "Lower the bar along your legs until you feel a hamstring stretch.",
+        "Drive your hips forward to return to standing.",
+        "Repeat."
+      ],
+      "instructionsDe": [
+        "Stehe mit einer Langhantel auf Hüfthöhe im Oberhandgriff.",
+        "Schiebe die Hüfte nach hinten und beuge dich vor, Beine fast gestreckt.",
+        "Senke die Stange an den Beinen entlang, bis du eine Dehnung in den Beinbeugern spürst.",
+        "Drücke die Hüfte nach vorne zurück in den Stand.",
+        "Wiederhole."
+      ],
+      "tipsEn": [
+        "Keep your spine neutral and avoid rounding the lower back.",
+        "Maintain the same slight knee bend for the entire rep.",
+        "Go only as deep as your hamstring flexibility allows."
+      ],
+      "tipsDe": [
+        "Vermeide ein Einrunden des unteren Rückens.",
+        "Halte den Kniewinkel über die gesamte Bewegung konstant.",
+        "Strecke die Hüfte am Ende vollständig, ohne ins Hohlkreuz zu fallen."
+      ]
     },
     {
       "id": "leg-press",
@@ -425,7 +635,34 @@
       "images": {
         "start": "/images/exercises/leg-press-start.webp",
         "peak": "/images/exercises/leg-press-peak.webp"
-      }
+      },
+      "nameDe": "Beinpresse",
+      "descriptionEn": "A machine-based compound movement for the quads and glutes.",
+      "descriptionDe": "Eine maschinengestützte Grundübung für Quadrizeps und Gesäßmuskeln.",
+      "instructionsEn": [
+        "Sit in the leg press machine with feet shoulder-width apart on the platform.",
+        "Release the safety catches and lower the platform by bending your knees.",
+        "Push the platform back up until legs are nearly straight.",
+        "Do not lock your knees at the top.",
+        "Repeat."
+      ],
+      "instructionsDe": [
+        "Setze dich in die Beinpresse mit den Füßen schulterbreit auf der Plattform.",
+        "Löse die Sicherungen und senke die Plattform durch Beugen der Knie.",
+        "Drücke die Plattform zurück, bis die Beine fast gestreckt sind.",
+        "Strecke die Knie am höchsten Punkt nicht vollständig durch.",
+        "Wiederhole."
+      ],
+      "tipsEn": [
+        "Keep your lower back and hips pressed into the seat.",
+        "Lower only as far as you can without your hips tucking under.",
+        "Drive evenly through your whole foot, not just your toes."
+      ],
+      "tipsDe": [
+        "Halte den unteren Rücken am Polster, statt ihn unten abzurollen.",
+        "Lass die Knie in Linie mit den Fußspitzen arbeiten.",
+        "Drücke gleichmäßig über die ganze Fußsohle, vor allem über die Fersen."
+      ]
     },
     {
       "id": "bulgarian-split-squat",
@@ -468,7 +705,34 @@
       "images": {
         "start": "/images/exercises/bulgarian-split-squat-start.webp",
         "peak": "/images/exercises/bulgarian-split-squat-peak.webp"
-      }
+      },
+      "nameDe": "Bulgarische Kniebeuge",
+      "descriptionEn": "A single-leg squat variation with the rear foot elevated.",
+      "descriptionDe": "Eine einbeinige Kniebeugevariante mit erhöhtem hinteren Fuß.",
+      "instructionsEn": [
+        "Stand in front of a bench, place one foot behind you on the bench.",
+        "Hold dumbbells at your sides.",
+        "Lower your body until your front thigh is parallel to the floor.",
+        "Push through your front heel to stand back up.",
+        "Repeat on both sides."
+      ],
+      "instructionsDe": [
+        "Steh vor einer Bank und lege einen Fuß hinter dir auf die Bank.",
+        "Halte Kurzhanteln an den Seiten.",
+        "Senke den Körper, bis der vordere Oberschenkel parallel zum Boden ist.",
+        "Drücke durch die Ferse des vorderen Fußes, um aufzustehen.",
+        "Wiederhole auf beiden Seiten."
+      ],
+      "tipsEn": [
+        "Keep most of your weight on the front leg.",
+        "Track your front knee over your toes without letting it cave inward.",
+        "Square your hips forward and avoid rotating toward the bench."
+      ],
+      "tipsDe": [
+        "Wähle den Abstand zur Bank so, dass du stabil stehst.",
+        "Lass das vordere Knie nicht nach innen kippen.",
+        "Beginne mit dem schwächeren Bein und gleiche die Wiederholungszahl an."
+      ]
     },
     {
       "id": "hip-thrust",
@@ -511,7 +775,34 @@
       "images": {
         "start": "/images/exercises/hip-thrust-start.webp",
         "peak": "/images/exercises/hip-thrust-peak.webp"
-      }
+      },
+      "nameDe": "Langhantel Hip Thrust",
+      "descriptionEn": "A compound glute exercise using a barbell across the hips.",
+      "descriptionDe": "Eine Verbundübung für den Gluteus mit einer Langhantel über den Hüften.",
+      "instructionsEn": [
+        "Sit on the floor with your upper back against a bench, barbell across your hips.",
+        "Drive your hips up until your thighs are parallel to the floor.",
+        "Squeeze your glutes at the top.",
+        "Lower your hips back down with control.",
+        "Repeat."
+      ],
+      "instructionsDe": [
+        "Setz dich auf den Boden, der Oberkörper lehnt an einer Bank, die Langhantel liegt auf den Hüften.",
+        "Drücke die Hüften nach oben, bis die Oberschenkel parallel zum Boden sind.",
+        "Spanne den Gluteus oben an.",
+        "Senke die Hüften kontrolliert wieder ab.",
+        "Wiederholen."
+      ],
+      "tipsEn": [
+        "Tuck your chin and keep your ribs down at the top.",
+        "Finish with your shins vertical, driving through your heels.",
+        "Reach full hip extension without arching your lower back."
+      ],
+      "tipsDe": [
+        "Halte das Kinn leicht angezogen und den Blick nach vorn gerichtet.",
+        "Drücke kraftvoll über die Fersen statt über die Zehen.",
+        "Strecke die Hüfte vollständig, ohne den unteren Rücken zu überstrecken."
+      ]
     },
     {
       "id": "hanging-leg-raise",
@@ -554,7 +845,34 @@
       "images": {
         "start": "/images/exercises/hanging-leg-raise-start.webp",
         "peak": "/images/exercises/hanging-leg-raise-peak.webp"
-      }
+      },
+      "nameDe": "Hängendes Beinheben",
+      "descriptionEn": "An advanced core exercise performed hanging from a bar.",
+      "descriptionDe": "Eine fortgeschrittene Rumpfübung, hängend an einer Stange ausgeführt.",
+      "instructionsEn": [
+        "Hang from a pull-up bar with an overhand grip.",
+        "Raise your legs in front of you until they are parallel to the floor.",
+        "Hold briefly, then lower with control.",
+        "Avoid swinging.",
+        "Repeat."
+      ],
+      "instructionsDe": [
+        "Hänge an einer Klimmzugstange mit Obergriff.",
+        "Hebe die Beine vor dir an, bis sie parallel zum Boden sind.",
+        "Kurz halten, dann kontrolliert absenken.",
+        "Schwingen vermeiden.",
+        "Wiederholen."
+      ],
+      "tipsEn": [
+        "Curl your pelvis up at the top to fully engage your abs.",
+        "Keep your shoulders engaged rather than hanging passively.",
+        "Bend your knees to make the movement easier if needed."
+      ],
+      "tipsDe": [
+        "Kippe das Becken oben leicht nach hinten, um die Bauchmuskeln stärker zu aktivieren.",
+        "Senke die Beine langsam ab, statt sie fallen zu lassen.",
+        "Beuge die Knie, wenn gestreckte Beine noch zu schwer sind."
+      ]
     },
     {
       "id": "kettlebell-swing",
@@ -598,7 +916,34 @@
       "images": {
         "start": "/images/exercises/kettlebell-swing-start.webp",
         "peak": "/images/exercises/kettlebell-swing-peak.webp"
-      }
+      },
+      "nameDe": "Kettlebell-Swing",
+      "descriptionEn": "An explosive hip-hinge movement using a kettlebell for power and conditioning.",
+      "descriptionDe": "Eine explosive Hüftschangierbewegung mit dem Kettlebell für Kraft und Kondition.",
+      "instructionsEn": [
+        "Stand with feet shoulder-width apart, kettlebell on the floor in front.",
+        "Hinge at the hips, grip the kettlebell, and hike it back between your legs.",
+        "Explosively drive your hips forward to swing the kettlebell to chest height.",
+        "Let the kettlebell swing back between your legs.",
+        "Repeat in a fluid motion."
+      ],
+      "instructionsDe": [
+        "Steh schulterbreit, Kettlebell auf dem Boden vor dir.",
+        "Hüfte beugen, Kettlebell greifen und zwischen die Beine nach hinten schwingen.",
+        "Hüfte explosiv nach vorne drücken, um das Kettlebell auf Brusthöhe zu schwingen.",
+        "Kettlebell zwischen die Beine zurückschwingen lassen.",
+        "In einer fließenden Bewegung wiederholen."
+      ],
+      "tipsEn": [
+        "Power the swing with your hips, not your arms or shoulders.",
+        "Treat it as a hinge, not a squat, with minimal knee bend.",
+        "Finish each rep standing tall with glutes squeezed and core tight."
+      ],
+      "tipsDe": [
+        "Erzeuge den Schwung aus der Hüfte, nicht aus den Armen.",
+        "Halte den Rücken gerade, wenn die Kettlebell zwischen die Beine schwingt.",
+        "Spanne Gesäß und Bauch im höchsten Punkt fest an."
+      ]
     },
     {
       "id": "burpees",
@@ -643,7 +988,34 @@
       "met": 8,
       "images": {
         "main": "/images/exercises/burpees-main.webp"
-      }
+      },
+      "nameDe": "Burpees",
+      "descriptionEn": "A full-body conditioning movement combining a squat, plank, push-up, and jump.",
+      "descriptionDe": "Eine Ganzkörper-Konditionsübung aus Kniebeuge, Plank, Liegestütz und Sprung.",
+      "instructionsEn": [
+        "Stand with feet shoulder-width apart.",
+        "Squat down and place the hands on the floor in front of you.",
+        "Jump or step the feet back into a plank, then perform a push-up.",
+        "Jump or step the feet forward to the hands.",
+        "Stand up and jump explosively, reaching the arms overhead."
+      ],
+      "instructionsDe": [
+        "Stelle dich schulterbreit hin.",
+        "Hocke dich ab und setze die Hände vor dir auf den Boden.",
+        "Springe oder gehe mit den Füßen in den Plank, mache einen Liegestütz.",
+        "Springe oder gehe mit den Füßen wieder zu den Händen.",
+        "Stehe auf und springe explosiv mit Armen über dem Kopf."
+      ],
+      "tipsEn": [
+        "Keep the back flat in the plank — do not let the hips sag.",
+        "Land softly from the jump.",
+        "Scale by stepping the feet back instead of jumping."
+      ],
+      "tipsDe": [
+        "Halte den Rücken im Plank gerade — Hüfte nicht durchhängen lassen.",
+        "Lande weich aus dem Sprung.",
+        "Skaliere, indem du die Füße zurücksetzt statt zu springen."
+      ]
     },
     {
       "id": "air-bike",
@@ -688,7 +1060,34 @@
       "met": 8,
       "images": {
         "main": "/images/exercises/air-bike-main.webp"
-      }
+      },
+      "nameDe": "Air Bike",
+      "descriptionEn": "A full-body conditioning exercise on the air bike, combining pedaling with an arm push-pull for sustained power output.",
+      "descriptionDe": "Eine Ganzkörperübung auf dem Air Bike, bei der die Griffe gedrückt und gezogen werden, während die Beine in die Pedale treten.",
+      "instructionsEn": [
+        "Sit on the air bike and grip the moving handles.",
+        "Place your feet on the pedals and brace your core.",
+        "Push and pull the handles while pedaling at a steady pace.",
+        "Drive with both arms and legs to maintain power output.",
+        "Continue for the desired duration or distance."
+      ],
+      "instructionsDe": [
+        "Setze dich auf das Air Bike und greife die beweglichen Lenker.",
+        "Stelle deine Füße auf die Pedale und spanne den Rumpf an.",
+        "Drücke und ziehe die Lenker, während du in gleichmäßigem Tempo trittst.",
+        "Setze Arme und Beine gleichzeitig ein, um die Leistung aufrechtzuerhalten.",
+        "Fahre für die gewünschte Dauer oder Distanz fort."
+      ],
+      "tipsEn": [
+        "Keep your torso upright and avoid slumping over the handles.",
+        "Breathe rhythmically to sustain effort over longer intervals.",
+        "Pull the handles with your back, not just your arms."
+      ],
+      "tipsDe": [
+        "Halte den Oberkörper aufrecht, statt den Rücken einzurunden.",
+        "Atme gleichmäßig weiter und halte die Luft nicht an.",
+        "Lass die Schultern locker, statt sie zu den Ohren zu ziehen."
+      ]
     },
     {
       "id": "standing-calf-raise",
@@ -728,7 +1127,32 @@
       "images": {
         "start": "/images/exercises/machine-calf-raise-start.webp",
         "peak": "/images/exercises/machine-calf-raise-peak.webp"
-      }
+      },
+      "nameDe": "Stehende Wadenhebeübung",
+      "descriptionEn": "A calf raise performed standing to develop the gastrocnemius through a full range of motion.",
+      "descriptionDe": "Eine im Stand ausgeführte Wadenübung, die den Gastrocnemius durch einen vollen Bewegungsumfang kräftigt.",
+      "instructionsEn": [
+        "Stand on the edge of a platform or calf raise machine.",
+        "Lower heels below the platform.",
+        "Push up onto your toes.",
+        "Lower slowly.",
+        "Repeat."
+      ],
+      "instructionsDe": [
+        "Stehe auf der Kante einer Erhöhung oder einer Wadenhebemaschine.",
+        "Senke die Fersen unter die Plattform.",
+        "Drücke dich auf die Zehenspitzen.",
+        "Langsam absenken.",
+        "Wiederhole."
+      ],
+      "tipsEn": [
+        "Pause at the top to maximize contraction.",
+        "Full heel drop increases range of motion."
+      ],
+      "tipsDe": [
+        "Oben kurz pausieren, um die Kontraktion zu maximieren.",
+        "Voller Fersenabsatz vergrößert den Bewegungsumfang."
+      ]
     },
     {
       "id": "wrist-curl",
@@ -768,7 +1192,32 @@
       "images": {
         "start": "/images/exercises/wrist-curl-start.webp",
         "peak": "/images/exercises/wrist-curl-peak.webp"
-      }
+      },
+      "nameDe": "Beidarmiger Kurzhantel-Handgelenk-Curl",
+      "descriptionEn": "A dumbbell wrist curl performed with both arms at once, isolating the forearm flexors for a time-efficient forearm session.",
+      "descriptionDe": "Ein Kurzhantel-Handgelenk-Curl, bei dem beide Arme gleichzeitig arbeiten – isoliert die Unterarmbeuger für ein zeiteffizientes Unterarmtraining.",
+      "instructionsEn": [
+        "Sit on a bench holding a dumbbell in each hand, forearms resting on your thighs, palms up.",
+        "Let both dumbbells roll down to your fingertips.",
+        "Curl both dumbbells up by flexing your wrists.",
+        "Squeeze at the top, then lower under control.",
+        "Repeat for the desired number of reps."
+      ],
+      "instructionsDe": [
+        "Setze dich auf eine Bank und halte in jeder Hand eine Kurzhantel, die Unterarme liegen auf den Oberschenkeln, Handflächen nach oben.",
+        "Lasse beide Kurzhanteln zu den Fingerspitzen abrollen.",
+        "Curle beide Kurzhanteln hoch, indem du die Handgelenke beugst.",
+        "Drücke oben kurz zusammen, senke dann kontrolliert ab.",
+        "Wiederhole für die gewünschte Anzahl an Wiederholungen."
+      ],
+      "tipsEn": [
+        "Keep your forearms pinned to your thighs throughout -- only the wrists move.",
+        "Use a lighter load per hand than you would single-arm, since both sides work simultaneously."
+      ],
+      "tipsDe": [
+        "Halte die Unterarme während der gesamten Bewegung auf den Oberschenkeln fixiert — nur die Handgelenke bewegen sich.",
+        "Verwende pro Hand ein leichteres Gewicht als beim einarmigen Curl, da beide Seiten gleichzeitig arbeiten."
+      ]
     },
     {
       "id": "hammer-curl",
@@ -809,7 +1258,32 @@
       "images": {
         "start": "/images/exercises/hammer-curl-start.webp",
         "peak": "/images/exercises/hammer-curl-peak.webp"
-      }
+      },
+      "nameDe": "Kurzhantel Hammer Curl",
+      "descriptionEn": "A bicep curl variation with a neutral grip targeting the brachioradialis.",
+      "descriptionDe": "Eine Bizeps-Curl-Variante mit neutralem Griff, die den Brachioradialis beansprucht.",
+      "instructionsEn": [
+        "Stand holding dumbbells at your sides with palms facing each other.",
+        "Curl the weights up while keeping your palms facing inward.",
+        "Squeeze at the top, then lower under control.",
+        "Repeat."
+      ],
+      "instructionsDe": [
+        "Stehe aufrecht und halte Kurzhanteln seitlich, Handflächen zueinander.",
+        "Curie die Gewichte hoch, Handflächen bleiben nach innen.",
+        "Oben anspannen, dann kontrolliert absenken.",
+        "Wiederholen."
+      ],
+      "tipsEn": [
+        "Keep your elbows pinned to your sides throughout.",
+        "Keep your wrists straight and rigid throughout the curl.",
+        "Avoid leaning back or swinging the weights up."
+      ],
+      "tipsDe": [
+        "Halte die Ellbogen fest am Körper, ohne sie vorzuschieben.",
+        "Arbeite ohne Schwung aus Oberkörper oder Hüfte.",
+        "Behalte die Handgelenke gerade in Verlängerung der Unterarme."
+      ]
     },
     {
       "id": "face-pull",
@@ -852,7 +1326,34 @@
       "images": {
         "start": "/images/exercises/face-pull-start.webp",
         "peak": "/images/exercises/face-pull-peak.webp"
-      }
+      },
+      "nameDe": "Kabel Face Pull",
+      "descriptionEn": "A cable exercise targeting the rear deltoids and external rotators.",
+      "descriptionDe": "Eine Kabelübung für die hinteren Schultern und die Außenrotatoren.",
+      "instructionsEn": [
+        "Attach a rope to a high cable pulley.",
+        "Pull the rope toward your face, separating the ends.",
+        "Squeeze your rear deltoids and external rotators.",
+        "Return to the starting position with control.",
+        "Repeat."
+      ],
+      "instructionsDe": [
+        "Befestige ein Seil an einem hohen Kabelzug.",
+        "Ziehe das Seil zu deinem Gesicht und spreize die Enden auseinander.",
+        "Spanne die hinteren Deltamuskeln und Außenrotatoren an.",
+        "Kehre kontrolliert in die Ausgangsposition zurück.",
+        "Wiederholen."
+      ],
+      "tipsEn": [
+        "Keep your elbows high, roughly in line with your shoulders.",
+        "Choose a light weight and prioritize control over load.",
+        "Avoid leaning back or shrugging your shoulders as you pull."
+      ],
+      "tipsDe": [
+        "Halte die Ellbogen hoch und führe sie weit nach außen.",
+        "Wähle ein leichtes Gewicht und arbeite ohne Schwung.",
+        "Bleibe aufrecht stehen, ohne mit dem Oberkörper nach hinten auszuweichen."
+      ]
     },
     {
       "id": "dips",
@@ -895,7 +1396,34 @@
       "images": {
         "start": "/images/exercises/dips-start.webp",
         "peak": "/images/exercises/dips-peak.webp"
-      }
+      },
+      "nameDe": "Chest Dips",
+      "descriptionEn": "A compound bodyweight exercise targeting the lower chest and triceps.",
+      "descriptionDe": "Eine zusammengesetzte Körpergewichtsübung für die untere Brust und den Trizeps.",
+      "instructionsEn": [
+        "Grip parallel dip bars and lift yourself to the top position with arms locked.",
+        "Lean your torso forward slightly.",
+        "Lower your body by bending your elbows until shoulders are below elbows.",
+        "Press back up to the starting position.",
+        "Repeat."
+      ],
+      "instructionsDe": [
+        "Greife die parallelen Dip-Stangen und hebe dich mit gestreckten Armen in die obere Position.",
+        "Lehne den Oberkörper leicht nach vorne.",
+        "Senke den Körper durch Beugen der Ellbogen, bis die Schultern unter den Ellbogen sind.",
+        "Drücke zurück in die Ausgangsposition.",
+        "Wiederholen."
+      ],
+      "tipsEn": [
+        "Keep your shoulders pulled down away from your ears.",
+        "Bend your knees and cross your ankles to minimize swinging.",
+        "Stop the descent if you feel pinching in your shoulders."
+      ],
+      "tipsDe": [
+        "Senke dich kontrolliert ab, statt nach unten zu fallen.",
+        "Halte die Schultern aktiv weg von den Ohren.",
+        "Arbeite ohne Schwung aus den Beinen."
+      ]
     },
     {
       "id": "russian-twist",
@@ -937,7 +1465,34 @@
       "images": {
         "start": "/images/exercises/russian-twist-start.webp",
         "peak": "/images/exercises/russian-twist-peak.webp"
-      }
+      },
+      "nameDe": "Russian Twist",
+      "descriptionEn": "A rotational core exercise targeting the obliques.",
+      "descriptionDe": "Eine Rotationsübung für den Rumpf, die die Obliques beansprucht.",
+      "instructionsEn": [
+        "Sit on the floor with knees bent, lean back slightly.",
+        "Hold your hands together or hold a weight at chest level.",
+        "Rotate your torso to one side, then the other.",
+        "Keep your core braced throughout.",
+        "Repeat."
+      ],
+      "instructionsDe": [
+        "Setze dich auf den Boden, Knie gebeugt, leicht nach hinten gelehnt.",
+        "Verschränke die Hände oder halte ein Gewicht auf Brusthöhe.",
+        "Rotiere den Oberkörper zu einer Seite, dann zur anderen.",
+        "Halte den Rumpf die ganze Zeit angespannt.",
+        "Wiederhole."
+      ],
+      "tipsEn": [
+        "Rotate from the torso rather than just swinging the arms.",
+        "Keep your chest lifted and your spine long as you twist.",
+        "Move at a controlled tempo instead of racing through reps."
+      ],
+      "tipsDe": [
+        "Rotiere aus der Körpermitte, nicht nur mit den Armen.",
+        "Halte den Rücken lang, statt ihn einzurunden.",
+        "Atme mit jeder Drehung bewusst aus."
+      ]
     },
     {
       "id": "box-jump",
@@ -981,7 +1536,34 @@
       "images": {
         "start": "/images/exercises/box-jump-start.webp",
         "peak": "/images/exercises/box-jump-peak.webp"
-      }
+      },
+      "nameDe": "Box Jump",
+      "descriptionEn": "A plyometric jump from a quarter-squat onto a stable box, training lower-body power.",
+      "descriptionDe": "Ein plyometrischer Sprung aus der Viertelhocke auf eine stabile Box, trainiert Sprungkraft.",
+      "instructionsEn": [
+        "Stand a foot in front of a sturdy box with feet shoulder-width.",
+        "Drop into a quarter-squat and swing the arms back.",
+        "Drive the arms up and explode off the floor onto the box.",
+        "Land softly with both feet flat and knees bent.",
+        "Step down — do not jump down — and reset."
+      ],
+      "instructionsDe": [
+        "Stelle dich mit schulterbreitem Stand etwa 30 cm vor eine feste Box.",
+        "Gehe in eine Viertelhocke und schwinge die Arme zurück.",
+        "Drücke die Arme hoch und springe explosiv auf die Box.",
+        "Lande weich mit flachen Füßen und gebeugten Knien.",
+        "Steige herunter — springe nicht — und beginne neu."
+      ],
+      "tipsEn": [
+        "Always step down — repeated drop-landings stress the Achilles.",
+        "Land softly with the whole foot, knees tracking over the toes.",
+        "Pick a box height you can clear cleanly without piking the hips."
+      ],
+      "tipsDe": [
+        "Steige immer herunter — wiederholte Sprünge nach unten belasten die Achillessehne.",
+        "Lande weich mit dem ganzen Fuß, Knie folgen den Zehen.",
+        "Wähle eine Höhe, die du sauber überspringst, ohne die Hüfte zu klappen."
+      ]
     },
     {
       "id": "clean-and-jerk",
@@ -1027,7 +1609,34 @@
       "images": {
         "start": "/images/exercises/clean-and-jerk-start.webp",
         "peak": "/images/exercises/clean-and-jerk-peak.webp"
-      }
+      },
+      "nameDe": "Clean and Jerk",
+      "descriptionEn": "A two-part Olympic lift cleaning a barbell to the shoulders, then driving it overhead in a split stance.",
+      "descriptionDe": "Eine zweiteilige olympische Übung: Du bringst die Langhantel auf die Schultern und drückst sie dann im Ausfallschritt über den Kopf.",
+      "instructionsEn": [
+        "Pull a loaded barbell from the floor to your shoulders as in a clean.",
+        "Stand fully with the bar racked on your front delts.",
+        "Dip slightly and drive the bar overhead explosively.",
+        "Split your legs to receive the bar with arms locked out.",
+        "Recover by stepping your feet back together."
+      ],
+      "instructionsDe": [
+        "Ziehe die Langhantel vom Boden auf die Schultern wie beim Clean.",
+        "Stehe vollständig aufrecht mit der Stange auf den vorderen Schultern.",
+        "Gehe leicht in die Knie und treibe die Stange explosiv nach oben.",
+        "Grätsche die Beine, um die Stange mit durchgestreckten Armen aufzunehmen.",
+        "Stelle die Füße wieder zusammen, um die Ausgangslage herzustellen."
+      ],
+      "tipsEn": [
+        "Stand fully and reset your position before starting the jerk.",
+        "Drive the bar up with your legs, not just your arms.",
+        "Lock your arms out as your feet land in the split."
+      ],
+      "tipsDe": [
+        "Stehe vollständig auf und finde deine Position, bevor du den Jerk beginnst.",
+        "Treibe die Hantel mit den Beinen nach oben, nicht nur mit den Armen.",
+        "Strecke die Arme durch, während die Füße im Ausfallschritt landen."
+      ]
     },
     {
       "id": "pigeon-stretch",
@@ -1067,7 +1676,32 @@
       "met": 5,
       "images": {
         "main": "/images/exercises/pigeon-stretch-main.webp"
-      }
+      },
+      "nameDe": "Tauben-Dehnung",
+      "descriptionEn": "A seated floor stretch that targets the glutes and outer hip with the front shin folded across the body.",
+      "descriptionDe": "Eine sitzende Bodendehnung für Gesäß und äußere Hüfte, bei der das vordere Schienbein quer vor dem Körper liegt.",
+      "instructionsEn": [
+        "From all fours, bring one knee forward and lay the shin across in front.",
+        "Extend the other leg straight back, top of the foot down.",
+        "Sink your hips toward the floor and keep them square.",
+        "Hold for 20 to 30 seconds, breathing steadily.",
+        "Switch sides and repeat."
+      ],
+      "instructionsDe": [
+        "Bringe aus dem Vierfüßlerstand ein Knie nach vorn und lege das Schienbein quer ab.",
+        "Strecke das andere Bein gerade nach hinten, Fußrücken am Boden.",
+        "Senke die Hüfte Richtung Boden und halte sie gerade.",
+        "Halte 20 bis 30 Sekunden und atme ruhig weiter.",
+        "Wechsle die Seite und wiederhole."
+      ],
+      "tipsEn": [
+        "Place a cushion under the hip if it does not reach the floor.",
+        "Walk your hands forward to deepen the stretch."
+      ],
+      "tipsDe": [
+        "Lege ein Kissen unter die Hüfte, wenn sie den Boden nicht erreicht.",
+        "Wandere mit den Händen nach vorn, um die Dehnung zu vertiefen."
+      ]
     },
     {
       "id": "archer-push-ups",
@@ -1112,7 +1746,34 @@
       "images": {
         "start": "/images/exercises/archer-push-ups-start.webp",
         "peak": "/images/exercises/archer-push-ups-peak.webp"
-      }
+      },
+      "nameDe": "Archer-Liegestütze",
+      "descriptionEn": "A wide push-up lowering toward one hand while the opposite arm stays straight, loading one side at a time.",
+      "descriptionDe": "Ein breiter Liegestütz, bei dem du dich zu einer Hand absenkst, während der andere Arm gestreckt bleibt — belastet eine Seite nach der anderen.",
+      "instructionsEn": [
+        "Set up in a wide push-up position with arms straight.",
+        "Lower yourself toward one hand while keeping the other arm straight.",
+        "Keep your core tight and body in a straight line.",
+        "Press back up to the start position.",
+        "Alternate sides each rep for the desired number of reps."
+      ],
+      "instructionsDe": [
+        "Nehme eine breite Liegestützposition mit gestreckten Armen ein.",
+        "Senke dich zu einer Hand hin ab, während der andere Arm gestreckt bleibt.",
+        "Halte den Rumpf gespannt und den Körper in einer geraden Linie.",
+        "Drücke zurück in die Ausgangsposition.",
+        "Wechsle für die gewünschte Anzahl von Wiederholungen die Seiten ab."
+      ],
+      "tipsEn": [
+        "Keep your hips square to the floor as you shift sideways.",
+        "Let the straight arm assist as little as possible.",
+        "Start from wide push-ups and shift a little further each session."
+      ],
+      "tipsDe": [
+        "Halte die Hüfte parallel zum Boden, während du dich seitlich verlagerst.",
+        "Lass den gestreckten Arm so wenig wie möglich mithelfen.",
+        "Beginne mit breiten Liegestützen und verlagere dich jede Einheit etwas weiter."
+      ]
     },
     {
       "id": "cable-chest-press",
@@ -1156,7 +1817,34 @@
       "images": {
         "start": "/images/exercises/cable-chest-press-start.webp",
         "peak": "/images/exercises/cable-chest-press-peak.webp"
-      }
+      },
+      "nameDe": "Kabelzug Brustdrücken",
+      "descriptionEn": "A standing chest press on the cable machine, providing constant tension while the staggered stance demands core stability.",
+      "descriptionDe": "Eine Drückübung am Kabelzug im Stehen, die die Brust unter konstanter Spannung über den gesamten Bewegungsweg trainiert.",
+      "instructionsEn": [
+        "Set the cables to chest height and face away from the machine.",
+        "Grip a handle in each hand and step forward into a staggered stance.",
+        "Press the handles forward until your arms are extended.",
+        "Squeeze your chest at the top.",
+        "Return under control and repeat."
+      ],
+      "instructionsDe": [
+        "Stelle die Kabel auf Brusthöhe ein und wende dem Gerät den Rücken zu.",
+        "Greife je einen Griff pro Hand und tritt in einen Ausfallschritt.",
+        "Drücke die Griffe nach vorne, bis die Arme gestreckt sind.",
+        "Spanne die Brust oben an.",
+        "Zurück unter Kontrolle und wiederhole."
+      ],
+      "tipsEn": [
+        "Press both handles evenly to avoid twisting your torso.",
+        "Brace your core against the backward pull of the stack.",
+        "Step forward enough that the cables stay taut throughout each rep."
+      ],
+      "tipsDe": [
+        "Spanne den Rumpf fest an, damit dich der Zug nicht zurückzieht.",
+        "Drücke beide Griffe gleichmäßig nach vorn, ohne eine Seite vorlaufen zu lassen.",
+        "Halte die Schulterblätter leicht zurückgezogen, während die Arme arbeiten."
+      ]
     },
     {
       "id": "cable-fly",
@@ -1197,7 +1885,34 @@
       "images": {
         "start": "/images/exercises/cable-fly-start.webp",
         "peak": "/images/exercises/cable-fly-peak.webp"
-      }
+      },
+      "nameDe": "Kabelzug Fly",
+      "descriptionEn": "An isolation movement for the chest using cable resistance for constant tension.",
+      "descriptionDe": "Eine Isolationsübung für die Brust mit Kabelzugwiderstand für konstante Spannung.",
+      "instructionsEn": [
+        "Stand between two cable columns with handles attached to high pulleys.",
+        "With a slight bend in your elbows, open your arms wide.",
+        "Bring your hands together in front of your chest in a hugging motion.",
+        "Slowly return to the starting position.",
+        "Repeat."
+      ],
+      "instructionsDe": [
+        "Steh zwischen zwei Kabelstationen mit Griffen an den oberen Rollen.",
+        "Öffne die Arme weit mit leicht gebeugten Ellbogen.",
+        "Führe die Hände vor der Brust in einer Umarmungsbewegung zusammen.",
+        "Langsam zurück zur Ausgangsposition.",
+        "Wiederhole."
+      ],
+      "tipsEn": [
+        "Maintain the same elbow bend throughout; do not press the weight.",
+        "Step one foot forward for a stable, balanced stance.",
+        "Control the stretch; do not let the cables yank your arms back."
+      ],
+      "tipsDe": [
+        "Beuge die Ellenbogen nicht weiter, sonst wird aus der Übung eine Drückbewegung.",
+        "Spanne die Brust in der Endposition kurz bewusst an.",
+        "Lass die Arme auf dem Rückweg nur so weit öffnen, wie es deine Schultern zulassen."
+      ]
     },
     {
       "id": "archer-pull-ups",
@@ -1242,7 +1957,34 @@
       "images": {
         "start": "/images/exercises/archer-pull-ups-start.webp",
         "peak": "/images/exercises/archer-pull-ups-peak.webp"
-      }
+      },
+      "nameDe": "Archer-Klimmzüge",
+      "descriptionEn": "A unilateral pull-up shifting the body toward one hand while the other arm stays straight, building single-arm pulling strength.",
+      "descriptionDe": "Ein einseitiger Klimmzug, bei dem sich der Körper zu einer Hand verlagert, während der andere Arm gestreckt bleibt — baut einarmige Zugkraft auf.",
+      "instructionsEn": [
+        "Grip the bar wider than shoulder width with palms facing away.",
+        "Pull yourself up while shifting your body toward one hand.",
+        "Keep the opposite arm straight as a support.",
+        "Lower yourself under control back to the hang.",
+        "Alternate sides each rep or complete reps on one side first."
+      ],
+      "instructionsDe": [
+        "Greife die Stange breiter als schulterbreit mit nach vorne zeigenden Handflächen.",
+        "Ziehe dich hoch und verlagere deinen Körper zu einer Hand hin.",
+        "Halte den gegenüberliegenden Arm gestreckt als Stütze.",
+        "Senke dich kontrolliert in den hängenden Ausgangsstand zurück.",
+        "Wechsle bei jeder Wiederholung die Seite oder absolviere alle Wiederholungen auf einer Seite zuerst."
+      ],
+      "tipsEn": [
+        "Keep the straight arm fully extended and use it only as a guide.",
+        "Pull your chin toward the working hand, not straight up.",
+        "Master wide-grip pull-ups before progressing to archers."
+      ],
+      "tipsDe": [
+        "Halte den gestreckten Arm voll durchgestreckt und nutze ihn nur als Führung.",
+        "Ziehe dein Kinn zur arbeitenden Hand, nicht gerade nach oben.",
+        "Beherrsche breite Klimmzüge, bevor du zu Archer-Klimmzügen übergehst."
+      ]
     },
     {
       "id": "assisted-pull-ups",
@@ -1287,7 +2029,34 @@
       "images": {
         "start": "/images/exercises/assisted-pull-ups-start.webp",
         "peak": "/images/exercises/assisted-pull-ups-peak.webp"
-      }
+      },
+      "nameDe": "Unterstützte Klimmzüge",
+      "descriptionEn": "A machine-assisted pull-up reducing the effective body weight, allowing beginners to train the lats through a full range.",
+      "descriptionDe": "Eine maschinengestützte Klimmzugvariante, bei der ein Kniepolster einen Teil des Körpergewichts trägt und saubere Wiederholungen ermöglicht.",
+      "instructionsEn": [
+        "Place your knees on the assisted pull-up machine pad.",
+        "Grip the bar with palms facing away, slightly wider than shoulders.",
+        "Pull your chest toward the bar by driving your elbows down.",
+        "Lower yourself under control to a full hang.",
+        "Repeat for the desired number of reps."
+      ],
+      "instructionsDe": [
+        "Knie auf dem Polster der Klimmzugmaschine.",
+        "Greife die Stange mit nach außen zeigenden Handflächen, etwas breiter als schulterbreit.",
+        "Ziehe deine Brust zur Stange, indem du die Ellbogen nach unten drückst.",
+        "Senke dich kontrolliert in den vollständigen Hang zurück.",
+        "Wiederhole die gewünschte Anzahl von Wiederholungen."
+      ],
+      "tipsEn": [
+        "Pull your shoulder blades down before bending your arms.",
+        "Avoid swinging or using momentum from the knee pad.",
+        "Decrease the assistance over time to progress toward unassisted reps."
+      ],
+      "tipsDe": [
+        "Zieh zuerst die Schulterblätter nach unten, bevor du die Arme beugst.",
+        "Strecke die Arme unten ganz aus, ohne die Schulterspannung aufzugeben.",
+        "Verringere die Unterstützung allmählich, um dich an freie Klimmzüge heranzuarbeiten."
+      ]
     },
     {
       "id": "back-extension",
@@ -1328,7 +2097,30 @@
       "images": {
         "start": "/images/exercises/back-extension-start.webp",
         "peak": "/images/exercises/back-extension-peak.webp"
-      }
+      },
+      "nameDe": "Rückenstreckung",
+      "descriptionEn": "An isolation movement targeting the lower back erector spinae on a hyperextension bench.",
+      "descriptionDe": "Eine Isolationsübung für die Rückenstrecker der Lendenwirbelsäule auf einer Hyperextensionsbank.",
+      "instructionsEn": [
+        "Lie face down on a hyperextension bench with hips at the pad edge.",
+        "Lower your upper body toward the floor.",
+        "Raise your torso back up until your body is straight.",
+        "Repeat."
+      ],
+      "instructionsDe": [
+        "Lege dich mit dem Gesicht nach unten auf die Hyperextensionsbank, Hüften an der Polsterkante.",
+        "Senke den Oberkörper in Richtung Boden.",
+        "Hebe den Oberkörper wieder hoch, bis dein Körper gerade ist.",
+        "Wiederhole."
+      ],
+      "tipsEn": [
+        "Keep movements controlled.",
+        "Do not hyperextend beyond neutral spine."
+      ],
+      "tipsDe": [
+        "Führe die Bewegung kontrolliert aus.",
+        "Strecke nicht über die neutrale Wirbelsäulenposition hinaus."
+      ]
     },
     {
       "id": "ball-leg-curl",
@@ -1370,7 +2162,32 @@
       "images": {
         "start": "/images/exercises/ball-leg-curl-start.webp",
         "peak": "/images/exercises/ball-leg-curl-peak.webp"
-      }
+      },
+      "nameDe": "Stability-Ball-Beinbeuger",
+      "descriptionEn": "A bodyweight hamstring curl using a stability ball, rolling the heels toward the glutes while bridging the hips.",
+      "descriptionDe": "Ein Beinbeuger mit dem eigenen Körpergewicht auf einem Gymnastikball – Fersen werden zur Gesäßmuskulatur gerollt, während die Hüften in der Brückenposition bleiben.",
+      "instructionsEn": [
+        "Lie face-up on the floor with your heels and lower calves on top of a stability ball, arms out for balance.",
+        "Press through the heels to raise your hips into a straight line from shoulders to ankles.",
+        "Keeping the hips up, bend the knees to roll the ball toward your glutes.",
+        "Extend the legs back out under control without dropping the hips.",
+        "Complete all reps, then lower the hips and step off the ball."
+      ],
+      "instructionsDe": [
+        "Lege dich auf den Rücken, Fersen und Unterschenkel auf dem Gymnasitkball, Arme seitlich zum Ausbalancieren.",
+        "Drücke durch die Fersen, um die Hüften in einer geraden Linie von Schultern bis Knöchel anzuheben.",
+        "Halte die Hüften oben und beuge die Knie, um den Ball zur Gesäßmuskulatur zu rollen.",
+        "Strecke die Beine kontrolliert zurück aus, ohne die Hüften abzusenken.",
+        "Absolviere alle Wiederholungen, dann senke die Hüften und steige vom Ball."
+      ],
+      "tipsEn": [
+        "Hips stay up for the whole set — this is a combo bridge plus curl.",
+        "Start with both feet; progress to single-leg when it becomes easy."
+      ],
+      "tipsDe": [
+        "Die Hüften bleiben während des gesamten Satzes oben – das ist eine Kombination aus Brücke und Curl.",
+        "Beginne mit beiden Beinen; steigere zur Einbeinvariante, wenn es leicht wird."
+      ]
     },
     {
       "id": "banded-clamshell",
@@ -1414,7 +2231,36 @@
       "images": {
         "start": "/images/exercises/banded-clamshell-start.webp",
         "peak": "/images/exercises/banded-clamshell-peak.webp"
-      }
+      },
+      "nameDe": "Clamshell mit Band",
+      "descriptionEn": "A clamshell hip-abduction performed with a loop band wrapped above the knees. The band adds constant tension on the gluteus medius — a small, focused isolation drill for hip stability.",
+      "descriptionDe": "Eine im Seitliegen ausgeführte Hüftabduktion gegen ein Loop-Band oberhalb der Knie, die gezielt den mittleren Gesäßmuskel für Hüftstabilität isoliert.",
+      "instructionsEn": [
+        "Lie on your side with hips and knees bent to roughly 45 degrees, feet stacked.",
+        "Place a loop band around both legs above the knees.",
+        "Keep the feet pressed together and the pelvis stable — do not roll back as you move.",
+        "Open the top knee upward against the band, like a clamshell opening, until you feel the glute fire.",
+        "Pause briefly at the top, then lower under control to the start.",
+        "Complete all reps on one side, then switch."
+      ],
+      "instructionsDe": [
+        "Lege dich auf die Seite, Hüfte und Knie etwa 45 Grad gebeugt, die Füße übereinander.",
+        "Lege ein Loop-Band um beide Beine oberhalb der Knie.",
+        "Halte die Füße zusammengedrückt und das Becken stabil — kippe während der Bewegung nicht nach hinten.",
+        "Öffne das obere Knie wie eine Muschelschale gegen das Band nach oben, bis du den Gesäßmuskel arbeiten spürst.",
+        "Halte oben kurz inne und senke das Knie kontrolliert in die Ausgangsposition.",
+        "Führe alle Wiederholungen auf einer Seite durch, dann wechsle die Seite."
+      ],
+      "tipsEn": [
+        "The pelvis stays stacked — the moment you start rocking back, the glute disengages.",
+        "Slow controlled tempo beats heavy band; this is a stability drill, not a strength PR.",
+        "If you cramp in the side of the hip, that is exactly the right muscle. Shorten the set."
+      ],
+      "tipsDe": [
+        "Wähle ein langsames, kontrolliertes Tempo statt eines stärkeren Bands.",
+        "Sobald das Becken nach hinten rollt, verliert der seitliche Gesäßmuskel die Spannung.",
+        "Krampft es seitlich in der Hüfte, arbeitet genau der richtige Muskel — verkürze den Satz."
+      ]
     },
     {
       "id": "banded-fire-hydrant",
@@ -1455,7 +2301,34 @@
       "images": {
         "start": "/images/exercises/banded-fire-hydrant-start.webp",
         "peak": "/images/exercises/banded-fire-hydrant-peak.webp"
-      }
+      },
+      "nameDe": "Banded Fire Hydrant",
+      "descriptionEn": "This isolation exercise uses a loop band to target and strengthen the gluteus medius and maximus, improving hip abduction and stability.",
+      "descriptionDe": "Diese Isolationsübung mit einem Loop-Band stärkt gezielt den Gluteus medius und maximus, um die Hüftabduktion und -stabilität zu verbessern.",
+      "instructionsEn": [
+        "Place a loop band just above your knees and assume a quadruped position with hands under shoulders and knees under hips.",
+        "Keep your core engaged and back flat, maintaining a neutral spine throughout the movement.",
+        "Slowly lift one knee out to the side, keeping the knee bent at 90 degrees, until your thigh is parallel to the floor.",
+        "Hold briefly at the top, squeezing your glute, then slowly lower your leg back to the starting position with control.",
+        "Complete all repetitions on one side before switching to the other side."
+      ],
+      "instructionsDe": [
+        "Platziere ein Loop-Band knapp über deinen Knien und begib dich in den Vierfüßlerstand, Hände unter den Schultern, Knie unter den Hüften.",
+        "Halte deinen Rumpf angespannt und den Rücken flach, bewahre während der gesamten Bewegung eine neutrale Wirbelsäule.",
+        "Hebe langsam ein Knie zur Seite, wobei das Knie im 90-Grad-Winkel gebeugt bleibt, bis dein Oberschenkel parallel zum Boden ist.",
+        "Halte kurz oben, spanne deinen Gesäßmuskel an, und senke das Bein dann kontrolliert zurück in die Ausgangsposition.",
+        "Absolviere alle Wiederholungen auf einer Seite, bevor du zur anderen Seite wechselst."
+      ],
+      "tipsEn": [
+        "Focus on controlled movement; avoid using momentum to lift your leg.",
+        "Keep your hips stable and prevent your torso from rotating or leaning.",
+        "Ensure the band stays taut throughout the entire range of motion."
+      ],
+      "tipsDe": [
+        "Konzentriere dich auf eine kontrollierte Bewegung; vermeide es, Schwung zu nutzen, um dein Bein zu heben.",
+        "Halte deine Hüften stabil und verhindere, dass dein Oberkörper rotiert oder sich neigt.",
+        "Stelle sicher, dass das Band während des gesamten Bewegungsbereichs straff bleibt."
+      ]
     },
     {
       "id": "band-pull-apart",
@@ -1497,7 +2370,32 @@
       "images": {
         "start": "/images/exercises/band-pull-apart-start.webp",
         "peak": "/images/exercises/band-pull-apart-peak.webp"
-      }
+      },
+      "nameDe": "Band-Pull-Apart",
+      "descriptionEn": "A high-volume rear delt and scapular retractor exercise performed by pulling a resistance band apart at shoulder height.",
+      "descriptionDe": "Eine hochvolumige Übung für den hinteren Deltamuskel und die Schulterblatt-Retraktoren – ein Widerstandsband wird auf Schulterhöhe auseinandergezogen.",
+      "instructionsEn": [
+        "Stand holding a light resistance band with both hands, arms extended straight in front at shoulder height.",
+        "Hands start shoulder-width apart, palms facing down.",
+        "Keeping arms straight, pull the band apart by driving the hands out to the sides.",
+        "Finish with the band touching your chest and the shoulder blades squeezed together.",
+        "Return slowly to the starting position and repeat."
+      ],
+      "instructionsDe": [
+        "Stehe und halte ein leichtes Widerstandsband mit beiden Händen, Arme gerade auf Schulterhöhe nach vorne gestreckt.",
+        "Hände starten schulterbreit, Handflächen zeigen nach unten.",
+        "Halte die Arme gestreckt und ziehe das Band auseinander, indem du die Hände seitlich nach außen führst.",
+        "Beende die Bewegung, wenn das Band die Brust berührt und die Schulterblätter zusammengezogen sind.",
+        "Kehre langsam zur Ausgangsposition zurück und wiederhole."
+      ],
+      "tipsEn": [
+        "Lead the movement with the little fingers — this externally rotates the shoulders.",
+        "Use a band light enough to do 15–30 clean reps; this is a high-rep prehab exercise."
+      ],
+      "tipsDe": [
+        "Führe die Bewegung mit den kleinen Fingern an – das dreht die Schultern nach außen.",
+        "Verwende ein leichtes Band für 15–30 saubere Wiederholungen; das ist eine Präventivübung mit hohem Volumen."
+      ]
     },
     {
       "id": "barbell-front-raise",
@@ -1540,7 +2438,34 @@
       "images": {
         "start": "/images/exercises/barbell-front-raise-start.webp",
         "peak": "/images/exercises/barbell-front-raise-peak.webp"
-      }
+      },
+      "nameDe": "Langhantel-Frontheben",
+      "descriptionEn": "An isolation exercise raising a barbell from the thighs to shoulder height, targeting the front deltoids.",
+      "descriptionDe": "Eine Isolationsübung für die vordere Schulter, bei der eine Langhantel mit gestreckten Armen bis auf Schulterhöhe angehoben wird.",
+      "instructionsEn": [
+        "Stand holding a barbell with an overhand grip at thigh level.",
+        "Keep your arms straight and core braced.",
+        "Raise the barbell in front of you to shoulder height.",
+        "Pause briefly at the top.",
+        "Lower under control and repeat."
+      ],
+      "instructionsDe": [
+        "Stehe und halte eine Langhantel mit Obergriff vor den Oberschenkeln.",
+        "Halte die Arme gestreckt und den Rumpf angespannt.",
+        "Hebe die Langhantel nach vorne auf Schulterhöhe.",
+        "Halte kurz oben inne.",
+        "Senke kontrolliert und wiederhole."
+      ],
+      "tipsEn": [
+        "Use a light weight to avoid swinging the bar up.",
+        "Avoid leaning back as the bar rises.",
+        "Keep your wrists neutral rather than letting them bend backward."
+      ],
+      "tipsDe": [
+        "Hebe die Hantel ohne Schwung aus dem Oberkörper an.",
+        "Zieh die Schultern dabei nicht zu den Ohren hoch.",
+        "Spanne das Gesäß an, um ein Ausweichen ins Hohlkreuz zu verhindern."
+      ]
     },
     {
       "id": "barbell-rear-delt-row",
@@ -1583,7 +2508,32 @@
       "images": {
         "start": "/images/exercises/barbell-rear-delt-row-start.webp",
         "peak": "/images/exercises/barbell-rear-delt-row-peak.webp"
-      }
+      },
+      "nameDe": "Langhantel-Hinterer-Delt-Rudern",
+      "descriptionEn": "A bent-over barbell row with flared elbows that shifts emphasis from the lats to the posterior deltoids and upper back.",
+      "descriptionDe": "Ein vorgebeugtes Langhantelrudern mit weit gespreizten Ellbogen – verlagert den Fokus vom Latissimus auf den hinteren Deltamuskel und den oberen Rücken.",
+      "instructionsEn": [
+        "Hinge at the hips with a flat back until your torso is nearly parallel to the floor.",
+        "Hold a barbell with an overhand, wider-than-shoulder-width grip, arms hanging.",
+        "Row the bar up toward your upper chest with the elbows flaring out to the sides.",
+        "Pause and squeeze the rear delts and upper back at the top.",
+        "Lower the bar under control and repeat."
+      ],
+      "instructionsDe": [
+        "Beuge die Hüften mit flachem Rücken, bis der Oberkörper fast parallel zum Boden ist.",
+        "Halte eine Langhantel mit Obergriff, breiter als schulterbreit, Arme hängend.",
+        "Rudere die Stange zur oberen Brust, Ellbogen weit nach außen gespreizt.",
+        "Halte inne und spanne den hinteren Deltamuskel und den oberen Rücken oben an.",
+        "Senke die Stange kontrolliert und wiederhole."
+      ],
+      "tipsEn": [
+        "Pull with the elbows, not the hands — think of driving them up and out.",
+        "Use a lighter load than a standard row; the wide grip reduces leverage."
+      ],
+      "tipsDe": [
+        "Ziehe mit den Ellbogen, nicht mit den Händen – denke daran, sie nach oben und außen zu treiben.",
+        "Verwende weniger Gewicht als beim Standard-Rudern; der breite Griff verringert den Hebel."
+      ]
     },
     {
       "id": "battle-rope-double-slam",
@@ -1632,7 +2582,36 @@
       "images": {
         "start": "/images/exercises/battle-rope-double-slam-start.webp",
         "peak": "/images/exercises/battle-rope-double-slam-peak.webp"
-      }
+      },
+      "nameDe": "Battle-Rope Doppelschlag",
+      "descriptionEn": "A conditioning movement in which both rope ends are driven up and slammed down together, producing one large wave per rep instead of the alternating waves of the standard battle rope drill.",
+      "descriptionDe": "Eine Ausdauerübung, bei der beide Seilenden gemeinsam hochgeführt und zusammen auf den Boden geschlagen werden — eine große Welle pro Wiederholung statt der wechselseitigen Wellen der Standardvariante.",
+      "instructionsEn": [
+        "Take one rope end in each hand and face the anchor, standing far enough back that the ropes have a slight slack.",
+        "Set your feet slightly wider than your hips and sit into a quarter squat with your chest up.",
+        "Swing both arms up together, letting the ropes rise in front of you as you extend through the hips.",
+        "Slam both ends down to the floor at the same time, hinging at the hips and driving through your lats.",
+        "Ride the rebound straight back into the next slam, keeping both arms moving in unison rather than alternating.",
+        "Keep slamming for the desired time or number of reps."
+      ],
+      "instructionsDe": [
+        "Nimm je ein Seilende in jede Hand, stell dich zum Ankerpunkt und weit genug zurück, dass die Seile leicht durchhängen.",
+        "Stell die Füße etwas weiter als hüftbreit und geh in eine Viertelkniebeuge, die Brust bleibt aufrecht.",
+        "Schwing beide Arme gemeinsam nach oben und lass die Seile vor dir aufsteigen, während du die Hüfte streckst.",
+        "Schlag beide Enden gleichzeitig auf den Boden, klapp dabei in der Hüfte ein und arbeite aus dem Latissimus.",
+        "Nutz den Rückprall direkt für den nächsten Schlag und halt beide Arme im Gleichtakt, statt sie wechselseitig zu führen.",
+        "Schlag weiter für die gewünschte Zeit oder Wiederholungszahl."
+      ],
+      "tipsEn": [
+        "Both arms move together — the moment they start alternating you are doing the standard wave drill, which is a different exercise.",
+        "Drive the slam with your hips and lats rather than your arms, or your shoulders will burn out long before your lungs do.",
+        "Stand at the right distance from the anchor: too close and the rope goes slack, too far and you cannot get a wave into it at all."
+      ],
+      "tipsDe": [
+        "Beide Arme bewegen sich gemeinsam — sobald sie anfangen zu wechseln, machst du die Standard-Wellenvariante, und das ist eine andere Übung.",
+        "Treib den Schlag aus Hüfte und Latissimus statt aus den Armen, sonst brennen die Schultern lange vor der Lunge.",
+        "Halt den richtigen Abstand zum Anker: zu nah hängt das Seil durch, zu weit weg bekommst du gar keine Welle hinein."
+      ]
     },
     {
       "id": "battle-ropes",
@@ -1678,7 +2657,34 @@
       "met": 10.3,
       "images": {
         "main": "/images/exercises/battle-ropes-main.webp"
-      }
+      },
+      "nameDe": "Battle Ropes",
+      "descriptionEn": "A high-intensity conditioning movement using thick ropes, training the upper back, shoulders, and grip.",
+      "descriptionDe": "Eine hochintensive Konditionsübung mit dicken Seilen, trainiert oberen Rücken, Schultern und Griff.",
+      "instructionsEn": [
+        "Anchor the ropes to a fixed point and grab one end in each hand.",
+        "Step back so the ropes have moderate slack.",
+        "Drop into a quarter squat with feet shoulder-width.",
+        "Drive each arm up and down rapidly to send waves through the ropes.",
+        "Continue for the prescribed work interval."
+      ],
+      "instructionsDe": [
+        "Befestige die Seile an einem festen Punkt und fasse je ein Ende.",
+        "Trete zurück, sodass die Seile moderaten Durchhang haben.",
+        "Gehe in eine Viertelhocke, Füße schulterbreit.",
+        "Bewege beide Arme schnell auf und ab, um Wellen durch die Seile zu senden.",
+        "Setze das vorgegebene Arbeitsintervall fort."
+      ],
+      "tipsEn": [
+        "Stay in the quarter-squat the entire interval.",
+        "Drive force from the legs and hips, not just the arms.",
+        "Keep the waves consistent and tight."
+      ],
+      "tipsDe": [
+        "Bleibe das ganze Intervall in der Viertelhocke.",
+        "Erzeuge Kraft aus Beinen und Hüfte, nicht nur aus den Armen.",
+        "Halte die Wellen gleichmäßig und straff."
+      ]
     },
     {
       "id": "clean",
@@ -1724,7 +2730,34 @@
       "images": {
         "start": "/images/exercises/clean-start.webp",
         "peak": "/images/exercises/clean-peak.webp"
-      }
+      },
+      "nameDe": "Clean",
+      "descriptionEn": "An Olympic lift pulling a barbell explosively from the floor to the front-rack position on the shoulders.",
+      "descriptionDe": "Eine olympische Übung, bei der du eine Langhantel explosiv vom Boden in die Front-Rack-Position auf den Schultern ziehst.",
+      "instructionsEn": [
+        "Stand over a loaded barbell with feet hip-width apart.",
+        "Grip the bar just outside your knees with an overhand grip.",
+        "Drive explosively through your legs and extend your hips.",
+        "Pull yourself under the bar and catch it on your front deltoids.",
+        "Stand fully upright to complete the lift."
+      ],
+      "instructionsDe": [
+        "Stehe über einer beladenen Langhantel, Füße hüftbreit.",
+        "Greife die Stange knapp außerhalb der Knie mit Ristgriff.",
+        "Treibe explosiv durch die Beine und strecke die Hüfte.",
+        "Gehe unter die Stange und fange sie auf den vorderen Schultern ab.",
+        "Strecke dich vollständig auf, um die Übung abzuschließen."
+      ],
+      "tipsEn": [
+        "Keep the bar close to your body as it travels up.",
+        "Finish your leg drive fully before pulling under the bar.",
+        "Catch with your elbows high so the bar rests on your shoulders."
+      ],
+      "tipsDe": [
+        "Halte die Hantel nah am Körper, während sie nach oben wandert.",
+        "Strecke die Beine vollständig durch, bevor du dich unter die Hantel ziehst.",
+        "Fange mit hohen Ellbogen, sodass die Hantel auf den Schultern aufliegt."
+      ]
     },
     {
       "id": "double-kettlebell-dead-clean",
@@ -1770,7 +2803,34 @@
       "images": {
         "start": "/images/exercises/double-kettlebell-dead-clean-start.webp",
         "peak": "/images/exercises/double-kettlebell-dead-clean-peak.webp"
-      }
+      },
+      "nameDe": "Double Kettlebell Dead Clean",
+      "descriptionEn": "An explosive kettlebell movement cleaning two bells from the floor to the rack position, with each rep starting from a dead stop.",
+      "descriptionDe": "Ein Clean mit zwei Kettlebells, bei dem beide Kugeln durch eine explosive Hüftstreckung vom Boden in die Rack-Position gezogen werden.",
+      "instructionsEn": [
+        "Set two kettlebells on the floor between your feet.",
+        "Hinge down and grip both handles.",
+        "Drive explosively through your legs and hips.",
+        "Pull the kettlebells up and rotate them to the rack position.",
+        "Lower them back to the floor and repeat."
+      ],
+      "instructionsDe": [
+        "Stelle zwei Kettlebells auf dem Boden zwischen deinen Füßen auf.",
+        "Beuge dich herunter und greife beide Griffe.",
+        "Treibe explosiv durch Beine und Hüften.",
+        "Ziehe die Kettlebells nach oben und rotiere sie in die Rack-Position.",
+        "Senke sie zurück auf den Boden und wiederhole die Übung."
+      ],
+      "tipsEn": [
+        "Guide the bells close to your body as they travel up.",
+        "Keep your wrists straight as the bells settle into the rack.",
+        "Reset a tight hinge position before every rep."
+      ],
+      "tipsDe": [
+        "Halte den Rücken beim Abheben gerade und den Rumpf fest.",
+        "Führe die Kettlebells eng am Körper nach oben.",
+        "Lass die Kugeln sanft ins Rack rotieren, statt sie gegen die Unterarme schlagen zu lassen."
+      ]
     },
     {
       "id": "jump-squat",
@@ -1814,7 +2874,34 @@
       "images": {
         "start": "/images/exercises/jump-squat-start.webp",
         "peak": "/images/exercises/jump-squat-peak.webp"
-      }
+      },
+      "nameDe": "Jump Squat",
+      "descriptionEn": "A plyometric bodyweight squat where you explode upward into a vertical jump.",
+      "descriptionDe": "Eine plyometrische Körpergewichts-Kniebeuge mit explosivem Hochsprung.",
+      "instructionsEn": [
+        "Stand with feet shoulder-width apart.",
+        "Drop into a quarter-squat with the arms back.",
+        "Explode upward, swinging the arms up and jumping as high as you can.",
+        "Land softly back into a quarter-squat to absorb impact.",
+        "Repeat without pausing for the prescribed reps."
+      ],
+      "instructionsDe": [
+        "Stehe schulterbreit.",
+        "Gehe in eine Viertelhocke mit den Armen nach hinten.",
+        "Explodiere nach oben, schwinge die Arme und springe so hoch wie möglich.",
+        "Lande weich in einer Viertelhocke, um den Aufprall abzufangen.",
+        "Wiederhole ohne Pause für die vorgegebene Anzahl an Wiederholungen."
+      ],
+      "tipsEn": [
+        "Land softly with bent knees to absorb impact.",
+        "Drive the arms up to add height to the jump.",
+        "Keep the chest up — do not let the torso collapse."
+      ],
+      "tipsDe": [
+        "Lande weich mit gebeugten Knien.",
+        "Schwinge die Arme nach oben, um Höhe zu gewinnen.",
+        "Brust offen — Oberkörper nicht zusammenfallen lassen."
+      ]
     },
     {
       "id": "plyo-lunge",
@@ -1858,7 +2945,34 @@
       "images": {
         "start": "/images/exercises/plyo-lunge-start.webp",
         "peak": "/images/exercises/plyo-lunge-peak.webp"
-      }
+      },
+      "nameDe": "Plyometrischer Ausfallschritt",
+      "descriptionEn": "An explosive split-stance jump that switches the legs in mid-air, alternating each rep.",
+      "descriptionDe": "Ein explosiver Sprung im Split-Stand, bei dem die Beine in der Luft wechseln.",
+      "instructionsEn": [
+        "Start in a forward lunge with one foot ahead of the other.",
+        "Drop into a deep lunge with the back knee almost touching the floor.",
+        "Drive both feet off the floor, switching legs in mid-air.",
+        "Land softly in a lunge with the opposite leg forward.",
+        "Continue alternating without pausing."
+      ],
+      "instructionsDe": [
+        "Starte in einem vorderen Ausfallschritt, ein Fuß vor dem anderen.",
+        "Senke dich in einen tiefen Ausfallschritt, hinteres Knie nah am Boden.",
+        "Drücke beide Füße vom Boden ab und wechsle die Beine in der Luft.",
+        "Lande weich in einem Ausfallschritt mit dem anderen Bein vorn.",
+        "Setze ohne Pause im Wechsel fort."
+      ],
+      "tipsEn": [
+        "Land softly with bent knees to absorb impact.",
+        "Switch the leg position fully — do not just hop in place.",
+        "Keep the torso upright — do not pitch forward."
+      ],
+      "tipsDe": [
+        "Lande weich mit gebeugten Knien.",
+        "Wechsle die Beine vollständig — nicht nur am Platz hüpfen.",
+        "Halte den Oberkörper aufrecht — nicht nach vorn kippen."
+      ]
     },
     {
       "id": "banded-adductor-stretch",
@@ -1897,7 +3011,32 @@
       "met": 5,
       "images": {
         "main": "/images/exercises/banded-adductor-stretch-main.webp"
-      }
+      },
+      "nameDe": "Adduktoren-Dehnung mit Band",
+      "descriptionEn": "A lying stretch that uses a band to guide one straight leg out to the side and lengthen the inner thigh.",
+      "descriptionDe": "Eine liegende Dehnung, die mit einem Band ein gestrecktes Bein zur Seite führt und die Oberschenkelinnenseite dehnt.",
+      "instructionsEn": [
+        "Lie on your back with a band looped around one foot.",
+        "Raise that leg and let it open out to the side.",
+        "Hold the band to control how far the leg lowers.",
+        "Hold for 20 to 30 seconds, breathing steadily.",
+        "Switch sides and repeat."
+      ],
+      "instructionsDe": [
+        "Lege dich auf den Rücken, ein Band um einen Fuß.",
+        "Hebe das Bein und lasse es zur Seite öffnen.",
+        "Halte das Band, um die Bewegung des Beins zu kontrollieren.",
+        "Halte 20 bis 30 Sekunden und atme ruhig weiter.",
+        "Wechsle die Seite und wiederhole."
+      ],
+      "tipsEn": [
+        "Keep your hips flat and both glutes on the floor.",
+        "Stretch to mild tension, never to pain."
+      ],
+      "tipsDe": [
+        "Halte die Hüfte flach und beide Gesäßhälften am Boden.",
+        "Dehne bis zu leichter Spannung, nie bis zum Schmerz."
+      ]
     },
     {
       "id": "banded-ankle-stretch",
@@ -1936,7 +3075,32 @@
       "met": 5,
       "images": {
         "main": "/images/exercises/banded-ankle-stretch-main.webp"
-      }
+      },
+      "nameDe": "Sprunggelenk-Dehnung mit Band",
+      "descriptionEn": "A seated stretch that uses a band around the forefoot to flex the ankle and lengthen the calf.",
+      "descriptionDe": "Eine sitzende Dehnung, die mit einem Band um den Vorfuß das Sprunggelenk beugt und die Wade dehnt.",
+      "instructionsEn": [
+        "Sit with one leg extended and a band around the forefoot.",
+        "Hold the band in both hands.",
+        "Pull so the toes draw back toward your shin.",
+        "Hold for 20 to 30 seconds, breathing steadily.",
+        "Switch sides and repeat."
+      ],
+      "instructionsDe": [
+        "Sitze mit einem gestreckten Bein, ein Band um den Vorfuß.",
+        "Halte das Band mit beiden Händen.",
+        "Ziehe, sodass die Zehen Richtung Schienbein kommen.",
+        "Halte 20 bis 30 Sekunden und atme ruhig weiter.",
+        "Wechsle die Seite und wiederhole."
+      ],
+      "tipsEn": [
+        "Keep the leg straight and relaxed.",
+        "Stretch to mild tension, never to pain."
+      ],
+      "tipsDe": [
+        "Halte das Bein gestreckt und entspannt.",
+        "Dehne bis zu leichter Spannung, nie bis zum Schmerz."
+      ]
     }
   ]
 }

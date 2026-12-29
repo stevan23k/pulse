@@ -2,22 +2,33 @@
 import Layout from '../layouts/Layout.astro';
 import '../styles/pages.css';
 import { RELEASES, SITE } from '../data/site';
+import { localizedRelease } from '../i18n/content';
+import { t, format } from '../i18n/translations';
+import type { Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const c = copy.changelog;
+const releases = RELEASES.map((release) => localizedRelease(release, locale));
 ---
 
 <Layout
-  title="Novedades y versiones"
-  description="Conoce las últimas mejoras que han llegado a Gym Hub y descarga la versión más reciente para Android."
+  locale={locale}
+  page="changelog"
+  title={c.metaTitle}
+  description={c.metaDescription}
 >
   <section class="page-hero">
     <div class="container page-hero-grid">
       <div data-hero>
-        <h1>Mejoras constantes, sin complicaciones.</h1>
+        <h1>{c.heroH1}</h1>
       </div>
       <div data-hero>
-        <p class="lead">
-          Aquí puedes revisar cada novedad publicada en Gym Hub. La versión más reciente es
-          <strong>{SITE.version}</strong>.
-        </p>
+        <p class="lead" set:html={format(c.heroLead, { version: SITE.version })} />
       </div>
     </div>
   </section>
@@ -25,14 +36,14 @@ import { RELEASES, SITE } from '../data/site';
   <section class="section">
     <div class="container">
       <div class="release-list">
-        {RELEASES.map((rel, idx) => (
+        {releases.map((rel, idx) => (
           <article class={`release-card ${idx === 0 ? 'is-latest' : ''}`} data-reveal>
             <div class="release-ver">
               <strong>{rel.version}</strong>
               <time datetime={rel.date}>{rel.date}</time>
               {idx === 0 && (
                 <span style="display:inline-block;margin-top:0.55rem;padding:0.2rem 0.6rem;border-radius:999px;background:var(--accent-soft);color:#005a4f;font-size:0.78rem;font-weight:650;">
-                  Más reciente
+                  {c.latest}
                 </span>
               )}
             </div>
@@ -42,7 +53,7 @@ import { RELEASES, SITE } from '../data/site';
 
               {rel.added && rel.added.length > 0 && (
                 <>
-                  <h4>Nuevo</h4>
+                  <h4>{c.added}</h4>
                   <ul class="clean-list">
                     {rel.added.map((item) => <li><span>{item}</span></li>)}
                   </ul>
@@ -51,7 +62,7 @@ import { RELEASES, SITE } from '../data/site';
 
               {rel.changed && rel.changed.length > 0 && (
                 <>
-                  <h4>Mejorado</h4>
+                  <h4>{c.changed}</h4>
                   <ul class="clean-list">
                     {rel.changed.map((item) => <li><span>{item}</span></li>)}
                   </ul>
@@ -60,7 +71,7 @@ import { RELEASES, SITE } from '../data/site';
 
               {rel.fixed && rel.fixed.length > 0 && (
                 <>
-                  <h4>Corregido</h4>
+                  <h4>{c.fixed}</h4>
                   <ul class="clean-list">
                     {rel.fixed.map((item) => <li><span>{item}</span></li>)}
                   </ul>
@@ -71,7 +82,7 @@ import { RELEASES, SITE } from '../data/site';
             <div class="release-actions">
               {rel.apkUrl && (
                 <a href={rel.apkUrl} class="btn btn-primary btn-sm">
-                  Descargar ({rel.apkSize})
+                  {format(c.download, { size: rel.apkSize ?? '' })}
                 </a>
               )}
               <a
@@ -80,7 +91,7 @@ import { RELEASES, SITE } from '../data/site';
                 rel="noopener noreferrer"
                 class="btn btn-secondary btn-sm"
               >
-                Ver en GitHub
+                {copy.site.viewGithub}
               </a>
             </div>
           </article>
@@ -88,8 +99,7 @@ import { RELEASES, SITE } from '../data/site';
       </div>
 
       <div class="note-box" style="margin-top:2rem;" data-reveal>
-        La propia app te avisa cuando hay una nueva versión disponible. También puedes comprobarlo
-        cuando quieras desde <strong>Ajustes → Buscar actualización</strong>.
+        <p set:html={c.note} />
       </div>
     </div>
   </section>

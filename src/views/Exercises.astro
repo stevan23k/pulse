@@ -2,8 +2,20 @@
 import Layout from '../layouts/Layout.astro';
 import '../styles/pages.css';
 import catalog from '../data/catalog.json';
-import { LABELS, SITE, muscleImageUrl } from '../data/site';
+import { SITE, muscleImageUrl } from '../data/site';
+import { EXERCISE_LABELS } from '../i18n/labels';
+import { exerciseText } from '../i18n/content';
+import { t, format } from '../i18n/translations';
+import type { Locale } from '../i18n/utils';
 
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const c = copy.exercises;
+const labels = EXERCISE_LABELS[locale];
 const { stats, exercises } = catalog;
 const maxBp = Math.max(...Object.values(stats.bodyParts));
 const maxCat = Math.max(...Object.values(stats.categories));
@@ -17,23 +29,26 @@ const featuredEquipment = [
   'pull_up_bar',
   'rings',
 ];
+
+const jsStrings = {
+  resultCount: c.resultCount,
+  dialog: c.dialog,
+};
 ---
 
 <Layout
-  title="Catálogo de ejercicios"
-  description={`Explora los ${stats.total} ejercicios incluidos en Gym Hub con filtros interactivos, instrucciones en español, músculos implicados y equipamiento.`}
+  locale={locale}
+  page="exercises"
+  title={c.metaTitle}
+  description={format(c.metaDescription, { total: stats.total })}
 >
   <section class="page-hero">
     <div class="container page-hero-grid">
       <div data-hero>
-        <h1>{stats.total} ejercicios con ficha completa en español.</h1>
+        <h1>{format(c.heroH1, { total: stats.total })}</h1>
       </div>
       <div data-hero>
-        <p class="lead">
-          Todo el catálogo viene incluido dentro de la app para que puedas consultarlo incluso sin
-          internet. Aquí ves el resumen de los {stats.total} ejercicios y puedes explorar {exercises.length} fichas
-          con ilustración, instrucciones y consejos.
-        </p>
+        <p class="lead" set:html={format(c.heroLead, { total: stats.total, shown: exercises.length })} />
       </div>
     </div>
   </section>
@@ -43,12 +58,12 @@ const featuredEquipment = [
     <div class="container">
       <div class="dataset-grid" data-reveal>
         <div class="dataset-card">
-          <h3>Por parte del cuerpo ({stats.total})</h3>
+          <h3>{format(c.byBodyPart, { total: stats.total })}</h3>
           {Object.entries(stats.bodyParts)
             .sort((a, b) => b[1] - a[1])
             .map(([key, count]) => (
               <div class="dist-row">
-                <span>{LABELS.bodyPart[key] || key}</span>
+                <span>{labels.bodyPart[key] || key}</span>
                 <strong>{count}</strong>
                 <div class="dist-track">
                   <i style={`width:${Math.round((count / maxBp) * 100)}%`}></i>
@@ -58,12 +73,12 @@ const featuredEquipment = [
         </div>
 
         <div class="dataset-card">
-          <h3>Por categoría ({stats.total})</h3>
+          <h3>{format(c.byCategory, { total: stats.total })}</h3>
           {Object.entries(stats.categories)
             .sort((a, b) => b[1] - a[1])
             .map(([key, count]) => (
               <div class="dist-row">
-                <span>{LABELS.category[key] || key}</span>
+                <span>{labels.category[key] || key}</span>
                 <strong>{count}</strong>
                 <div class="dist-track">
                   <i style={`width:${Math.round((count / maxCat) * 100)}%`}></i>
@@ -73,12 +88,12 @@ const featuredEquipment = [
         </div>
 
         <div class="dataset-card">
-          <h3>Dificultad y mecánica</h3>
+          <h3>{c.difficultyMechanic}</h3>
           {Object.entries(stats.difficulties)
             .sort((a, b) => b[1] - a[1])
             .map(([key, count]) => (
               <div class="dist-row">
-                <span>{LABELS.difficulty[key] || key}</span>
+                <span>{labels.difficulty[key] || key}</span>
                 <strong>{count}</strong>
                 <div class="dist-track">
                   <i style={`width:${Math.round((count / maxDiff) * 100)}%`}></i>
@@ -86,10 +101,10 @@ const featuredEquipment = [
               </div>
             ))}
           <div style="border-top:1px solid var(--border);padding-top:0.75rem;margin-top:0.25rem;display:grid;gap:0.35rem;font-size:0.88rem;color:var(--ink-soft);">
-            <div style="display:flex;justify-content:space-between;"><span>Compuestos / Aislamiento</span><strong>{stats.mechanics.compound} / {stats.mechanics.isolation}</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Con peso corporal</span><strong>{stats.bodyweight}</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Unilaterales</span><strong>{stats.unilateral}</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Equipos / Músculos</span><strong>{stats.distinctEquipment} / {stats.distinctMuscles}</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>{c.compoundIsolation}</span><strong>{stats.mechanics.compound} / {stats.mechanics.isolation}</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>{c.bodyweight}</span><strong>{stats.bodyweight}</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>{c.unilateral}</span><strong>{stats.unilateral}</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>{c.equipmentMuscles}</span><strong>{stats.distinctEquipment} / {stats.distinctMuscles}</strong></div>
           </div>
         </div>
       </div>
@@ -100,72 +115,71 @@ const featuredEquipment = [
   <section class="section">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2>Explorador interactivo de muestra</h2>
-        <p>
-          Mostrando {exercises.length} ejercicios seleccionados de los {stats.total} que incluye la
-          app. Filtra por nombre, zona corporal, categoría o dificultad y abre cualquier ficha para
-          ver las ilustraciones de inicio y tope.
-        </p>
+        <h2>{c.explorerH2}</h2>
+        <p set:html={format(c.explorerP, { total: stats.total, shown: exercises.length })} />
       </div>
 
       <form class="filter-bar" id="ex-filters" onsubmit="return false;">
         <div class="field">
-          <label for="f-search">Buscar</label>
-          <input id="f-search" type="search" placeholder="Ej. press, curl, pierna..." autocomplete="off" />
+          <label for="f-search">{c.search}</label>
+          <input id="f-search" type="search" placeholder={c.searchPlaceholder} autocomplete="off" />
         </div>
         <div class="field">
-          <label for="f-bodypart">Parte del cuerpo</label>
+          <label for="f-bodypart">{c.bodyPart}</label>
           <select id="f-bodypart">
-            <option value="">Todas</option>
-            {Object.entries(LABELS.bodyPart).map(([val, label]) => (
+            <option value="">{c.all}</option>
+            {Object.entries(labels.bodyPart).map(([val, label]) => (
               <option value={val}>{label}</option>
             ))}
           </select>
         </div>
         <div class="field">
-          <label for="f-category">Categoría</label>
+          <label for="f-category">{c.category}</label>
           <select id="f-category">
-            <option value="">Todas</option>
-            {Object.entries(LABELS.category).map(([val, label]) => (
+            <option value="">{c.all}</option>
+            {Object.entries(labels.category).map(([val, label]) => (
               <option value={val}>{label}</option>
             ))}
           </select>
         </div>
         <div class="field">
-          <label for="f-difficulty">Dificultad</label>
+          <label for="f-difficulty">{c.difficulty}</label>
           <select id="f-difficulty">
-            <option value="">Todas</option>
-            {Object.entries(LABELS.difficulty).map(([val, label]) => (
+            <option value="">{c.all}</option>
+            {Object.entries(labels.difficulty).map(([val, label]) => (
               <option value={val}>{label}</option>
             ))}
           </select>
         </div>
-        <button type="button" class="btn btn-secondary" id="f-clear">Limpiar</button>
+        <button type="button" class="btn btn-secondary" id="f-clear">{c.clear}</button>
       </form>
 
       <p id="ex-result-count" style="font-size:0.92rem;color:var(--ink-muted);margin-bottom:1rem;">
-        Mostrando {exercises.length} de {exercises.length} ejercicios de muestra.
+        {format(c.resultCount, { shown: exercises.length, total: exercises.length })}
       </p>
 
       <div class="ex-grid" id="ex-grid">
         {exercises.map((ex) => {
+          const text = exerciseText(ex, locale);
           const thumb = ex.images.peak || ex.images.main || ex.images.start || '';
           const payload = JSON.stringify({
-            ...ex,
-            bodyPartLabel: LABELS.bodyPart[ex.bodyPart] || ex.bodyPart,
-            categoryLabel: LABELS.category[ex.category] || ex.category,
-            difficultyLabel: LABELS.difficulty[ex.difficulty] || ex.difficulty,
-            mechanicLabel: LABELS.mechanic[ex.mechanic] || ex.mechanic,
-            forceLabel: LABELS.forceType[ex.forceType] || ex.forceType,
-            equipmentLabel: ex.equipment ? (LABELS.equipment[ex.equipment] || ex.equipment) : 'Sin equipo',
+            ...text,
+            bodyPartLabel: labels.bodyPart[ex.bodyPart] || ex.bodyPart,
+            categoryLabel: labels.category[ex.category] || ex.category,
+            difficultyLabel: labels.difficulty[ex.difficulty] || ex.difficulty,
+            mechanicLabel: labels.mechanic[ex.mechanic] || ex.mechanic,
+            forceLabel: labels.forceType[ex.forceType] || ex.forceType,
+            equipmentLabel: ex.equipment ? (labels.equipment[ex.equipment] || ex.equipment) : c.dialog.noEquipment,
+            met: ex.met,
+            images: ex.images,
             primaryList: ex.primaryMuscles.map((m) => ({
               id: m,
-              label: LABELS.muscle[m] || m,
+              label: labels.muscle[m] || m,
               img: muscleImageUrl(m),
             })),
             secondaryList: ex.secondaryMuscles.map((m) => ({
               id: m,
-              label: LABELS.muscle[m] || m,
+              label: labels.muscle[m] || m,
               img: muscleImageUrl(m),
             })),
           });
@@ -173,20 +187,20 @@ const featuredEquipment = [
             <article
               class="ex-card"
               data-ex-card
-              data-search={`${ex.nameEs} ${ex.nameEn} ${LABELS.bodyPart[ex.bodyPart] || ''} ${ex.descriptionEs}`.toLowerCase()}
+              data-search={`${text.name} ${labels.bodyPart[ex.bodyPart] || ''} ${text.description}`.toLowerCase()}
               data-bodypart={ex.bodyPart}
               data-category={ex.category}
               data-difficulty={ex.difficulty}
             >
               <div class="ex-card-media">
-                <img src={thumb} alt={ex.nameEs} loading="lazy" width="400" height="400" />
+                <img src={thumb} alt={text.name} loading="lazy" width="400" height="400" />
               </div>
               <div class="ex-card-body">
-                <h3>{ex.nameEs}</h3>
+                <h3>{text.name}</h3>
                 <p class="ex-card-meta">
-                  {LABELS.bodyPart[ex.bodyPart]} · {LABELS.category[ex.category]} · {LABELS.difficulty[ex.difficulty]}
+                  {labels.bodyPart[ex.bodyPart]} · {labels.category[ex.category]} · {labels.difficulty[ex.difficulty]}
                 </p>
-                <p class="ex-card-desc">{ex.descriptionEs}</p>
+                <p class="ex-card-desc">{text.description}</p>
                 <div class="ex-card-foot">
                   <span class="ex-met">MET {ex.met}</span>
                   <button
@@ -194,7 +208,7 @@ const featuredEquipment = [
                     class="btn btn-secondary btn-sm"
                     data-open-ex={payload}
                   >
-                    Ver ficha
+                    {c.viewCard}
                   </button>
                 </div>
               </div>
@@ -204,7 +218,7 @@ const featuredEquipment = [
       </div>
 
       <p id="ex-empty" hidden style="padding:2rem;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);color:var(--ink-soft);">
-        Ningún ejercicio coincide con esos filtros. Pulsa «Limpiar» para volver a mostrar los {exercises.length} ejercicios de muestra.
+        {format(c.empty, { total: exercises.length })}
       </p>
     </div>
   </section>
@@ -213,11 +227,8 @@ const featuredEquipment = [
   <section class="section section-mint">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2>Equipamiento ilustrado</h2>
-        <p>
-          La app incluye imágenes propias para {stats.distinctEquipment} tipos de equipamiento
-          (barra, mancuerna, pesa rusa, polea, anillas, máquinas y más).
-        </p>
+        <h2>{c.equipmentH2}</h2>
+        <p set:html={format(c.equipmentP, { total: stats.distinctEquipment })} />
       </div>
 
       <div class="equip-showcase" data-reveal>
@@ -225,18 +236,18 @@ const featuredEquipment = [
           <div class="equip-tile">
             <img
               src={`/images/equipment/${eq.replace(/_/g, '-')}.webp`}
-              alt={LABELS.equipment[eq] || eq}
+              alt={labels.equipment[eq] || eq}
               loading="lazy"
               width="120"
               height="120"
             />
-            <span>{LABELS.equipment[eq] || eq}</span>
+            <span>{labels.equipment[eq] || eq}</span>
           </div>
         ))}
       </div>
 
       <p style="margin-top:1.75rem;font-size:0.88rem;color:var(--ink-muted);">
-        Fuente del dataset: <a href={SITE.repdbUrl} target="_blank" rel="noopener noreferrer" style="text-underline-offset:3px;">{stats.sourceName}</a>.
+        {c.source} <a href={SITE.repdbUrl} target="_blank" rel="noopener noreferrer" style="text-underline-offset:3px;">{stats.sourceName}</a>.
       </p>
     </div>
   </section>
@@ -246,11 +257,11 @@ const featuredEquipment = [
     <div class="ex-dialog-inner">
       <div class="ex-dialog-head">
         <div>
-          <h2 id="dlg-title">Ejercicio</h2>
+          <h2 id="dlg-title">{c.dialog.title}</h2>
           <p id="dlg-sub" style="color:var(--ink-muted);margin-top:0.25rem;font-size:0.94rem;"></p>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm" id="dlg-close" aria-label="Cerrar ficha">
-          Cerrar
+        <button type="button" class="btn btn-secondary btn-sm" id="dlg-close" aria-label={c.dialog.closeAria}>
+          {c.dialog.close}
         </button>
       </div>
 
@@ -259,22 +270,22 @@ const featuredEquipment = [
       <p id="dlg-desc" style="color:var(--ink-soft);font-size:1rem;"></p>
 
       <div>
-        <h3 style="font-size:0.95rem;margin-bottom:0.55rem;">Músculos primarios</h3>
+        <h3 style="font-size:0.95rem;margin-bottom:0.55rem;">{c.dialog.primary}</h3>
         <div class="muscle-chip-row" id="dlg-primary"></div>
       </div>
 
       <div id="dlg-sec-wrap">
-        <h3 style="font-size:0.95rem;margin-bottom:0.55rem;">Músculos secundarios</h3>
+        <h3 style="font-size:0.95rem;margin-bottom:0.55rem;">{c.dialog.secondary}</h3>
         <div class="muscle-chip-row" id="dlg-secondary"></div>
       </div>
 
       <div class="two-col">
         <div>
-          <h3 style="font-size:0.95rem;margin-bottom:0.55rem;">Instrucciones</h3>
+          <h3 style="font-size:0.95rem;margin-bottom:0.55rem;">{c.dialog.instructions}</h3>
           <ol id="dlg-instructions" style="margin:0;padding-left:1.25rem;color:var(--ink-soft);display:grid;gap:0.4rem;font-size:0.93rem;"></ol>
         </div>
         <div>
-          <h3 style="font-size:0.95rem;margin-bottom:0.55rem;">Consejos</h3>
+          <h3 style="font-size:0.95rem;margin-bottom:0.55rem;">{c.dialog.tips}</h3>
           <ul id="dlg-tips" style="margin:0;padding-left:1.2rem;color:var(--ink-soft);display:grid;gap:0.4rem;font-size:0.93rem;"></ul>
         </div>
       </div>
@@ -282,7 +293,10 @@ const featuredEquipment = [
   </dialog>
 </Layout>
 
+<script type="application/json" id="ex-strings" set:html={JSON.stringify(jsStrings)} />
+
 <script>
+  const strings = JSON.parse(document.getElementById('ex-strings')?.textContent || '{}');
   const searchEl = document.getElementById('f-search') as HTMLInputElement | null;
   const bpEl = document.getElementById('f-bodypart') as HTMLSelectElement | null;
   const catEl = document.getElementById('f-category') as HTMLSelectElement | null;
@@ -310,7 +324,9 @@ const featuredEquipment = [
     }
 
     if (countEl) {
-      countEl.textContent = `Mostrando ${shown} de ${cards.length} ejercicios de muestra.`;
+      countEl.textContent = strings.resultCount
+        .replace('{shown}', String(shown))
+        .replace('{total}', String(cards.length));
     }
     if (emptyEl) emptyEl.hidden = shown > 0;
   };
@@ -350,16 +366,23 @@ const featuredEquipment = [
       if (!dialog) return;
       lastTrigger = btn;
       const ex = JSON.parse(btn.dataset.openEx || '{}');
-      if (dlgTitle) dlgTitle.textContent = ex.nameEs;
+      const d = strings.dialog;
+      if (dlgTitle) dlgTitle.textContent = ex.name;
       if (dlgSub) {
         dlgSub.textContent = `${ex.bodyPartLabel} · ${ex.categoryLabel} · ${ex.difficultyLabel} · ${ex.mechanicLabel} · ${ex.equipmentLabel} · MET ${ex.met}`;
       }
-      if (dlgDesc) dlgDesc.textContent = ex.descriptionEs || '';
+      if (dlgDesc) dlgDesc.textContent = ex.description || '';
       if (dlgImgs) {
         const figs: string[] = [];
-        if (ex.images?.start) figs.push(`<figure><img src="${ex.images.start}" alt="${ex.nameEs} — inicio"/><figcaption>Posición inicial</figcaption></figure>`);
-        if (ex.images?.peak) figs.push(`<figure><img src="${ex.images.peak}" alt="${ex.nameEs} — punto máximo"/><figcaption>Punto máximo</figcaption></figure>`);
-        if (figs.length === 0 && ex.images?.main) figs.push(`<figure style="grid-column:1/-1;"><img src="${ex.images.main}" alt="${ex.nameEs}"/><figcaption>Ilustración principal</figcaption></figure>`);
+        if (ex.images?.start) {
+          figs.push(`<figure><img src="${ex.images.start}" alt="${d.altStart.replace('{name}', ex.name)}"/><figcaption>${d.captionStart}</figcaption></figure>`);
+        }
+        if (ex.images?.peak) {
+          figs.push(`<figure><img src="${ex.images.peak}" alt="${d.altPeak.replace('{name}', ex.name)}"/><figcaption>${d.captionPeak}</figcaption></figure>`);
+        }
+        if (figs.length === 0 && ex.images?.main) {
+          figs.push(`<figure style="grid-column:1/-1;"><img src="${ex.images.main}" alt="${ex.name}"/><figcaption>${d.captionMain}</figcaption></figure>`);
+        }
         dlgImgs.innerHTML = figs.join('');
       }
       if (dlgPrimary) dlgPrimary.innerHTML = (ex.primaryList || []).map(chipHtml).join('');
@@ -368,8 +391,8 @@ const featuredEquipment = [
         dlgSecWrap.hidden = sec.length === 0;
         dlgSecondary.innerHTML = sec.map(chipHtml).join('');
       }
-      if (dlgInst) dlgInst.innerHTML = (ex.instructionsEs || []).map((s: string) => `<li>${s}</li>`).join('');
-      if (dlgTips) dlgTips.innerHTML = (ex.tipsEs || []).map((s: string) => `<li>${s}</li>`).join('');
+      if (dlgInst) dlgInst.innerHTML = (ex.instructions || []).map((s: string) => `<li>${s}</li>`).join('');
+      if (dlgTips) dlgTips.innerHTML = (ex.tips || []).map((s: string) => `<li>${s}</li>`).join('');
       dialog.showModal();
     });
   });

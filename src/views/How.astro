@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/pages.css';
+import catalog from '../data/catalog.json';
+import { SITE } from '../data/site';
+import { t, format } from '../i18n/translations';
+import { routeFor, type Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const c = copy.how;
+---
+
+<Layout
+  locale={locale}
+  page="how"
+  title={c.metaTitle}
+  description={c.metaDescription}
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div data-hero>
+        <h1>{c.heroH1}</h1>
+      </div>
+      <div data-hero>
+        <p class="lead">{c.heroLead}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recorrido paso a paso -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>{c.sectionH2}</h2>
+        <p>{c.sectionP}</p>
+      </div>
+
+      <ol class="steps-list" data-reveal>
+        {c.journey.map((step) => (
+          <li>
+            <div>
+              <strong style="font-size:1.12rem;">{step.title}</strong>
+              <span style="display:block;margin-top:0.25rem;">{step.text}</span>
+              <small style="display:block;margin-top:0.45rem;color:var(--accent);font-weight:600;">
+                {step.detail}
+              </small>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Comparativa rápida -->
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>{c.compareH2}</h2>
+        <p>{c.compareP}</p>
+      </div>
+
+      <div class="three-col" data-reveal>
+        {c.compare.map((panel) => (
+          <div class="info-panel">
+            <h3>{panel.title}</h3>
+            <p set:html={format(panel.text, { total: catalog.stats.total })} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section-mint">
+    <div class="container two-col two-col-center" data-reveal>
+      <div class="feature-band-copy">
+        <h2>{c.ctaH2}</h2>
+        <p>{c.ctaP}</p>
+      </div>
+      <div class="info-panel">
+        <h3>{format(c.panelH3, { version: SITE.version })}</h3>
+        <p>{format(c.panelP, { size: SITE.apkSizeMB })}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+          <a href={SITE.apkDownloadUrl} class="btn btn-primary">{c.downloadAndroid}</a>
+          <a href={routeFor(locale, 'exercises')} class="btn btn-secondary">{c.seeExercises}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

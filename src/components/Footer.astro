@@ -1,12 +1,21 @@
 ---
 import { SITE } from '../data/site';
+import { t, format } from '../i18n/translations';
+import { routeFor, type Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
 ---
 
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" rel="home" class="brand">
+        <a href={routeFor(locale, 'home')} rel="home" class="brand">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6.5 6.5v11" />
@@ -18,10 +27,10 @@ import { SITE } from '../data/site';
           </span>
           <span class="brand-name">{SITE.name}</span>
         </a>
-        <p>{SITE.tagline} Lista para acompañarte en el gimnasio incluso cuando no tienes señal.</p>
+        <p>{copy.site.tagline} {copy.footer.description}</p>
         <div class="footer-actions">
           <a href={SITE.apkDownloadUrl} class="btn btn-sm footer-btn-primary">
-            Descargar APK {SITE.version}
+            {format(copy.site.downloadApkVersion, { version: SITE.version })}
           </a>
           <a
             href={SITE.githubRepo}
@@ -29,46 +38,46 @@ import { SITE } from '../data/site';
             rel="noopener noreferrer"
             class="btn btn-sm footer-btn-ghost"
           >
-            Ver en GitHub
+            {copy.site.viewGithub}
           </a>
         </div>
       </div>
 
       <div class="footer-col">
-        <h3>Explorar</h3>
+        <h3>{copy.footer.explore}</h3>
         <ul>
-          <li><a href="/funciones">Funciones</a></li>
-          <li><a href="/ejercicios">Catálogo de ejercicios</a></li>
-          <li><a href="/temas">Diez paletas de color</a></li>
-          <li><a href="/como-funciona">Cómo se usa</a></li>
+          <li><a href={routeFor(locale, 'features')}>{copy.site.pages.features}</a></li>
+          <li><a href={routeFor(locale, 'exercises')}>{copy.footer.exercisesCatalog}</a></li>
+          <li><a href={routeFor(locale, 'themes')}>{copy.footer.tenPalettes}</a></li>
+          <li><a href={routeFor(locale, 'how')}>{copy.site.pages.how}</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h3>Descargas</h3>
+        <h3>{copy.footer.downloads}</h3>
         <ul>
-          <li><a href="/descargas">Instalar en Android</a></li>
-          <li><a href="/novedades">Novedades y versiones</a></li>
-          <li><a href={SITE.githubReleases} target="_blank" rel="noopener noreferrer">Todas las versiones</a></li>
-          <li><a href={SITE.githubRepo} target="_blank" rel="noopener noreferrer">Proyecto en GitHub</a></li>
+          <li><a href={routeFor(locale, 'downloads')}>{copy.footer.installAndroid}</a></li>
+          <li><a href={routeFor(locale, 'changelog')}>{copy.footer.changelog}</a></li>
+          <li><a href={SITE.githubReleases} target="_blank" rel="noopener noreferrer">{copy.footer.allVersions}</a></li>
+          <li><a href={SITE.githubRepo} target="_blank" rel="noopener noreferrer">{copy.footer.githubProject}</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h3>Versión actual</h3>
+        <h3>{copy.footer.currentVersion}</h3>
         <ul>
           <li><span>{SITE.version} ({SITE.releaseDate})</span></li>
-          <li><span>Para Android · {SITE.apkSizeMB}</span></li>
-          <li><span>601 ejercicios incluidos</span></li>
-          <li><span>10 temas para elegir</span></li>
+          <li><span>{copy.footer.forAndroid} · {SITE.apkSizeMB}</span></li>
+          <li><span>{format(copy.footer.exercisesIncluded, { total: 601 })}</span></li>
+          <li><span>{copy.footer.themesToChoose}</span></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>Gym Hub · Tu compañero diario de entrenamiento para Android.</span>
+      <span>{copy.footer.bottomBrand}</span>
       <span>
-        Ilustraciones y fichas de ejercicios:
+        {copy.footer.credits}
         <a href={SITE.repdbUrl} target="_blank" rel="noopener noreferrer">RepDB</a>.
       </span>
     </div>
