@@ -1,17 +1,17 @@
 export const SITE = {
   name: 'Pulse',
   tagline: 'Tus rutinas, tu progreso y tus estadísticas de entrenamiento.',
-  version: 'v1.3.2+8',
-  versionShort: '1.3.2',
-  buildNumber: 8,
+  version: 'v1.4.0+9',
+  versionShort: '1.4.0',
+  buildNumber: 9,
   releaseDate: '2026-12-29',
-  apkName: 'gym_hub-v1.3.2+8.apk',
+  apkName: 'gym_hub-v1.4.0+9.apk',
   apkSizeMB: '84.2 MB',
   githubRepo: 'https://github.com/stevan23k/gym_hub',
   githubReleases: 'https://github.com/stevan23k/gym_hub/releases',
-  githubLatestRelease: 'https://github.com/stevan23k/gym_hub/releases/tag/v1.3.2%2B8',
+  githubLatestRelease: 'https://github.com/stevan23k/gym_hub/releases/latest',
   apkDownloadUrl:
-    'https://github.com/stevan23k/gym_hub/releases/download/v1.3.2%2B8/gym_hub-v1.3.2%2B8.apk',
+    'https://github.com/stevan23k/gym_hub/releases/download/v1.4.0%2B9/gym_hub-v1.4.0%2B9.apk',
   repdbUrl: 'https://repdb.co',
 } as const;
 
@@ -313,6 +313,16 @@ export interface ReleaseEntry {
 }
 
 export const RELEASES: ReleaseEntry[] = [
+  {
+    version: 'v1.4.0+9',
+    date: '2026-12-29',
+    summary: 'Catálogos de traducción para español, inglés y alemán.',
+    added: ['Se incorporan recursos de traducción para español, inglés y alemán.'],
+    apkUrl:
+      'https://github.com/stevan23k/gym_hub/releases/download/v1.4.0%2B9/gym_hub-v1.4.0%2B9.apk',
+    apkSize: '84.2 MB',
+    tagUrl: 'https://github.com/stevan23k/gym_hub/releases/tag/v1.4.0%2B9',
+  },
   {
     version: 'v1.3.2+8',
     date: '2026-12-29',

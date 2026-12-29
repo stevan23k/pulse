@@ -29,7 +29,7 @@ const copy = t(locale);
         </a>
         <p>{copy.site.tagline} {copy.footer.description}</p>
         <div class="footer-actions">
-          <a href={SITE.apkDownloadUrl} class="btn btn-sm footer-btn-primary">
+          <a href={SITE.apkDownloadUrl} data-latest-apk class="btn btn-sm footer-btn-primary">
             {format(copy.site.downloadApkVersion, { version: SITE.version })}
           </a>
           <a

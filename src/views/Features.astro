@@ -153,7 +153,7 @@ const c = copy.features;
         <h3>{c.settings.panelTitle}</h3>
         <p>{format(c.settings.panelText, { version: SITE.version })}</p>
         <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-          <a href={SITE.apkDownloadUrl} class="btn btn-primary">{c.settings.downloadAndroid}</a>
+          <a href={SITE.apkDownloadUrl} data-latest-apk class="btn btn-primary">{c.settings.downloadAndroid}</a>
           <a href={routeFor(locale, 'exercises')} class="btn btn-secondary">{c.settings.seeExercises}</a>
           <a href={routeFor(locale, 'themes')} class="btn btn-secondary">{c.settings.seeThemes}</a>
         </div>

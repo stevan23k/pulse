@@ -50,7 +50,7 @@ const apkReleases = RELEASES.filter((r) => Boolean(r.apkUrl)).map((r) =>
         </div>
 
         <div style="display:grid;gap:0.75rem;">
-          <a href={SITE.apkDownloadUrl} class="btn btn-lg dl-white-btn btn-block">
+          <a href={SITE.apkDownloadUrl} data-latest-apk class="btn btn-lg dl-white-btn btn-block">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12" />
               <path d="m7 10 5 5 5-5" />
@@ -123,7 +123,7 @@ const apkReleases = RELEASES.filter((r) => Boolean(r.apkUrl)).map((r) =>
               <th>{c.tableDownload}</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody data-version-history>
             {apkReleases.map((r) => (
               <tr>
                 <td><strong>{r.version}</strong></td>

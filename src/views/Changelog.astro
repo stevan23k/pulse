@@ -35,7 +35,7 @@ const releases = RELEASES.map((release) => localizedRelease(release, locale));
 
   <section class="section">
     <div class="container">
-      <div class="release-list">
+      <div class="release-list" data-version-history>
         {releases.map((rel, idx) => (
           <article class={`release-card ${idx === 0 ? 'is-latest' : ''}`} data-reveal>
             <div class="release-ver">

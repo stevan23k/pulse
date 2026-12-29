@@ -22,7 +22,7 @@ const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href 
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-current-version={SITE.version}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -52,7 +52,9 @@ const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href 
     <Footer locale={locale} />
     <script>
       import { initMotion } from '../scripts/motion';
+      import { initLatestApkDownload } from '../scripts/latest-apk';
       initMotion();
+      initLatestApkDownload();
     </script>
   </body>
 </html>

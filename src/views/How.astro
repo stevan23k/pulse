@@ -86,7 +86,7 @@ const c = copy.how;
         <h3>{format(c.panelH3, { version: SITE.version })}</h3>
         <p>{format(c.panelP, { size: SITE.apkSizeMB })}</p>
         <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-          <a href={SITE.apkDownloadUrl} class="btn btn-primary">{c.downloadAndroid}</a>
+          <a href={SITE.apkDownloadUrl} data-latest-apk class="btn btn-primary">{c.downloadAndroid}</a>
           <a href={routeFor(locale, 'exercises')} class="btn btn-secondary">{c.seeExercises}</a>
         </div>
       </div>

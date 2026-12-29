@@ -63,6 +63,10 @@ interface ReleaseCopy {
 
 export const RELEASE_COPY: Record<Locale, Record<string, ReleaseCopy>> = {
   es: {
+    'v1.4.0+9': {
+      summary: 'Catálogos de traducción para español, inglés y alemán.',
+      added: ['Se incorporan recursos de traducción para español, inglés y alemán.'],
+    },
     'v1.3.2+8': {
       summary: 'La app ahora se llama Pulse.',
       added: ['Nuevo nombre: Pulse, en la app y en el sitio web.'],
@@ -99,6 +103,10 @@ export const RELEASE_COPY: Record<Locale, Record<string, ReleaseCopy>> = {
     },
   },
   en: {
+    'v1.4.0+9': {
+      summary: 'Translation catalogs for Spanish, English, and German.',
+      added: ['Translation resources for Spanish, English, and German are included.'],
+    },
     'v1.3.2+8': {
       summary: 'The app is now called Pulse.',
       added: ['New name: Pulse, across the app and the website.'],
@@ -133,6 +141,10 @@ export const RELEASE_COPY: Record<Locale, Record<string, ReleaseCopy>> = {
     },
   },
   de: {
+    'v1.4.0+9': {
+      summary: 'Übersetzungskataloge für Spanisch, Englisch und Deutsch.',
+      added: ['Übersetzungsressourcen für Spanisch, Englisch und Deutsch sind enthalten.'],
+    },
     'v1.3.2+8': {
       summary: 'Die App heißt jetzt Pulse.',
       added: ['Neuer Name: Pulse, in der App und auf der Website.'],

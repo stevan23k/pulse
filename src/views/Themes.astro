@@ -121,7 +121,7 @@ const switchableThemes = themes.filter((theme) => siteSwitchable.has(theme.id));
         <h3>{c.panelH3}</h3>
         <p>{c.panelP}</p>
         <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-          <a href={SITE.apkDownloadUrl} class="btn btn-primary">{c.downloadAndroid}</a>
+          <a href={SITE.apkDownloadUrl} data-latest-apk class="btn btn-primary">{c.downloadAndroid}</a>
           <a href={routeFor(locale, 'features')} class="btn btn-secondary">{c.seeFeatures}</a>
         </div>
       </div>
