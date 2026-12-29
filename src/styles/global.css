@@ -779,17 +779,11 @@ p {
   box-shadow: 0 2px 8px -4px rgba(17, 25, 23, 0.25);
 }
 
-/* Estado inicial seguro para animaciones GSAP */
-.js-reveal-ready [data-reveal] {
-  opacity: 0;
-  transform: translateY(22px);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .js-reveal-ready [data-reveal] {
+  [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
   }

@@ -6,9 +6,9 @@ gsap.registerPlugin(ScrollTrigger);
 export function initMotion() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reveals = gsap.utils.toArray<HTMLElement>('[data-reveal]');
+  const heroEls = gsap.utils.toArray<HTMLElement>('[data-hero]');
 
   if (prefersReduced) {
-    document.documentElement.classList.remove('js-reveal-ready');
     reveals.forEach((el) => {
       el.style.opacity = '1';
       el.style.transform = 'none';
@@ -16,106 +16,143 @@ export function initMotion() {
     return;
   }
 
-  // Hero entrance (visible desde frame 0 para legibilidad y contraste inmediatos)
-  const heroEls = gsap.utils.toArray<HTMLElement>('[data-hero]');
+  // Hero: siempre visible (opacity 1), solo desplazamiento sutil hacia arriba
   if (heroEls.length > 0) {
     gsap.fromTo(
       heroEls,
       { y: 18 },
       {
         y: 0,
-        duration: 0.55,
+        duration: 0.6,
         stagger: 0.06,
         ease: 'power3.out',
-        clearProps: 'transform',
+        onComplete: () => {
+          heroEls.forEach((el) => {
+            el.style.transform = 'none';
+          });
+        },
       }
     );
   }
 
-  // Scroll-triggered reveals
+  // Secciones al hacer scroll:
+  // No usamos ninguna clase CSS que fije opacity: 0.
+  // Si el elemento ya está visible en pantalla se anima al instante;
+  // al terminar queda fijado explícitamente en opacity: 1 (sin clearProps de opacity).
   reveals.forEach((el) => {
     const delay = Number(el.dataset.revealDelay || 0);
-    gsap.fromTo(
-      el,
-      { opacity: 0, y: 18 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        delay,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 92%',
-          once: true,
+    const rect = el.getBoundingClientRect();
+    const alreadyVisible = rect.top < window.innerHeight * 0.92;
+
+    if (alreadyVisible) {
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.55,
+          delay,
+          ease: 'power3.out',
+          onComplete: () => {
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+          },
+        }
+      );
+    } else {
+      gsap.set(el, { opacity: 0, y: 24 });
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 90%',
+        once: true,
+        onEnter: () => {
+          gsap.to(el, {
+            opacity: 1,
+            y: 0,
+            duration: 0.58,
+            delay,
+            ease: 'power3.out',
+            onComplete: () => {
+              el.style.opacity = '1';
+              el.style.transform = 'none';
+            },
+          });
         },
-      }
-    );
+      });
+    }
   });
 
-  // Parallax sutil para imágenes / mockups marcados con data-parallax
-  gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
-    const shift = Number(el.dataset.parallax || -28);
-    gsap.to(el, {
-      y: shift,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: el.parentElement || el,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: 0.6,
-      },
-    });
-  });
-
-  // Contadores numéricos reales
+  // Contadores numéricos (siempre terminan en el número exacto)
   gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
     const target = Number(el.dataset.count || 0);
     const suffix = el.dataset.countSuffix || '';
     const state = { val: 0 };
-    gsap.to(state, {
-      val: target,
-      duration: 1.05,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 88%',
-        once: true,
-      },
-      onUpdate: () => {
-        el.textContent = `${Math.round(state.val)}${suffix}`;
-      },
-      onComplete: () => {
-        el.textContent = `${target}${suffix}`;
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 92%',
+      once: true,
+      onEnter: () => {
+        gsap.to(state, {
+          val: target,
+          duration: 0.9,
+          ease: 'power2.out',
+          onUpdate: () => {
+            el.textContent = `${Math.round(state.val)}${suffix}`;
+          },
+          onComplete: () => {
+            el.textContent = `${target}${suffix}`;
+          },
+        });
       },
     });
   });
 
-  // Barras de datos que crecen al entrar en pantalla
+  // Barras de progreso
   gsap.utils.toArray<HTMLElement>('[data-bar]').forEach((el) => {
     const target = el.dataset.bar || '0%';
-    gsap.fromTo(
-      el,
-      { scaleX: 0 },
-      {
-        scaleX: 1,
-        duration: 0.85,
-        ease: 'power3.out',
-        transformOrigin: 'left center',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 88%',
-          once: true,
-        },
-      }
-    );
     el.style.width = target;
+    gsap.set(el, { scaleX: 0, transformOrigin: 'left center' });
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 92%',
+      once: true,
+      onEnter: () => {
+        gsap.to(el, {
+          scaleX: 1,
+          duration: 0.75,
+          ease: 'power3.out',
+          onComplete: () => {
+            el.style.transform = 'scaleX(1)';
+          },
+        });
+      },
+    });
   });
 
-  // Ensure hero / visible reveals never get stuck
+  // Si el usuario ya hizo scroll (o recargó a mitad de página), asegurar que
+  // todo elemento por encima del viewport sea 100% visible de inmediato.
+  const ensureAboveFoldVisible = () => {
+    reveals.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.96 && Number(getComputedStyle(el).opacity) < 0.05) {
+        gsap.to(el, {
+          opacity: 1,
+          y: 0,
+          duration: 0.35,
+          ease: 'power2.out',
+          onComplete: () => {
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+          },
+        });
+      }
+    });
+  };
+
+  window.addEventListener('scroll', ensureAboveFoldVisible, { passive: true });
   setTimeout(() => {
     ScrollTrigger.refresh();
-  }, 120);
+    ensureAboveFoldVisible();
+  }, 150);
 }
-
