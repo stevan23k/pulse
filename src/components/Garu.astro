@@ -1,0 +1,158 @@
+---
+import type { Locale } from '../i18n/utils';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = {
+  es: {
+    link: 'Apoyar a Pulse en Ko-fi',
+    close: 'Silenciar a Garu durante esta visita',
+    lines: [
+      '¿Hoy cuesta empezar? Prueba con una sola serie.',
+      'Yo ya hice mis estiramientos. ¿Y tú?',
+      '¿Te gusta Pulse? Invita a mi humano a un café para apoyar el proyecto.',
+      'También cuenta el día que descansas. Te lo dice un experto en siestas.',
+      '¿Te acuerdas de tu primera serie? Mira cuánto has avanzado.',
+      '¿Pulse te acompaña al gimnasio? Puedes apoyar el proyecto en Ko-fi.',
+    ],
+  },
+  en: {
+    link: 'Support Pulse on Ko-fi',
+    close: 'Mute Garu for this visit',
+    lines: [
+      'Hard to get started today? Try just one set.',
+      'I’ve done my stretches. How about you?',
+      'Enjoying Pulse? Buy my human a coffee to support the project.',
+      'Rest days count too. Take it from a nap expert.',
+      'Remember your first set? Look how far you’ve come.',
+      'Does Pulse go to the gym with you? You can support it on Ko-fi.',
+    ],
+  },
+  de: {
+    link: 'Pulse auf Ko-fi unterstützen',
+    close: 'Garu für diesen Besuch stummschalten',
+    lines: [
+      'Heute fällt der Anfang schwer? Versuch es mit einem Satz.',
+      'Ich habe mich schon gedehnt. Und du?',
+      'Gefällt dir Pulse? Spendier meinem Menschen einen Kaffee und unterstütze das Projekt.',
+      'Ruhetage zählen auch. Das sagt ein Experte für Nickerchen.',
+      'Weißt du noch, wie dein erster Satz war? Schau, wie weit du gekommen bist.',
+      'Pulse begleitet dich ins Studio? Auf Ko-fi kannst du das Projekt unterstützen.',
+    ],
+  },
+}[locale];
+---
+
+<aside class="garu" aria-label="Garu" data-lines={JSON.stringify(copy.lines)}>
+  <a href="https://ko-fi.com/haku23" target="_blank" rel="noopener noreferrer" title={copy.link}>
+    <span class="bubble" hidden>
+      <span class="line"></span>
+      <strong>{copy.link} ↗</strong>
+    </span>
+    <img src="/garu.jpg" alt={`Garu · ${copy.link}`} width="68" height="68" />
+  </a>
+  <button type="button" hidden aria-label={copy.close} title={copy.close}>
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </button>
+</aside>
+
+<script>
+  const garu = document.querySelector<HTMLElement>('.garu')!;
+  const bubble = garu.querySelector<HTMLElement>('.bubble')!;
+  const line = garu.querySelector('.line')!;
+  const mute = garu.querySelector('button')!;
+  const lines: string[] = JSON.parse(garu.dataset.lines!);
+  let timer: number;
+  let index = Math.floor(Math.random() * lines.length);
+  let muted = false;
+  try { muted = sessionStorage.getItem('garu-muted') === '1'; } catch {}
+
+  function cycle() {
+    if (document.hidden || garu.matches(':focus-within, :hover')) {
+      timer = window.setTimeout(cycle, 1500);
+      return;
+    }
+    const show = bubble.hidden;
+    if (show) line.textContent = lines[index++ % lines.length];
+    bubble.hidden = mute.hidden = !show;
+    timer = window.setTimeout(cycle, show ? 9000 : 24000);
+  }
+
+  if (!muted) timer = window.setTimeout(cycle, 2500);
+  mute.addEventListener('click', () => {
+    clearTimeout(timer);
+    bubble.hidden = mute.hidden = true;
+    try { sessionStorage.setItem('garu-muted', '1'); } catch {}
+  });
+</script>
+
+<style>
+  .garu {
+    --size: clamp(54px, 5vw, 68px);
+    position: fixed;
+    z-index: 80;
+    right: max(env(safe-area-inset-right), clamp(14px, 2vw, 32px));
+    bottom: calc(env(safe-area-inset-bottom) + clamp(14px, 2vw, 32px));
+  }
+  a { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); border-radius: 24px; }
+  img {
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    border: 3px solid var(--surface);
+    box-shadow: 0 0 0 2px var(--accent), 0 5px 18px #11191738;
+    transition: transform .2s var(--ease-out);
+  }
+  a:hover img { transform: translateY(-3px); }
+  a:active img { transform: scale(.96); }
+  .bubble {
+    position: relative;
+    width: min(260px, calc(100vw - var(--size) - 56px));
+    padding: 14px 34px 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 6px 28px #11191720;
+    font-size: .9rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    animation: appear .32s var(--ease-out);
+  }
+  .bubble::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: calc(50% - 6px);
+    width: 11px;
+    height: 11px;
+    transform: rotate(45deg);
+    background: inherit;
+    border-top: inherit;
+    border-right: inherit;
+  }
+  strong { display: block; margin-top: 6px; font-size: .78rem; color: var(--accent); }
+  a:hover strong { text-decoration: underline; }
+  button {
+    position: absolute;
+    right: calc(var(--size) + 14px);
+    top: 3px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border-radius: 50%;
+  }
+  button:hover { color: var(--accent); background: var(--surface-alt); }
+  svg { margin: auto; display: block; }
+  [hidden] { display: none; }
+  @keyframes appear { from { opacity: 0; transform: translate(6px, 4px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .bubble { animation: none; }
+    img { transition: none; }
+  }
+</style>
