@@ -46,7 +46,7 @@ const copy = {
 <aside class="garu" aria-label="Garu" data-lines={JSON.stringify(copy.lines)}>
   <a href="https://ko-fi.com/haku23" target="_blank" rel="noopener noreferrer" title={copy.link}>
     <span class="bubble" hidden>
-      <span class="line"></span>
+      <span class="line" aria-hidden="true"></span>
       <strong>{copy.link} ↗</strong>
     </span>
     <img src="/garu.jpg" alt={`Garu · ${copy.link}`} width="68" height="68" />
@@ -69,26 +69,81 @@ const copy = {
   let muted = false;
   try { muted = sessionStorage.getItem('garu-muted') === '1'; } catch {}
 
+  const link = garu.querySelector('a')!;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function typeMessage(text: string) {
+    link.setAttribute('aria-label', `Garu · ${text} ${link.title}`);
+    if (reducedMotion.matches) {
+      line.textContent = text;
+      return 0;
+    }
+
+    // Lay out whole words before revealing letters so the bubble stays still.
+    line.replaceChildren();
+    let delay = 120;
+    const duration = 240;
+    for (const word of text.split(' ')) {
+      if (line.childNodes.length) line.append(' ');
+      const group = document.createElement('span');
+      group.style.whiteSpace = 'nowrap';
+      line.append(group);
+      for (const character of word) {
+        const letter = document.createElement('span');
+        letter.style.display = 'inline-block';
+        letter.textContent = character;
+        group.append(letter);
+        letter.animate([
+          { opacity: 0, transform: 'translateY(0.24em)', filter: 'blur(2px)' },
+          { opacity: 1, transform: 'translateY(0)', filter: 'blur(0)' },
+        ], { delay, duration, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
+        delay += /[.!?]/.test(character) ? 180 : /[,;:]/.test(character) ? 100 : 36;
+      }
+      delay += 44;
+    }
+    return delay + duration;
+  }
+
   function cycle() {
     if (document.hidden || garu.matches(':focus-within, :hover')) {
       timer = window.setTimeout(cycle, 1500);
       return;
     }
     const show = bubble.hidden;
-    if (show) line.textContent = lines[index++ % lines.length];
+
     bubble.hidden = mute.hidden = !show;
-    timer = window.setTimeout(cycle, show ? 9000 : 24000);
+    if (show) {
+      const typingTime = typeMessage(lines[index++ % lines.length]);
+      timer = window.setTimeout(cycle, typingTime + 15000);
+    } else {
+      link.removeAttribute('aria-label');
+      timer = window.setTimeout(cycle, 24000);
+    }
   }
 
-  if (!muted) timer = window.setTimeout(cycle, 2500);
+  if (!muted) {
+    document.fonts.load('500 1.1rem "Pixelify Sans"').catch(() => {});
+    timer = window.setTimeout(cycle, 2500);
+  }
   mute.addEventListener('click', () => {
     clearTimeout(timer);
+    link.removeAttribute('aria-label');
     bubble.hidden = mute.hidden = true;
     try { sessionStorage.setItem('garu-muted', '1'); } catch {}
   });
 </script>
 
 <style>
+  @font-face {
+    font-family: 'Pixelify Sans';
+    src: url('/fonts/garu-pixel.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+  }
+  .line {
+    display: block;
+    font: 500 1.1rem/1.25 'Pixelify Sans', monospace;
+  }
   .garu {
     --size: clamp(54px, 5vw, 68px);
     position: fixed;
@@ -109,7 +164,7 @@ const copy = {
   a:active img { transform: scale(.96); }
   .bubble {
     position: relative;
-    width: min(260px, calc(100vw - var(--size) - 56px));
+    width: min(288px, calc(100vw - var(--size) - 56px));
     padding: 14px 34px 14px 16px;
     background: var(--surface);
     border: 1px solid var(--border);
